@@ -74,10 +74,10 @@ export default function WhyChooseUsPage() {
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-normal text-slate-900 leading-[1.24] max-w-4xl">
-              Nationwide Optical Backbone{" "}
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-normal text-slate-900 leading-[1.24] max-w-5xl">
+              One Unified Fiber Grid{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#06B6D4]">
-                Across Major Cities
+                Across Pakistan
               </span>
             </h2>
 
