@@ -53,8 +53,8 @@ export default function ContactPage() {
             </div>
 
             <h1
-              style={{ color: "#FFFFFF" }}
-              className="text-3xl sm:text-5xl lg:text-[3.5rem] font-black tracking-normal leading-[1.1] drop-shadow-[0_4px_24px_rgba(0,0,0,0.75)]"
+              style={{ color: "#FFFFFF", lineHeight: 1.24 }}
+              className="text-3xl sm:text-5xl lg:text-[3.5rem] font-black tracking-normal leading-[1.24] drop-shadow-[0_4px_24px_rgba(0,0,0,0.75)]"
             >
               Let&apos;s Connect{" "}
               <span style={{ color: "#38BDF8" }}>Your Business</span>
