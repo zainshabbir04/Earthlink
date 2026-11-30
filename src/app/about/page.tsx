@@ -70,19 +70,13 @@ export default function AboutPage() {
               </span>
             </div>
             <h1
-              style={{ color: "#FFFFFF" }}
-              className="text-3xl sm:text-4xl lg:text-[3.25rem] font-black tracking-normal leading-[1.12] drop-shadow-[0_4px_24px_rgba(0,0,0,0.75)]"
+              style={{ color: "#FFFFFF", lineHeight: 1.24 }}
+              className="text-3xl sm:text-4xl lg:text-[3.25rem] font-black tracking-normal leading-[1.24] drop-shadow-[0_4px_24px_rgba(0,0,0,0.75)]"
             >
               Engineering the{" "}
               <span style={{ color: "#38BDF8" }}>Subterranean Optical</span>{" "}
               Backbone
             </h1>
-            <p
-              style={{ color: "#F0F9FF" }}
-              className="text-base sm:text-[17px] font-medium leading-relaxed max-w-xl drop-shadow-[0_2px_14px_rgba(0,0,0,0.8)]"
-            >
-              {BRAND_INFO.companyIntroduction}
-            </p>
           </div>
         </div>
       </section>
