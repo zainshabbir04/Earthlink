@@ -92,109 +92,208 @@ export default function ContactPage() {
               <div className="w-24 h-1 rounded-full bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#06B6D4]" />
             </div>
 
-            {/* 4 Architectural Contact Info Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
-              {/* Headquarters Card */}
-              <div className="group relative rounded-[24px] bg-white border border-sky-100 hover:border-[#008FFF]/60 p-6 shadow-[0_14px_38px_rgba(15,23,42,0.06)] hover:shadow-[0_22px_55px_rgba(0,143,255,0.18)] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden">
-                <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#06B6D4] opacity-75 group-hover:opacity-100" />
-                <div
-                  style={{ color: "#FFFFFF" }}
-                  className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#008FFF] to-[#0284C7] shadow-[0_8px_20px_rgba(0,143,255,0.3)] flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"
-                >
-                  <MapPin className="w-5 h-5" />
+            {/* Unified Horizontal Split Card: Left Deep-Navy Contact Hub + Right Optical Project Form */}
+            <div className="rounded-[30px] bg-white border border-sky-100 shadow-[0_24px_70px_rgba(15,23,42,0.09)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+              {/* LEFT SIDE: Deep-Navy Optical Direct Contact Hub */}
+              <div className="relative lg:col-span-5 bg-hubex-banner p-7 sm:p-9 lg:p-10 flex flex-col justify-between gap-8 overflow-hidden">
+                {/* Ambient Cyan Glows */}
+                <div className="pointer-events-none absolute -top-16 -right-16 w-56 h-56 rounded-full bg-cyan-400/20 blur-3xl" />
+                <div className="pointer-events-none absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-[#008FFF]/25 blur-3xl" />
+
+                <div className="relative z-10 space-y-6">
+                  <div className="space-y-2.5">
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/12 border border-cyan-300/40 backdrop-blur-sm">
+                      <span className="relative flex h-2 w-2">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-300 opacity-75" />
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-300" />
+                      </span>
+                      <span
+                        style={{ color: "#E0F2FE" }}
+                        className="text-[10px] font-mono font-extrabold uppercase tracking-[0.16em]"
+                      >
+                        24/7 Live Enterprise Desk
+                      </span>
+                    </div>
+
+                    <h3
+                      style={{ color: "#FFFFFF" }}
+                      className="text-2xl sm:text-[26px] font-extrabold leading-snug"
+                    >
+                      Direct Contact Details
+                    </h3>
+                    <p
+                      style={{ color: "#BAE6FD" }}
+                      className="text-xs sm:text-[13.5px] leading-relaxed font-medium"
+                    >
+                      Connect directly with our Lahore headquarters, NOC
+                      engineers, or enterprise connectivity team.
+                    </p>
+                  </div>
+
+                  {/* 4 Frosted Glass Contact Rows */}
+                  <div className="space-y-3.5">
+                    {/* Headquarters */}
+                    <div className="group flex items-start gap-4 p-4 rounded-2xl bg-white/[0.08] hover:bg-white/[0.13] border border-white/15 hover:border-cyan-300/45 backdrop-blur-md transition-all">
+                      <span
+                        style={{ color: "#FFFFFF" }}
+                        className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#008FFF] to-[#06B6D4] shadow-[0_8px_18px_rgba(0,143,255,0.35)] flex items-center justify-center shrink-0"
+                      >
+                        <MapPin className="w-5 h-5" />
+                      </span>
+                      <div className="min-w-0">
+                        <span
+                          style={{ color: "#38BDF8" }}
+                          className="block text-[10px] font-mono font-bold uppercase tracking-[0.16em]"
+                        >
+                          Head Office
+                        </span>
+                        <span
+                          style={{ color: "#FFFFFF" }}
+                          className="block text-sm font-extrabold mt-0.5"
+                        >
+                          Headquarters
+                        </span>
+                        <p
+                          style={{ color: "#E0F2FE" }}
+                          className="text-xs leading-relaxed mt-0.5 opacity-90"
+                        >
+                          {BRAND_INFO.contactDetails.headOfficeAddress}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* 24/7 NOC Helpline */}
+                    <a
+                      href={`tel:${BRAND_INFO.contactDetails.helplinePhone.replace(
+                        /\s+/g,
+                        ""
+                      )}`}
+                      className="group flex items-start gap-4 p-4 rounded-2xl bg-white/[0.08] hover:bg-white/[0.13] border border-white/15 hover:border-cyan-300/45 backdrop-blur-md transition-all"
+                    >
+                      <span
+                        style={{ color: "#FFFFFF" }}
+                        className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#008FFF] to-[#06B6D4] shadow-[0_8px_18px_rgba(0,143,255,0.35)] flex items-center justify-center shrink-0"
+                      >
+                        <PhoneCall className="w-5 h-5" />
+                      </span>
+                      <div className="min-w-0">
+                        <span
+                          style={{ color: "#38BDF8" }}
+                          className="block text-[10px] font-mono font-bold uppercase tracking-[0.16em]"
+                        >
+                          Live Helpline
+                        </span>
+                        <span
+                          style={{ color: "#FFFFFF" }}
+                          className="block text-sm font-extrabold mt-0.5"
+                        >
+                          24/7 NOC Helpline
+                        </span>
+                        <span
+                          style={{ color: "#67E8F9" }}
+                          className="block text-sm font-mono font-extrabold mt-0.5"
+                        >
+                          {BRAND_INFO.contactDetails.helplinePhone}
+                        </span>
+                      </div>
+                    </a>
+
+                    {/* Official Email Desk */}
+                    <a
+                      href={`mailto:${OFFICIAL_EMAIL}`}
+                      className="group flex items-start gap-4 p-4 rounded-2xl bg-white/[0.08] hover:bg-white/[0.13] border border-white/15 hover:border-cyan-300/45 backdrop-blur-md transition-all"
+                    >
+                      <span
+                        style={{ color: "#FFFFFF" }}
+                        className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#008FFF] to-[#06B6D4] shadow-[0_8px_18px_rgba(0,143,255,0.35)] flex items-center justify-center shrink-0"
+                      >
+                        <Mail className="w-5 h-5" />
+                      </span>
+                      <div className="min-w-0">
+                        <span
+                          style={{ color: "#38BDF8" }}
+                          className="block text-[10px] font-mono font-bold uppercase tracking-[0.16em]"
+                        >
+                          Official Desk
+                        </span>
+                        <span
+                          style={{ color: "#FFFFFF" }}
+                          className="block text-sm font-extrabold mt-0.5"
+                        >
+                          Email Desks
+                        </span>
+                        <span
+                          style={{ color: "#67E8F9" }}
+                          className="block text-xs font-mono font-bold mt-0.5 break-all"
+                        >
+                          {OFFICIAL_EMAIL}
+                        </span>
+                      </div>
+                    </a>
+
+                    {/* Support Hours */}
+                    <div className="group flex items-start gap-4 p-4 rounded-2xl bg-white/[0.08] hover:bg-white/[0.13] border border-white/15 hover:border-cyan-300/45 backdrop-blur-md transition-all">
+                      <span
+                        style={{ color: "#FFFFFF" }}
+                        className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#008FFF] to-[#06B6D4] shadow-[0_8px_18px_rgba(0,143,255,0.35)] flex items-center justify-center shrink-0"
+                      >
+                        <Clock className="w-5 h-5" />
+                      </span>
+                      <div className="min-w-0">
+                        <span
+                          style={{ color: "#38BDF8" }}
+                          className="block text-[10px] font-mono font-bold uppercase tracking-[0.16em]"
+                        >
+                          Always Online
+                        </span>
+                        <span
+                          style={{ color: "#FFFFFF" }}
+                          className="block text-sm font-extrabold mt-0.5"
+                        >
+                          Support Hours
+                        </span>
+                        <p
+                          style={{ color: "#E0F2FE" }}
+                          className="text-xs leading-relaxed mt-0.5 opacity-90"
+                        >
+                          {BRAND_INFO.contactDetails.operatingHours}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <span className="block text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-[#0284C7] mb-1">
-                  Head Office
-                </span>
-                <h3 className="text-base font-extrabold text-slate-900 mb-1.5">
-                  Headquarters
-                </h3>
-                <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed font-medium">
-                  {BRAND_INFO.contactDetails.headOfficeAddress}
-                </p>
+
+                {/* Bottom Verified SLA Strip */}
+                <div className="relative z-10 pt-5 border-t border-white/15 flex items-center justify-between gap-3">
+                  <span
+                    style={{ color: "#BAE6FD" }}
+                    className="text-[11px] font-mono font-bold uppercase tracking-wider"
+                  >
+                    &lt;15m NOC Response
+                  </span>
+                  <span
+                    style={{ color: "#FFFFFF" }}
+                    className="px-3 py-1 rounded-full bg-white/15 border border-cyan-300/40 text-[11px] font-mono font-extrabold"
+                  >
+                    99.99% SLA
+                  </span>
+                </div>
               </div>
 
-              {/* 24/7 NOC Helpline Card */}
-              <div className="group relative rounded-[24px] bg-white border border-sky-100 hover:border-[#008FFF]/60 p-6 shadow-[0_14px_38px_rgba(15,23,42,0.06)] hover:shadow-[0_22px_55px_rgba(0,143,255,0.18)] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden">
-                <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#06B6D4] opacity-75 group-hover:opacity-100" />
-                <div
-                  style={{ color: "#FFFFFF" }}
-                  className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#008FFF] to-[#0284C7] shadow-[0_8px_20px_rgba(0,143,255,0.3)] flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"
+              {/* RIGHT SIDE: Interactive Optical Project Inquiry Form */}
+              <div className="lg:col-span-7 flex flex-col">
+                <Suspense
+                  fallback={
+                    <div className="p-10 text-center text-sm text-slate-500">
+                      Loading inquiry portal...
+                    </div>
+                  }
                 >
-                  <PhoneCall className="w-5 h-5" />
-                </div>
-                <span className="block text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-[#0284C7] mb-1">
-                  Live Helpline
-                </span>
-                <h3 className="text-base font-extrabold text-slate-900 mb-1.5">
-                  24/7 NOC Helpline
-                </h3>
-                <a
-                  href={`tel:${BRAND_INFO.contactDetails.helplinePhone.replace(
-                    /\s+/g,
-                    ""
-                  )}`}
-                  className="text-sm font-mono font-extrabold text-[#008FFF] hover:text-[#0284C7] transition-colors inline-block"
-                >
-                  {BRAND_INFO.contactDetails.helplinePhone}
-                </a>
-              </div>
-
-              {/* Official Email Card */}
-              <div className="group relative rounded-[24px] bg-white border border-sky-100 hover:border-[#008FFF]/60 p-6 shadow-[0_14px_38px_rgba(15,23,42,0.06)] hover:shadow-[0_22px_55px_rgba(0,143,255,0.18)] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden">
-                <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#06B6D4] opacity-75 group-hover:opacity-100" />
-                <div
-                  style={{ color: "#FFFFFF" }}
-                  className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#008FFF] to-[#0284C7] shadow-[0_8px_20px_rgba(0,143,255,0.3)] flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"
-                >
-                  <Mail className="w-5 h-5" />
-                </div>
-                <span className="block text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-[#0284C7] mb-1">
-                  Official Desk
-                </span>
-                <h3 className="text-base font-extrabold text-slate-900 mb-1.5">
-                  Email Desks
-                </h3>
-                <a
-                  href={`mailto:${OFFICIAL_EMAIL}`}
-                  className="text-xs font-mono font-bold text-[#008FFF] hover:text-[#0284C7] transition-colors block break-all"
-                >
-                  {OFFICIAL_EMAIL}
-                </a>
-              </div>
-
-              {/* Support Hours Card */}
-              <div className="group relative rounded-[24px] bg-white border border-sky-100 hover:border-[#008FFF]/60 p-6 shadow-[0_14px_38px_rgba(15,23,42,0.06)] hover:shadow-[0_22px_55px_rgba(0,143,255,0.18)] hover:-translate-y-1.5 transition-all duration-300 overflow-hidden">
-                <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#06B6D4] opacity-75 group-hover:opacity-100" />
-                <div
-                  style={{ color: "#FFFFFF" }}
-                  className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#008FFF] to-[#0284C7] shadow-[0_8px_20px_rgba(0,143,255,0.3)] flex items-center justify-center mb-5 group-hover:scale-110 transition-transform"
-                >
-                  <Clock className="w-5 h-5" />
-                </div>
-                <span className="block text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-[#0284C7] mb-1">
-                  Always Online
-                </span>
-                <h3 className="text-base font-extrabold text-slate-900 mb-1.5">
-                  Support Hours
-                </h3>
-                <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed font-medium">
-                  {BRAND_INFO.contactDetails.operatingHours}
-                </p>
+                  <ContactInteractive />
+                </Suspense>
               </div>
             </div>
           </div>
-
-          {/* Interactive Optical Project Inquiry Portal */}
-          <Suspense
-            fallback={
-              <div className="p-8 rounded-[28px] bg-white border border-sky-100 text-center text-sm text-slate-500 shadow-sm">
-                Loading inquiry portal...
-              </div>
-            }
-          >
-            <ContactInteractive />
-          </Suspense>
 
           {/* Redesigned Corporate Headquarters Map Showcase */}
           <div className="rounded-[28px] bg-white border border-sky-100 shadow-[0_18px_50px_rgba(15,23,42,0.07)] overflow-hidden">

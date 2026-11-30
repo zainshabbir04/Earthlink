@@ -119,90 +119,82 @@ export default function ContactInteractive() {
   return (
     <div
       id="inquiry-form"
-      className="scroll-mt-28 rounded-[28px] bg-white border border-sky-100 shadow-[0_22px_65px_rgba(15,23,42,0.08)] overflow-hidden"
+      className="scroll-mt-28 flex-1 flex flex-col justify-between bg-white p-7 sm:p-9 lg:p-10"
     >
-      {/* Top Deep-Navy Optical Header Band + Frosted Segmented Mode Switcher */}
-      <div
-        id="site-survey"
-        className="scroll-mt-28 relative bg-hubex-banner px-6 sm:px-9 py-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5 overflow-hidden"
-      >
-        <div className="pointer-events-none absolute -right-12 -top-12 w-48 h-48 rounded-full bg-cyan-400/20 blur-2xl" />
-
-        <div className="relative z-10 space-y-1.5">
-          <span
-            style={{ color: "#38BDF8" }}
-            className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.18em]"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse" />
-            Enterprise Inquiry Portal
-          </span>
-          <h2
-            style={{ color: "#FFFFFF" }}
-            className="text-2xl sm:text-[28px] font-extrabold tracking-tight leading-snug"
-          >
-            Start Your Optical Project
-          </h2>
-        </div>
-
-        {/* Frosted Segmented Tab Bar */}
+      <div>
+        {/* Clean Top Header + Segmented Mode Switcher */}
         <div
-          className="relative z-10 inline-flex flex-wrap gap-2 p-1.5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md"
-          role="tablist"
+          id="site-survey"
+          className="scroll-mt-28 pb-6 mb-6 border-b border-slate-100 space-y-4"
         >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "business"}
-            onClick={() => handleTabChange("business")}
-            style={{ color: "#FFFFFF" }}
-            className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
-              activeTab === "business"
-                ? "bg-gradient-to-r from-[#008FFF] to-[#06B6D4] shadow-[0_6px_18px_rgba(0,143,255,0.4)]"
-                : "hover:bg-white/10 opacity-85 hover:opacity-100"
-            }`}
-          >
-            <Building2 className="w-3.5 h-3.5" />
-            <span>Business Inquiry</span>
-          </button>
+          <div className="space-y-1">
+            <span className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono font-extrabold uppercase tracking-[0.18em] text-[#0284C7]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#008FFF]" />
+              Enterprise Inquiry Portal
+            </span>
+            <h2 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-slate-900 leading-snug">
+              Start Your Optical Project
+            </h2>
+          </div>
 
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "survey"}
-            onClick={() => handleTabChange("survey")}
-            style={{ color: "#FFFFFF" }}
-            className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
-              activeTab === "survey"
-                ? "bg-gradient-to-r from-[#008FFF] to-[#06B6D4] shadow-[0_6px_18px_rgba(0,143,255,0.4)]"
-                : "hover:bg-white/10 opacity-85 hover:opacity-100"
-            }`}
+          {/* Sleek Light-Surface Segmented Tab Bar */}
+          <div
+            className="inline-flex flex-wrap gap-2 p-1.5 rounded-2xl bg-[#F0F7FF] border border-sky-100"
+            role="tablist"
           >
-            <Compass className="w-3.5 h-3.5" />
-            <span>Site Survey</span>
-          </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "business"}
+              onClick={() => handleTabChange("business")}
+              style={activeTab === "business" ? { color: "#FFFFFF" } : undefined}
+              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                activeTab === "business"
+                  ? "bg-gradient-to-r from-[#008FFF] to-[#0284C7] shadow-[0_6px_16px_rgba(0,143,255,0.3)]"
+                  : "text-slate-700 hover:text-[#008FFF] hover:bg-white"
+              }`}
+            >
+              <Building2 className="w-3.5 h-3.5" />
+              <span>Business Inquiry</span>
+            </button>
 
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "general"}
-            onClick={() => handleTabChange("general")}
-            style={{ color: "#FFFFFF" }}
-            className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
-              activeTab === "general"
-                ? "bg-gradient-to-r from-[#008FFF] to-[#06B6D4] shadow-[0_6px_18px_rgba(0,143,255,0.4)]"
-                : "hover:bg-white/10 opacity-85 hover:opacity-100"
-            }`}
-          >
-            <MessageSquare className="w-3.5 h-3.5" />
-            <span>General</span>
-          </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "survey"}
+              onClick={() => handleTabChange("survey")}
+              style={activeTab === "survey" ? { color: "#FFFFFF" } : undefined}
+              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                activeTab === "survey"
+                  ? "bg-gradient-to-r from-[#008FFF] to-[#0284C7] shadow-[0_6px_16px_rgba(0,143,255,0.3)]"
+                  : "text-slate-700 hover:text-[#008FFF] hover:bg-white"
+              }`}
+            >
+              <Compass className="w-3.5 h-3.5" />
+              <span>Site Survey</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "general"}
+              onClick={() => handleTabChange("general")}
+              style={activeTab === "general" ? { color: "#FFFFFF" } : undefined}
+              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                activeTab === "general"
+                  ? "bg-gradient-to-r from-[#008FFF] to-[#0284C7] shadow-[0_6px_16px_rgba(0,143,255,0.3)]"
+                  : "text-slate-700 hover:text-[#008FFF] hover:bg-white"
+              }`}
+            >
+              <MessageSquare className="w-3.5 h-3.5" />
+              <span>General</span>
+            </button>
+          </div>
         </div>
-      </div>
 
-      {/* Clean White Form Body */}
-      <div className="p-6 sm:p-9">
-        <form onSubmit={handleSubmit} noValidate className="space-y-5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Clean 2-Column Form Body */}
+        <form onSubmit={handleSubmit} noValidate className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <input
                 type="text"
