@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { BRAND_INFO, CAREERS_CULTURE } from "@/data/siteData";
 import ServiceIcon from "@/components/ServiceIcon";
 import CareersInteractive from "@/components/CareersInteractive";
-import CTASection from "@/components/CTASection";
+import CareersHRCard from "@/components/CareersHRCard";
 
 export const metadata: Metadata = {
   title: "Careers — Join Our NOC, Optical Engineering & Enterprise Teams",
@@ -141,7 +141,7 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <CTASection />
+      <CareersHRCard />
     </div>
   );
 }
