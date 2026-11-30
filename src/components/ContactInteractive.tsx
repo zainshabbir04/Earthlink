@@ -116,11 +116,14 @@ export default function ContactInteractive() {
       .filter(Boolean)
       .join("\n");
 
-    setPreparedMailto(
-      `mailto:${OFFICIAL_EMAIL}?subject=${subject}&body=${encodeURIComponent(
-        bodyLines
-      )}`
-    );
+    const mailtoUrl = `mailto:${OFFICIAL_EMAIL}?subject=${subject}&body=${encodeURIComponent(
+      bodyLines
+    )}`;
+
+    setPreparedMailto(mailtoUrl);
+    if (typeof window !== "undefined") {
+      window.location.href = mailtoUrl;
+    }
   };
 
   const inputBase =
