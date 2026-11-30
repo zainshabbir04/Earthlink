@@ -147,12 +147,11 @@ export default function HubexHomeInteractive() {
               </span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-normal text-slate-900 leading-snug max-w-3xl">
-              Illuminating{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#0284C7]">
-                The Digital Horizon
-              </span>{" "}
-              With Pure Optical Connectivity
+            <h2 className="text-2xl sm:text-3xl lg:text-[40px] font-extrabold tracking-normal text-slate-900 leading-[1.24] max-w-4xl">
+              Connecting Cities{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#06B6D4]">
+                at the Speed of Light
+              </span>
             </h2>
 
             <p className="text-sm sm:text-base text-[#D3D3D3] mt-2.5 max-w-2xl">
