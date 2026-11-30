@@ -26,7 +26,8 @@ export default function Navbar() {
     pathname === "/about" ||
     pathname === "/services" ||
     pathname === "/why-choose-us" ||
-    pathname === "/careers";
+    pathname === "/careers" ||
+    pathname === "/contact";
 
   useEffect(() => {
     setMobileOpen(false);
