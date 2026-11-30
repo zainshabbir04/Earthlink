@@ -2,20 +2,6 @@
 
 import React from "react";
 
-const CITIES = [
-  "Islamabad",
-  "Rawalpindi",
-  "Peshawar",
-  "Sialkot",
-  "Lahore",
-  "Faisalabad",
-  "Multan",
-  "Quetta",
-  "Hyderabad",
-  "Karachi",
-  "Gwadar",
-] as const;
-
 export default function OpticalGridShowcase() {
   return (
     <div className="max-w-6xl mx-auto relative">
@@ -33,7 +19,7 @@ export default function OpticalGridShowcase() {
           />
         </div>
 
-        {/* New 1080p Holographic Pakistan Optical Network Video */}
+        {/* 1080p Holographic Pakistan Optical Network Video */}
         <div className="relative w-full aspect-[16/9] bg-[#050D1A] overflow-hidden">
           <video
             src="/pakistan-optical-grid.mp4?v=2"
@@ -46,20 +32,6 @@ export default function OpticalGridShowcase() {
             aria-label="EARTHLINK Broadband Nationwide Optical Fiber Transmission Grid Across Pakistan Cities"
             className="w-full h-full object-cover block"
           />
-        </div>
-
-        {/* Crisp Verified Cities Strip at Bottom of Frame */}
-        <div className="bg-[#061122] border-t border-cyan-400/20 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-center gap-2">
-          {CITIES.map((city) => (
-            <span
-              key={city}
-              style={{ color: "#E0F2FE" }}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] border border-cyan-300/25 text-[11px] font-semibold tracking-wide"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-300" />
-              {city}
-            </span>
-          ))}
         </div>
       </div>
     </div>
