@@ -6,6 +6,7 @@ import {
   Mail,
   Clock,
   ArrowUpRight,
+  Navigation,
 } from "lucide-react";
 import { BRAND_INFO } from "@/data/siteData";
 import ContactInteractive from "@/components/ContactInteractive";
@@ -295,51 +296,129 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Redesigned Corporate Headquarters Map Showcase */}
-          <div className="rounded-[28px] bg-white border border-sky-100 shadow-[0_18px_50px_rgba(15,23,42,0.07)] overflow-hidden">
-            <div className="bg-hubex-banner px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <span
-                  style={{ color: "#FFFFFF" }}
-                  className="w-9 h-9 rounded-xl bg-white/15 border border-cyan-300/40 flex items-center justify-center shrink-0"
-                >
-                  <MapPin className="w-4 h-4" />
+          {/* Redesigned Corporate Headquarters Map Showcase (Accurate Gulberg-III Pin) */}
+          <div className="pt-4">
+            <div className="flex flex-col items-center text-center mb-10 space-y-3.5">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#008FFF]/10 border border-[#008FFF]/30">
+                <MapPin className="w-3.5 h-3.5 text-[#008FFF]" />
+                <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.18em] text-[#0284C7]">
+                  Corporate Headquarters · Lahore
                 </span>
-                <div>
-                  <span
-                    style={{ color: "#BAE6FD" }}
-                    className="block text-[10px] font-mono font-bold uppercase tracking-[0.16em]"
-                  >
-                    Corporate Headquarters · Lahore
-                  </span>
-                  <span
-                    style={{ color: "#FFFFFF" }}
-                    className="text-xs sm:text-sm font-bold"
-                  >
-                    {BRAND_INFO.contactDetails.headOfficeAddress}
-                  </span>
-                </div>
               </div>
 
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Main+Boulevard+Gulberg+III+Lahore+Pakistan"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: "#FFFFFF" }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/15 hover:bg-[#008FFF] border border-cyan-300/40 text-xs font-bold transition-colors"
-              >
-                <span>Open in Google Maps</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-slate-900 leading-[1.15]">
+                Visit Our{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#06B6D4]">
+                  Gulberg-III Office
+                </span>
+              </h2>
+
+              <div className="w-24 h-1 rounded-full bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#06B6D4]" />
             </div>
-            <div className="w-full h-[320px] bg-slate-100">
-              <iframe
-                title="Corporate Headquarters Map - Main Boulevard Gulberg-III Lahore"
-                src="https://www.google.com/maps?q=Main+Boulevard+Gulberg+III+Lahore+Pakistan&output=embed"
-                className="w-full h-full border-0"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+
+            <div className="relative">
+              {/* Subtle Dashed Offset Optical Frame */}
+              <div className="pointer-events-none absolute -inset-2.5 rounded-[34px] border-2 border-dashed border-[#008FFF]/25" />
+
+              <div className="relative rounded-[28px] bg-white border border-sky-100 shadow-[0_24px_70px_rgba(15,23,42,0.09)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                {/* Left: Office Location Details & Navigation Controls */}
+                <div className="lg:col-span-4 bg-white p-7 sm:p-8 flex flex-col justify-between gap-6 border-b lg:border-b-0 lg:border-r border-sky-100">
+                  <div className="space-y-5">
+                    <div className="flex items-center gap-3.5">
+                      <span
+                        style={{ color: "#FFFFFF" }}
+                        className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#008FFF] to-[#0284C7] shadow-[0_10px_24px_rgba(0,143,255,0.32)] flex items-center justify-center shrink-0"
+                      >
+                        <MapPin className="w-5 h-5" />
+                      </span>
+                      <div>
+                        <span className="block text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-[#0284C7]">
+                          Head Office Location
+                        </span>
+                        <h3 className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                          {BRAND_INFO.shortName}
+                        </h3>
+                      </div>
+                    </div>
+
+                    <p className="text-sm font-bold text-slate-800 leading-relaxed bg-[#F4F9FF] border border-sky-100 rounded-2xl p-4">
+                      {BRAND_INFO.contactDetails.headOfficeAddress}
+                    </p>
+
+                    <div className="space-y-2.5 text-xs">
+                      <div className="flex items-center justify-between py-2 border-b border-slate-100">
+                        <span className="font-mono uppercase tracking-wider text-slate-400 font-bold text-[10px]">
+                          Business Hub
+                        </span>
+                        <span className="font-bold text-slate-800">
+                          Main Blvd, Gulberg-III
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between py-2 border-b border-slate-100">
+                        <span className="font-mono uppercase tracking-wider text-slate-400 font-bold text-[10px]">
+                          GPS Coordinates
+                        </span>
+                        <span className="font-mono font-bold text-[#0284C7]">
+                          31.5130° N, 74.3460° E
+                        </span>
+                      </div>
+                      <div className="flex items-center justify-between py-2">
+                        <span className="font-mono uppercase tracking-wider text-slate-400 font-bold text-[10px]">
+                          Operations
+                        </span>
+                        <span className="font-bold text-slate-800">
+                          24/7/365 NOC Desk
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    <a
+                      href="https://www.google.com/maps/dir/?api=1&destination=31.5130,74.3460"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ color: "#FFFFFF" }}
+                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#0284C7] hover:from-[#0284C7] hover:to-[#0A192F] font-extrabold text-xs sm:text-sm shadow-[0_10px_26px_rgba(0,143,255,0.32)] transition-all"
+                    >
+                      <Navigation className="w-4 h-4" />
+                      <span>Get Directions</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+
+                    <a
+                      href="https://www.google.com/maps?q=31.5130,74.3460"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#F4F9FF] hover:bg-sky-100/70 border border-sky-200/80 text-xs font-bold text-[#0284C7] transition-colors"
+                    >
+                      <span>Open in Google Maps</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+
+                {/* Right: Accurate Interactive Google Map Pinned on Main Boulevard Gulberg-III, Lahore */}
+                <div className="relative lg:col-span-8 min-h-[340px] sm:min-h-[380px] lg:min-h-[430px] bg-slate-100">
+                  <div className="pointer-events-none absolute top-4 right-4 z-10 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#031226]/85 border border-cyan-300/45 backdrop-blur-md shadow-md">
+                    <span className="w-2 h-2 rounded-full bg-cyan-300 animate-pulse" />
+                    <span
+                      style={{ color: "#FFFFFF" }}
+                      className="text-[10px] font-mono font-bold uppercase tracking-[0.16em]"
+                    >
+                      Gulberg-III · Lahore
+                    </span>
+                  </div>
+
+                  <iframe
+                    title="EARTHLINK Broadband Corporate Headquarters — 7/4, E-3 Main Boulevard, Gulberg-III, Lahore"
+                    src="https://maps.google.com/maps?q=31.5130,74.3460&z=16&output=embed"
+                    className="w-full h-full min-h-[340px] sm:min-h-[380px] lg:min-h-[430px] border-0 block"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>
