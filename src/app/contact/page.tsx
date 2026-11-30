@@ -356,10 +356,10 @@ export default function ContactPage() {
                       </div>
                       <div className="flex items-center justify-between py-2 border-b border-slate-100">
                         <span className="font-mono uppercase tracking-wider text-slate-400 font-bold text-[10px]">
-                          GPS Coordinates
+                          Postal Code
                         </span>
                         <span className="font-mono font-bold text-[#0284C7]">
-                          31.5130° N, 74.3460° E
+                          54660 · Lahore
                         </span>
                       </div>
                       <div className="flex items-center justify-between py-2">
@@ -375,7 +375,7 @@ export default function ContactPage() {
 
                   <div className="space-y-2.5">
                     <a
-                      href="https://www.google.com/maps/dir/?api=1&destination=31.5130,74.3460"
+                      href="https://www.google.com/maps/dir/?api=1&destination=Earthlink+Broadband+Pvt+Ltd,+7%2F4,+E-3+Main+Boulevard,+Gulberg+III,+Lahore,+Pakistan"
                       target="_blank"
                       rel="noopener noreferrer"
                       style={{ color: "#FFFFFF" }}
@@ -387,7 +387,7 @@ export default function ContactPage() {
                     </a>
 
                     <a
-                      href="https://www.google.com/maps?q=31.5130,74.3460"
+                      href="https://www.google.com/maps/search/?api=1&query=Earthlink+Broadband+Pvt+Ltd,+7%2F4,+E-3+Main+Boulevard,+Gulberg+III,+Lahore,+Pakistan"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#F4F9FF] hover:bg-sky-100/70 border border-sky-200/80 text-xs font-bold text-[#0284C7] transition-colors"
@@ -398,7 +398,7 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                {/* Right: Accurate Interactive Google Map Pinned on Main Boulevard Gulberg-III, Lahore */}
+                {/* Right: Interactive Google Map Pinned Directly to EARTHLINK Broadband, Gulberg-III, Lahore */}
                 <div className="relative lg:col-span-8 min-h-[340px] sm:min-h-[380px] lg:min-h-[430px] bg-slate-100">
                   <div className="pointer-events-none absolute top-4 right-4 z-10 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#031226]/85 border border-cyan-300/45 backdrop-blur-md shadow-md">
                     <span className="w-2 h-2 rounded-full bg-cyan-300 animate-pulse" />
@@ -406,13 +406,13 @@ export default function ContactPage() {
                       style={{ color: "#FFFFFF" }}
                       className="text-[10px] font-mono font-bold uppercase tracking-[0.16em]"
                     >
-                      Gulberg-III · Lahore
+                      EARTHLINK Broadband · Gulberg-III
                     </span>
                   </div>
 
                   <iframe
-                    title="EARTHLINK Broadband Corporate Headquarters — 7/4, E-3 Main Boulevard, Gulberg-III, Lahore"
-                    src="https://maps.google.com/maps?q=31.5130,74.3460&z=16&output=embed"
+                    title="EARTHLINK Broadband (Pvt.) Ltd. — 7/4, E-3 Main Boulevard, Gulberg-III, Lahore"
+                    src="https://maps.google.com/maps?q=Earthlink+Broadband+Pvt+Ltd,+Gulberg+III,+Lahore,+Pakistan&t=&z=16&ie=UTF8&iwloc=B&output=embed"
                     className="w-full h-full min-h-[340px] sm:min-h-[380px] lg:min-h-[430px] border-0 block"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
