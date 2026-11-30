@@ -74,7 +74,7 @@ export default function WhyChooseUsPage() {
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight text-slate-900 leading-[1.15] max-w-4xl">
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-normal text-slate-900 leading-[1.24] max-w-4xl">
               Nationwide Optical Backbone{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#06B6D4]">
                 Across Major Cities
@@ -112,7 +112,7 @@ export default function WhyChooseUsPage() {
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight text-slate-900 leading-[1.15] max-w-4xl">
+            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-normal text-slate-900 leading-[1.24] max-w-4xl">
               Engineered Beyond{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#06B6D4]">
                 Ordinary Broadband
@@ -211,7 +211,7 @@ export default function WhyChooseUsPage() {
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-slate-900 leading-[1.15] max-w-4xl">
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-normal text-slate-900 leading-[1.24] max-w-4xl">
               Enterprise Optical Connectivity{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#06B6D4]">
                 vs. Conventional Broadband

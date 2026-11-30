@@ -31,7 +31,7 @@ export default function PortfolioSection() {
               <Layers className="w-3.5 h-3.5" />
               Infrastructure Portfolio & Field Deployments
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-normal">
               Verified Optical Corridors & Enterprise Architectures
             </h2>
             <p className="text-slate-600 text-base leading-relaxed">

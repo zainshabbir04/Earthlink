@@ -146,7 +146,7 @@ export default function ContactInteractive() {
                 <span className="w-1.5 h-1.5 rounded-full bg-[#008FFF]" />
                 Enterprise Inquiry Portal
               </span>
-              <h2 className="text-2xl sm:text-[30px] font-extrabold tracking-tight text-slate-900 leading-tight">
+              <h2 className="text-2xl sm:text-[30px] font-extrabold tracking-normal text-slate-900 leading-[1.24]">
                 Start Your{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#06B6D4]">
                   Optical Project

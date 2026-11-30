@@ -83,7 +83,7 @@ export default function CareersHRCard() {
 
               <h2
                 style={{ color: "#FFFFFF", lineHeight: 1.18 }}
-                className="text-2xl sm:text-3xl lg:text-[34px] font-black tracking-tight"
+                className="text-2xl sm:text-3xl lg:text-[34px] font-black tracking-normal"
               >
                 Have a Job Query?{" "}
                 <span style={{ color: "#38BDF8" }}>Ask Our HR Team</span>

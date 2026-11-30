@@ -57,7 +57,7 @@ export default function CTASection({
 
               <h2
                 style={{ color: "#FFFFFF" }}
-                className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.12]"
+                className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-normal leading-[1.22]"
               >
                 {title}{" "}
                 {highlight && (
@@ -179,7 +179,7 @@ export default function CTASection({
                       </div>
                       <div
                         style={{ color: "#FFFFFF" }}
-                        className="text-sm font-extrabold font-mono tracking-tight"
+                        className="text-sm font-extrabold font-mono tracking-normal"
                       >
                         {BRAND_INFO.contactDetails.helplinePhone}
                       </div>

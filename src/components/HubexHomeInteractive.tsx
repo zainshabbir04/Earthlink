@@ -248,7 +248,7 @@ export default function HubexHomeInteractive() {
               >
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#008FFF] to-[#2EC1D9] opacity-80 group-hover:opacity-100" />
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-3xl sm:text-4xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#0F172A] via-[#0284C7] to-[#008FFF]">
+                  <span className="text-3xl sm:text-4xl font-black tracking-normal text-transparent bg-clip-text bg-gradient-to-r from-[#0F172A] via-[#0284C7] to-[#008FFF]">
                     <AnimatedCounter value={item.value} duration={1700} />
                   </span>
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#008FFF]/10 text-[#0284C7]">
@@ -297,7 +297,7 @@ export default function HubexHomeInteractive() {
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-slate-900 drop-shadow-[0_2px_12px_rgba(255,255,255,0.95)]">
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-normal text-slate-900 drop-shadow-[0_2px_12px_rgba(255,255,255,0.95)]">
               Our{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#0284C7]">
                 Enterprise Services
@@ -534,7 +534,7 @@ export default function HubexHomeInteractive() {
               </span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-slate-900">
+            <h2 className="text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-normal text-slate-900">
               Hardware &amp; Technology{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#0284C7]">
                 Partners
@@ -611,7 +611,7 @@ export default function HubexHomeInteractive() {
               </span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-slate-900">
+            <h2 className="text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-normal text-slate-900">
               Trusted by{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#0284C7]">
                 Leading Organizations
@@ -752,7 +752,7 @@ export default function HubexHomeInteractive() {
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-slate-900">
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-normal text-slate-900">
               Frequently Asked{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#06B6D4]">
                 Questions

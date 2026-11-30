@@ -120,7 +120,7 @@ export default function AboutPage() {
                 </span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-normal text-slate-900 leading-tight">
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-normal text-slate-900 leading-[1.24]">
                 Who{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#06B6D4]">
                   We Are
@@ -195,7 +195,7 @@ export default function AboutPage() {
                   </span>
                 </div>
 
-                <h3 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-slate-900 group-hover:!text-white transition-colors duration-300">
+                <h3 className="text-2xl sm:text-[28px] font-extrabold tracking-normal text-slate-900 group-hover:!text-white transition-colors duration-300">
                   Our Mission
                 </h3>
 
@@ -225,7 +225,7 @@ export default function AboutPage() {
                   </span>
                 </div>
 
-                <h3 className="text-2xl sm:text-[28px] font-extrabold tracking-tight text-slate-900 group-hover:!text-white transition-colors duration-300">
+                <h3 className="text-2xl sm:text-[28px] font-extrabold tracking-normal text-slate-900 group-hover:!text-white transition-colors duration-300">
                   Our Vision
                 </h3>
 
@@ -261,7 +261,7 @@ export default function AboutPage() {
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-normal text-slate-900 leading-tight max-w-3xl">
+            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-normal text-slate-900 leading-[1.24] max-w-3xl">
               Four Uncompromised Pillars{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#06B6D4]">
                 of Infrastructure

@@ -117,7 +117,7 @@ function AnimatedServiceRow({
 
           {/* Service Title, Tagline & Rich Enterprise Description */}
           <div className="space-y-2.5">
-            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 group-hover:text-[#008FFF] transition-colors leading-snug">
+            <h3 className="text-2xl sm:text-3xl font-extrabold tracking-normal text-slate-900 group-hover:text-[#008FFF] transition-colors leading-snug">
               {service.title}
             </h3>
             <p className="text-xs sm:text-sm font-bold text-[#0284C7]">
@@ -203,7 +203,7 @@ export default function ServicesExplorer() {
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight text-slate-900 leading-[1.15] max-w-4xl">
+          <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-normal text-slate-900 leading-[1.24] max-w-4xl">
             Powering Business{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#06B6D4]">
               at the Speed of Light
