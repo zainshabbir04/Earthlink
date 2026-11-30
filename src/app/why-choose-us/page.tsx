@@ -61,7 +61,7 @@ export default function WhyChooseUsPage() {
       </section>
 
       {/* Optical Footprint & Transmission Grid Section (Directly Below Banner) */}
-      <section className="relative py-16 lg:py-24 overflow-hidden border-b border-sky-100/80">
+      <section className="relative pt-14 pb-10 lg:pt-20 lg:pb-12 overflow-hidden border-b border-sky-100/80">
         <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[560px] h-[260px] rounded-full bg-[#008FFF]/10 blur-[110px]" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-[20px] lg:px-[50px]">
@@ -94,14 +94,14 @@ export default function WhyChooseUsPage() {
       </section>
 
       {/* Six Technical Differentiators (Redesigned Dual-Tone Optical Telemetry Cards) */}
-      <section className="relative py-16 lg:py-24 overflow-hidden">
+      <section className="relative pt-8 pb-16 lg:pt-12 lg:pb-20 overflow-hidden">
         {/* Soft Ambient Optical Glows */}
         <div className="pointer-events-none absolute -top-24 left-1/4 w-[420px] h-[420px] rounded-full bg-[#008FFF]/10 blur-[110px]" />
         <div className="pointer-events-none absolute -bottom-24 right-1/4 w-[380px] h-[380px] rounded-full bg-[#06B6D4]/10 blur-[110px]" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-[20px] lg:px-[50px]">
           {/* Centered Hero Badge + Eye-Catching Main Heading */}
-          <div className="flex flex-col items-center text-center mb-12 lg:mb-16 space-y-4">
+          <div className="flex flex-col items-center text-center mb-12 lg:mb-14 space-y-4">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#008FFF]/10 border border-[#008FFF]/30">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#008FFF] opacity-75" />
@@ -112,10 +112,10 @@ export default function WhyChooseUsPage() {
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-normal text-slate-900 leading-[1.24] max-w-4xl">
-              Engineered Beyond{" "}
+            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-normal text-slate-900 leading-[1.24] max-w-5xl">
+              Next-Level Speed.{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#06B6D4]">
-                Ordinary Broadband
+                Unbreakable Uptime.
               </span>
             </h2>
 
