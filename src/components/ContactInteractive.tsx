@@ -8,10 +8,14 @@ import {
   Compass,
   Building2,
   MessageSquare,
+  Mail,
+  ShieldCheck,
 } from "lucide-react";
 import { BRAND_INFO, SERVICES_DATA } from "@/data/siteData";
 
 type FormTab = "general" | "business" | "survey";
+
+const OFFICIAL_EMAIL = "info@earthlinkbroadband.com.pk";
 
 export default function ContactInteractive() {
   const searchParams = useSearchParams();
@@ -24,7 +28,9 @@ export default function ContactInteractive() {
   const [selectedService, setSelectedService] = useState(
     SERVICES_DATA[1].title
   );
-  const [bandwidthTier, setBandwidthTier] = useState("100 Mbps – 1 Gbps (DIA)");
+  const [bandwidthTier, setBandwidthTier] = useState(
+    "100 Mbps – 1 Gbps (1:1 Symmetrical DIA)"
+  );
   const [corridorZone, setCorridorZone] = useState(
     BRAND_INFO.contactDetails.coverageCorridors[0]
   );
@@ -40,7 +46,10 @@ export default function ContactInteractive() {
       setSelectedService(svc);
       setActiveTab("business");
     }
-    if (typeof window !== "undefined" && window.location.hash === "#site-survey") {
+    if (
+      typeof window !== "undefined" &&
+      window.location.hash === "#site-survey"
+    ) {
       setActiveTab("survey");
     }
   }, [searchParams]);
@@ -98,35 +107,58 @@ export default function ContactInteractive() {
       .join("\n");
 
     setPreparedMailto(
-      `mailto:${BRAND_INFO.contactDetails.sourceGeneralEmail}?subject=${subject}&body=${encodeURIComponent(
+      `mailto:${OFFICIAL_EMAIL}?subject=${subject}&body=${encodeURIComponent(
         bodyLines
       )}`
     );
   };
 
+  const inputClass =
+    "w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/75 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 font-medium focus:outline-none focus:bg-white focus:border-[#008FFF] focus:ring-2 focus:ring-[#008FFF]/15 transition-all";
+
   return (
     <div
       id="inquiry-form"
-      className="scroll-mt-28 bg-[#0D0D0D] rounded-2xl border border-[#272727] overflow-hidden"
+      className="scroll-mt-28 rounded-[28px] bg-white border border-sky-100 shadow-[0_22px_65px_rgba(15,23,42,0.08)] overflow-hidden"
     >
+      {/* Top Deep-Navy Optical Header Band + Frosted Segmented Mode Switcher */}
       <div
         id="site-survey"
-        className="scroll-mt-28 bg-[#050505] p-5 sm:p-7 border-b border-[#272727] flex flex-col md:flex-row md:items-center justify-between gap-4"
+        className="scroll-mt-28 relative bg-hubex-banner px-6 sm:px-9 py-7 flex flex-col lg:flex-row lg:items-center justify-between gap-5 overflow-hidden"
       >
-        <h2 className="text-xl sm:text-2xl font-semibold text-white">
-          Start Your Optical Project
-        </h2>
+        <div className="pointer-events-none absolute -right-12 -top-12 w-48 h-48 rounded-full bg-cyan-400/20 blur-2xl" />
 
-        <div className="flex flex-wrap gap-2" role="tablist">
+        <div className="relative z-10 space-y-1.5">
+          <span
+            style={{ color: "#38BDF8" }}
+            className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-[0.18em]"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse" />
+            Enterprise Inquiry Portal
+          </span>
+          <h2
+            style={{ color: "#FFFFFF" }}
+            className="text-2xl sm:text-[28px] font-extrabold tracking-tight leading-snug"
+          >
+            Start Your Optical Project
+          </h2>
+        </div>
+
+        {/* Frosted Segmented Tab Bar */}
+        <div
+          className="relative z-10 inline-flex flex-wrap gap-2 p-1.5 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-md"
+          role="tablist"
+        >
           <button
             type="button"
             role="tab"
             aria-selected={activeTab === "business"}
             onClick={() => handleTabChange("business")}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
+            style={{ color: "#FFFFFF" }}
+            className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
               activeTab === "business"
-                ? "bg-[#008FFF] text-white"
-                : "bg-[#141414] text-[#D3D3D3] border border-[#272727]"
+                ? "bg-gradient-to-r from-[#008FFF] to-[#06B6D4] shadow-[0_6px_18px_rgba(0,143,255,0.4)]"
+                : "hover:bg-white/10 opacity-85 hover:opacity-100"
             }`}
           >
             <Building2 className="w-3.5 h-3.5" />
@@ -138,10 +170,11 @@ export default function ContactInteractive() {
             role="tab"
             aria-selected={activeTab === "survey"}
             onClick={() => handleTabChange("survey")}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
+            style={{ color: "#FFFFFF" }}
+            className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
               activeTab === "survey"
-                ? "bg-[#008FFF] text-white"
-                : "bg-[#141414] text-[#D3D3D3] border border-[#272727]"
+                ? "bg-gradient-to-r from-[#008FFF] to-[#06B6D4] shadow-[0_6px_18px_rgba(0,143,255,0.4)]"
+                : "hover:bg-white/10 opacity-85 hover:opacity-100"
             }`}
           >
             <Compass className="w-3.5 h-3.5" />
@@ -153,10 +186,11 @@ export default function ContactInteractive() {
             role="tab"
             aria-selected={activeTab === "general"}
             onClick={() => handleTabChange("general")}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
+            style={{ color: "#FFFFFF" }}
+            className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold transition-all ${
               activeTab === "general"
-                ? "bg-[#008FFF] text-white"
-                : "bg-[#141414] text-[#D3D3D3] border border-[#272727]"
+                ? "bg-gradient-to-r from-[#008FFF] to-[#06B6D4] shadow-[0_6px_18px_rgba(0,143,255,0.4)]"
+                : "hover:bg-white/10 opacity-85 hover:opacity-100"
             }`}
           >
             <MessageSquare className="w-3.5 h-3.5" />
@@ -165,8 +199,9 @@ export default function ContactInteractive() {
         </div>
       </div>
 
-      <div className="p-6 sm:p-8">
-        <form onSubmit={handleSubmit} noValidate className="space-y-4">
+      {/* Clean White Form Body */}
+      <div className="p-6 sm:p-9">
+        <form onSubmit={handleSubmit} noValidate className="space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
               <input
@@ -174,10 +209,12 @@ export default function ContactInteractive() {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Full Name *"
-                className="w-full px-4 py-2.5 rounded-lg border border-[#272727] bg-[#141414] text-xs sm:text-sm text-white focus:outline-none focus:border-brand_cyan"
+                className={inputClass}
               />
               {errors.fullName && (
-                <p className="text-xs text-rose-400 mt-1">{errors.fullName}</p>
+                <p className="text-xs text-rose-500 mt-1 font-medium">
+                  {errors.fullName}
+                </p>
               )}
             </div>
 
@@ -187,12 +224,16 @@ export default function ContactInteractive() {
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
                 placeholder={
-                  activeTab !== "general" ? "Company Name *" : "Company (Optional)"
+                  activeTab !== "general"
+                    ? "Company Name *"
+                    : "Company (Optional)"
                 }
-                className="w-full px-4 py-2.5 rounded-lg border border-[#272727] bg-[#141414] text-xs sm:text-sm text-white focus:outline-none focus:border-brand_cyan"
+                className={inputClass}
               />
               {errors.companyName && (
-                <p className="text-xs text-rose-400 mt-1">{errors.companyName}</p>
+                <p className="text-xs text-rose-500 mt-1 font-medium">
+                  {errors.companyName}
+                </p>
               )}
             </div>
 
@@ -202,10 +243,12 @@ export default function ContactInteractive() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Official Email *"
-                className="w-full px-4 py-2.5 rounded-lg border border-[#272727] bg-[#141414] text-xs sm:text-sm text-white focus:outline-none focus:border-brand_cyan"
+                className={inputClass}
               />
               {errors.email && (
-                <p className="text-xs text-rose-400 mt-1">{errors.email}</p>
+                <p className="text-xs text-rose-500 mt-1 font-medium">
+                  {errors.email}
+                </p>
               )}
             </div>
 
@@ -215,10 +258,12 @@ export default function ContactInteractive() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="Phone Number *"
-                className="w-full px-4 py-2.5 rounded-lg border border-[#272727] bg-[#141414] text-xs sm:text-sm text-white focus:outline-none focus:border-brand_cyan"
+                className={inputClass}
               />
               {errors.phone && (
-                <p className="text-xs text-rose-400 mt-1">{errors.phone}</p>
+                <p className="text-xs text-rose-500 mt-1 font-medium">
+                  {errors.phone}
+                </p>
               )}
             </div>
           </div>
@@ -229,7 +274,7 @@ export default function ContactInteractive() {
                 aria-label="Required Solution"
                 value={selectedService}
                 onChange={(e) => setSelectedService(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-lg border border-[#272727] bg-[#141414] text-xs sm:text-sm text-white focus:outline-none focus:border-brand_cyan"
+                className={inputClass}
               >
                 {SERVICES_DATA.map((s) => (
                   <option key={s.id} value={s.title}>
@@ -242,7 +287,7 @@ export default function ContactInteractive() {
                 aria-label="Target Capacity"
                 value={bandwidthTier}
                 onChange={(e) => setBandwidthTier(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-lg border border-[#272727] bg-[#141414] text-xs sm:text-sm text-white focus:outline-none focus:border-brand_cyan"
+                className={inputClass}
               >
                 <option value="50 Mbps – 100 Mbps (Corporate Fiber)">
                   50 Mbps – 100 Mbps (Corporate Fiber)
@@ -266,7 +311,7 @@ export default function ContactInteractive() {
                 aria-label="Metropolitan Corridor"
                 value={corridorZone}
                 onChange={(e) => setCorridorZone(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-lg border border-[#272727] bg-[#141414] text-xs sm:text-sm text-white focus:outline-none focus:border-brand_cyan"
+                className={inputClass}
               >
                 {BRAND_INFO.contactDetails.coverageCorridors.map((zone) => (
                   <option key={zone} value={zone}>
@@ -281,10 +326,12 @@ export default function ContactInteractive() {
                   value={siteAddress}
                   onChange={(e) => setSiteAddress(e.target.value)}
                   placeholder="Building / Plot Address *"
-                  className="w-full px-4 py-2.5 rounded-lg border border-[#272727] bg-[#141414] text-xs sm:text-sm text-white focus:outline-none focus:border-brand_cyan"
+                  className={inputClass}
                 />
                 {errors.siteAddress && (
-                  <p className="text-xs text-rose-400 mt-1">{errors.siteAddress}</p>
+                  <p className="text-xs text-rose-500 mt-1 font-medium">
+                    {errors.siteAddress}
+                  </p>
                 )}
               </div>
             </div>
@@ -292,22 +339,25 @@ export default function ContactInteractive() {
 
           <div>
             <textarea
-              rows={3}
+              rows={4}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Technical requirements, branch locations, or survey notes *"
-              className="w-full px-4 py-2.5 rounded-lg border border-[#272727] bg-[#141414] text-xs sm:text-sm text-white focus:outline-none focus:border-brand_cyan"
+              className={inputClass}
             />
             {errors.message && (
-              <p className="text-xs text-rose-400 mt-1">{errors.message}</p>
+              <p className="text-xs text-rose-500 mt-1 font-medium">
+                {errors.message}
+              </p>
             )}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100">
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="submit"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg bg-[#2E86DF] hover:bg-brand_cyan hover:text-black text-white font-semibold text-xs sm:text-sm transition-all"
+                style={{ color: "#FFFFFF" }}
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#0284C7] hover:from-[#0284C7] hover:to-[#0A192F] font-extrabold text-xs sm:text-sm shadow-[0_10px_26px_rgba(0,143,255,0.34)] hover:-translate-y-0.5 transition-all"
               >
                 <Send className="w-4 h-4" />
                 <span>Submit Request</span>
@@ -316,17 +366,20 @@ export default function ContactInteractive() {
               {preparedMailto && (
                 <a
                   href={preparedMailto}
-                  className="inline-flex items-center gap-1.5 px-5 py-3 rounded-lg bg-brand_cyan text-black text-xs font-bold"
+                  style={{ color: "#FFFFFF" }}
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#0B1F3A] hover:bg-[#008FFF] text-xs sm:text-sm font-bold transition-colors"
                 >
-                  <span>Dispatch via Email Client</span>
+                  <Mail className="w-4 h-4" />
+                  <span>Send to {OFFICIAL_EMAIL}</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
               )}
             </div>
 
-            <span className="text-[11px] text-[#9C9C9C] font-mono">
-              * Validated frontend inquiry (connect SMTP/CRM for direct delivery)
-            </span>
+            <div className="inline-flex items-center gap-2 text-xs font-medium text-slate-500">
+              <ShieldCheck className="w-4 h-4 text-[#008FFF] shrink-0" />
+              <span>Direct response from EARTHLINK OSP &amp; Enterprise Desk</span>
+            </div>
           </div>
         </form>
       </div>

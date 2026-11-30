@@ -84,7 +84,7 @@ export const BRAND_INFO = {
     helplinePhone: "+92 42 345 11 111",
     phoneConfirmationFlag:
       "Flagged: Confirm official corporate helpline for EARTHLINK Broadband (Pvt.) Ltd.",
-    generalEmail: "info@earthibroadband.com.pk",
+    generalEmail: "info@earthlinkbroadband.com.pk",
     sourceGeneralEmail: "info@zcomnetworks.com.pk",
     careersEmail: "hr@earthlinkbroadband.com.pk",
     sourceCareersEmail: "hr@zcomnetworks.com.pk",
