@@ -227,3 +227,76 @@ input[type="button"],
     transform: translateY(0);
   }
 }
+
+/* ============================================================================
+   SITE-WIDE MOTION & SCROLL-REVEAL ANIMATION SYSTEM
+============================================================================ */
+@keyframes sitePageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.site-page-enter {
+  animation: sitePageEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes heroCascadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-cascade-in {
+  animation: heroCascadeIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1.02);
+  }
+  50% {
+    transform: scale(1.065);
+  }
+  100% {
+    transform: scale(1.02);
+  }
+}
+
+.hero-ken-burns {
+  animation: heroKenBurns 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Scroll-Triggered Stagger Reveal */
+.sr-ready {
+  opacity: 0;
+  transform: translateY(24px) scale(0.985);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--sr-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.sr-ready.sr-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Tactile Press Micro-Interaction on All Interactive Buttons */
+button:active:not(:disabled),
+a.rounded-full:active,
+a.rounded-xl:active,
+a.rounded-lg:active {
+  transform: scale(0.975);
+}
