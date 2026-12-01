@@ -20,8 +20,9 @@ export default function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [quoteDrawerOpen, setQuoteDrawerOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const isTransparent =
+  const hasDarkHero =
     pathname === "/" ||
     pathname === "/about" ||
     pathname === "/services" ||
@@ -30,8 +31,17 @@ export default function Navbar() {
     pathname === "/contact";
 
   useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pathname]);
+
+  useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
+
+  const isTransparent = hasDarkHero && !scrolled;
 
   const linkColorClass = isTransparent
     ? "text-white/90 hover:text-white"
@@ -39,12 +49,12 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Anchored Top Header (Stays Fixed in One Place at Top of Page — Transparent Over Home Hero, Solid White on Inner Pages) */}
+      {/* Sticky/Fixed Top Header — Transparent Over Dark Hero Banners at Top, Frosted White When Scrolled */}
       <header
-        className={`z-50 w-full transition-all duration-300 ${
+        className={`fixed top-0 inset-x-0 z-50 w-full transition-all duration-300 ${
           isTransparent
-            ? "absolute top-0 inset-x-0 bg-transparent"
-            : "relative bg-white/95 backdrop-blur-md shadow-[0_2px_20px_rgba(11,31,58,0.08)]"
+            ? "bg-transparent"
+            : "bg-white/95 backdrop-blur-md shadow-[0_4px_24px_rgba(11,31,58,0.1)] border-b border-sky-100/80"
         }`}
       >
         <div className="max-w-7xl mx-auto px-5 lg:px-10 flex items-center justify-between h-[86px]">
