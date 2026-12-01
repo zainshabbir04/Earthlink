@@ -31,7 +31,7 @@ export default function CareersInteractive() {
     <div>
       {/* Open Positions Section Header (Hero Badge + Unique Main Heading + Filter & Mail Buttons) */}
       <div className="flex flex-col items-center text-center mb-10 lg:mb-12 space-y-4">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#008FFF]/10 border border-[#008FFF]/30">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-[#008FFF]/10 border border-[#008FFF]/30">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#008FFF] opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#008FFF]" />
@@ -54,7 +54,7 @@ export default function CareersInteractive() {
         <div className="pt-3 flex justify-center">
           <div className="relative inline-flex group">
             <div className="pointer-events-none absolute -inset-1 rounded-full bg-gradient-to-r from-[#008FFF] via-[#38BDF8] to-[#06B6D4] opacity-40 blur-md group-hover:opacity-65 transition-opacity duration-300" />
-            <div className="relative inline-flex items-center gap-3 px-6 py-3 rounded-full bg-hubex-banner border border-cyan-300/45 shadow-[0_12px_30px_rgba(0,143,255,0.32)]">
+            <div className="relative inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-hubex-banner border border-cyan-300/45 shadow-[0_12px_30px_rgba(0,143,255,0.32)]">
               <span className="w-7 h-7 rounded-full bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
                 <Briefcase
                   className="w-3.5 h-3.5"
@@ -69,7 +69,7 @@ export default function CareersInteractive() {
               </span>
               <span
                 style={{ color: "#E0F2FE" }}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-cyan-300/40 text-xs font-mono font-extrabold"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/15 border border-cyan-300/40 text-xs font-mono font-extrabold"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse" />
                 0{CAREER_OPENINGS.length} Open
@@ -99,10 +99,10 @@ export default function CareersInteractive() {
                   >
                     0{idx + 1}
                   </span>
-                  <span className="px-3 py-1 rounded-full bg-[#008FFF]/10 border border-[#008FFF]/25 text-[#0284C7] text-xs font-bold">
+                  <span className="px-3 py-1 rounded-lg bg-[#008FFF]/10 border border-[#008FFF]/25 text-[#0284C7] text-xs font-bold">
                     {job.department}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">
                     <Clock className="w-3.5 h-3.5 text-[#008FFF]" />
                     {job.type}
                   </span>
@@ -159,7 +159,7 @@ export default function CareersInteractive() {
 
                 <div className="relative z-10 space-y-4">
                   {/* Live Hiring Status Pill */}
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/12 border border-cyan-300/40 backdrop-blur-sm">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-white/12 border border-cyan-300/40 backdrop-blur-sm">
                     <span className="relative flex h-2 w-2">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-300 opacity-75" />
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-300" />

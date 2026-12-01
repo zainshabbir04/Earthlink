@@ -105,7 +105,7 @@ function AnimatedServiceRow({
               <div className="w-12 h-12 rounded-2xl bg-[#008FFF]/10 group-hover:bg-gradient-to-br group-hover:from-[#008FFF] group-hover:to-[#06B6D4] border border-[#008FFF]/25 group-hover:border-transparent text-[#008FFF] group-hover:text-white flex items-center justify-center shadow-sm transition-all duration-300">
                 <ServiceIcon name={service.iconName} className="w-6 h-6" />
               </div>
-              <span className="text-[11px] font-mono font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#F0F9FF] border border-sky-200 text-[#0284C7]">
+              <span className="text-[11px] font-mono font-extrabold uppercase tracking-wider px-3 py-1 rounded-lg bg-[#F0F9FF] border border-sky-200 text-[#0284C7]">
                 {service.category}
               </span>
             </div>
@@ -147,7 +147,7 @@ function AnimatedServiceRow({
               {service.useCases.slice(0, 3).map((u) => (
                 <span
                   key={u}
-                  className="text-[11px] font-semibold px-3 py-1 rounded-full bg-slate-50 border border-slate-200 text-slate-600"
+                  className="text-[11px] font-semibold px-3 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-600"
                 >
                   {u}
                 </span>
@@ -159,7 +159,7 @@ function AnimatedServiceRow({
                 service.title
               )}#inquiry-form`}
               style={{ color: "#FFFFFF" }}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#008FFF] to-[#0FA4E8] hover:from-[#0284C7] hover:to-[#008FFF] text-xs sm:text-sm font-bold shadow-[0_8px_22px_rgba(0,143,255,0.3)] hover:-translate-y-0.5 transition-all"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#008FFF] to-[#0FA4E8] hover:from-[#0284C7] hover:to-[#008FFF] text-xs sm:text-sm font-bold shadow-[0_8px_22px_rgba(0,143,255,0.3)] hover:-translate-y-0.5 transition-all"
             >
               <span>Inquire Now</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -193,7 +193,7 @@ export default function ServicesExplorer() {
       <div className="max-w-7xl mx-auto px-[20px] lg:px-[50px]">
         {/* Centered Hero Badge, Unique Main Heading & Interactive Category Filter Pills */}
         <div className="flex flex-col items-center text-center mb-12 lg:mb-14 space-y-4">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#008FFF]/10 border border-[#008FFF]/30">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-[#008FFF]/10 border border-[#008FFF]/30">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#008FFF] opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#008FFF]" />
@@ -228,7 +228,7 @@ export default function ServicesExplorer() {
                   aria-selected={active}
                   onClick={() => setSelectedCategory(category)}
                   style={active ? { color: "#FFFFFF" } : undefined}
-                  className={`px-5 py-2.5 rounded-full text-xs sm:text-[13px] font-bold transition-all duration-200 ${
+                  className={`px-5 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-200 ${
                     active
                       ? "bg-gradient-to-r from-[#008FFF] to-[#0284C7] shadow-[0_8px_22px_rgba(0,143,255,0.34)]"
                       : "bg-white text-slate-800 border border-slate-200/90 hover:border-[#008FFF] hover:text-[#008FFF] shadow-xs"

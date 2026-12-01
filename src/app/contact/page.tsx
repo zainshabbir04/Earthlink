@@ -39,7 +39,7 @@ export default function ContactPage() {
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-[20px] lg:px-[50px] pt-28 pb-16 lg:pt-32 lg:pb-20">
           <div className="max-w-2xl space-y-5">
-            <div className="inline-flex items-center gap-2.5 bg-[#031226]/80 border border-cyan-300/50 backdrop-blur-md shadow-[0_6px_24px_rgba(0,143,255,0.28)] rounded-full px-4 py-1.5">
+            <div className="inline-flex items-center gap-2.5 bg-[#031226]/80 border border-cyan-300/50 backdrop-blur-md shadow-[0_6px_24px_rgba(0,143,255,0.28)] rounded-lg px-4 py-1.5">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-300 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-300" />
@@ -73,7 +73,7 @@ export default function ContactPage() {
           {/* Centered Hero Badge + Eye-Catching Main Heading */}
           <div>
             <div className="flex flex-col items-center text-center mb-12 space-y-4">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#008FFF]/10 border border-[#008FFF]/30">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-[#008FFF]/10 border border-[#008FFF]/30">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#008FFF] opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#008FFF]" />
@@ -103,7 +103,7 @@ export default function ContactPage() {
 
                 <div className="relative z-10 space-y-6">
                   <div className="space-y-2.5">
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/12 border border-cyan-300/40 backdrop-blur-sm">
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-lg bg-white/12 border border-cyan-300/40 backdrop-blur-sm">
                       <span className="relative flex h-2 w-2">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-300 opacity-75" />
                         <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-300" />
@@ -274,7 +274,7 @@ export default function ContactPage() {
                   </span>
                   <span
                     style={{ color: "#FFFFFF" }}
-                    className="px-3 py-1 rounded-full bg-white/15 border border-cyan-300/40 text-[11px] font-mono font-extrabold"
+                    className="px-3 py-1 rounded-lg bg-white/15 border border-cyan-300/40 text-[11px] font-mono font-extrabold"
                   >
                     99.99% SLA
                   </span>
@@ -299,7 +299,7 @@ export default function ContactPage() {
           {/* Redesigned Corporate Headquarters Map Showcase (Accurate Gulberg-III Pin) */}
           <div className="pt-4">
             <div className="flex flex-col items-center text-center mb-10 space-y-3.5">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#008FFF]/10 border border-[#008FFF]/30">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-[#008FFF]/10 border border-[#008FFF]/30">
                 <MapPin className="w-3.5 h-3.5 text-[#008FFF]" />
                 <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.18em] text-[#0284C7]">
                   Corporate Headquarters · Lahore
@@ -400,7 +400,7 @@ export default function ContactPage() {
 
                 {/* Right: Interactive Google Map Pinned Directly to EARTHLINK Broadband, Gulberg-III, Lahore */}
                 <div className="relative lg:col-span-8 min-h-[340px] sm:min-h-[380px] lg:min-h-[430px] bg-slate-100">
-                  <div className="pointer-events-none absolute top-4 right-4 z-10 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#031226]/85 border border-cyan-300/45 backdrop-blur-md shadow-md">
+                  <div className="pointer-events-none absolute top-4 right-4 z-10 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#031226]/85 border border-cyan-300/45 backdrop-blur-md shadow-md">
                     <span className="w-2 h-2 rounded-full bg-cyan-300 animate-pulse" />
                     <span
                       style={{ color: "#FFFFFF" }}

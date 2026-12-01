@@ -149,7 +149,7 @@ export default function ContactInteractive() {
         >
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="space-y-1.5">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#008FFF]/10 border border-[#008FFF]/25 text-[10px] font-mono font-extrabold uppercase tracking-[0.16em] text-[#0284C7]">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#008FFF]/10 border border-[#008FFF]/25 text-[10px] font-mono font-extrabold uppercase tracking-[0.16em] text-[#0284C7]">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#008FFF]" />
                 Enterprise Inquiry Portal
               </span>

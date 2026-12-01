@@ -57,7 +57,7 @@ export default function AboutPage() {
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-[20px] lg:px-[50px] pt-28 pb-16 lg:pt-32 lg:pb-20">
           <div className="max-w-2xl space-y-5">
-            <div className="inline-flex items-center gap-2.5 bg-[#031226]/80 border border-cyan-300/50 backdrop-blur-md shadow-[0_6px_24px_rgba(0,143,255,0.28)] rounded-full px-4 py-1.5">
+            <div className="inline-flex items-center gap-2.5 bg-[#031226]/80 border border-cyan-300/50 backdrop-blur-md shadow-[0_6px_24px_rgba(0,143,255,0.28)] rounded-lg px-4 py-1.5">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-300 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-300" />
@@ -110,7 +110,7 @@ export default function AboutPage() {
 
             {/* Right Column: "Our Company / Who We Are" Editorial Content */}
             <div className="lg:col-span-7 space-y-5 pt-4 lg:pt-0">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#008FFF]/10 border border-[#008FFF]/30">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-[#008FFF]/10 border border-[#008FFF]/30">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#008FFF] opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#008FFF]" />
@@ -251,7 +251,7 @@ export default function AboutPage() {
 
         <div className="max-w-7xl mx-auto px-[20px] lg:px-[50px] relative z-10">
           <div className="flex flex-col items-center text-center mb-12 lg:mb-14 space-y-3">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#008FFF]/10 border border-[#008FFF]/30">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-[#008FFF]/10 border border-[#008FFF]/30">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#008FFF] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#008FFF]" />
@@ -311,7 +311,7 @@ export default function AboutPage() {
                   </div>
 
                   <div className="relative z-10 pt-5 mt-4 border-t border-slate-100 flex items-center justify-between">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#0284C7] bg-[#F0F9FF] border border-sky-200/80 px-2.5 py-1 rounded-full">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#0284C7] bg-[#F0F9FF] border border-sky-200/80 px-2.5 py-1 rounded-lg">
                       {pillarTags[idx]}
                     </span>
                     <span className="text-xs font-mono font-bold text-slate-400 group-hover:text-[#008FFF] transition-colors">

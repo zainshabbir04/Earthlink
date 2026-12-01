@@ -83,7 +83,7 @@ export default function LeadershipShowcase() {
             inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#008FFF]/10 border border-[#008FFF]/30 shadow-xs">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-[#008FFF]/10 border border-[#008FFF]/30 shadow-xs">
             <Users className="w-3.5 h-3.5 text-[#008FFF]" />
             <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.18em] text-[#0284C7]">
               Executive Leadership Team
@@ -135,7 +135,7 @@ export default function LeadershipShowcase() {
                         />
                       </div>
                     </div>
-                    <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 bg-white px-3 py-1 rounded-full border border-sky-200/80 shadow-sm flex items-center gap-1.5 whitespace-nowrap text-[10px] font-bold text-[#0284C7]">
+                    <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 bg-white px-3 py-1 rounded-lg border border-sky-200/80 shadow-sm flex items-center gap-1.5 whitespace-nowrap text-[10px] font-bold text-[#0284C7]">
                       <span className="relative flex h-2 w-2">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#008FFF] opacity-75" />
                         <span className="relative inline-flex rounded-full h-2 w-2 bg-[#008FFF]" />
@@ -146,7 +146,7 @@ export default function LeadershipShowcase() {
 
                   {/* Role Badge, Name, Title & Metrics */}
                   <div className="flex-1 text-center sm:text-left space-y-2.5 pt-1">
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F0F9FF] border border-sky-200/80 text-[#0284C7]">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#F0F9FF] border border-sky-200/80 text-[#0284C7]">
                       <RoleIcon className="w-3.5 h-3.5 text-[#008FFF]" />
                       <span className="text-[10.5px] font-bold uppercase tracking-[0.14em]">
                         {leader.badge}
@@ -203,7 +203,7 @@ export default function LeadershipShowcase() {
                     {leader.domains.map((tag) => (
                       <span
                         key={tag}
-                        className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#F4F9FF] text-slate-700 border border-sky-200/70 hover:border-[#008FFF] hover:bg-[#008FFF] hover:text-white transition-all duration-200"
+                        className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F4F9FF] text-slate-700 border border-sky-200/70 hover:border-[#008FFF] hover:bg-[#008FFF] hover:text-white transition-all duration-200"
                       >
                         {tag}
                       </span>

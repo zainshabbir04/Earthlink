@@ -31,7 +31,7 @@ export default function CareersPage() {
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-[20px] lg:px-[50px] pt-28 pb-16 lg:pt-32 lg:pb-20">
           <div className="max-w-2xl space-y-5">
-            <div className="inline-flex items-center gap-2.5 bg-[#031226]/80 border border-cyan-300/50 backdrop-blur-md shadow-[0_6px_24px_rgba(0,143,255,0.28)] rounded-full px-4 py-1.5">
+            <div className="inline-flex items-center gap-2.5 bg-[#031226]/80 border border-cyan-300/50 backdrop-blur-md shadow-[0_6px_24px_rgba(0,143,255,0.28)] rounded-lg px-4 py-1.5">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-300 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-300" />
@@ -65,7 +65,7 @@ export default function CareersPage() {
           {/* Centered Hero Badge + Eye-Catching Main Heading */}
           <div>
             <div className="flex flex-col items-center text-center mb-12 lg:mb-14 space-y-4">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#008FFF]/10 border border-[#008FFF]/30">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-[#008FFF]/10 border border-[#008FFF]/30">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#008FFF] opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#008FFF]" />
@@ -126,7 +126,7 @@ export default function CareersPage() {
 
                   {/* Bottom Tag & Sliding Signal Indicator */}
                   <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F0F9FF] border border-sky-200/80 text-[10px] font-mono font-bold uppercase tracking-wider text-[#0284C7]">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#F0F9FF] border border-sky-200/80 text-[10px] font-mono font-bold uppercase tracking-wider text-[#0284C7]">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#008FFF]" />
                       {item.tag}
                     </span>

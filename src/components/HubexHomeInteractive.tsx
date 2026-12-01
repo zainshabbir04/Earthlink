@@ -79,7 +79,7 @@ export default function HubexHomeInteractive() {
         <div className="relative z-10 w-full max-w-7xl mx-auto px-[20px] lg:px-[50px] pt-24 pb-12 lg:pt-28 lg:pb-16">
           <div className="max-w-[520px] space-y-3.5">
             {/* Full Company Name Hero Badge */}
-            <div className="inline-flex items-center gap-2.5 bg-white/10 border border-sky-300/35 backdrop-blur-md shadow-[0_6px_20px_rgba(0,143,255,0.2)] rounded-full px-4 py-1.5">
+            <div className="inline-flex items-center gap-2.5 bg-white/10 border border-sky-300/35 backdrop-blur-md shadow-[0_6px_20px_rgba(0,143,255,0.2)] rounded-lg px-4 py-1.5">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-300 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-300" />
@@ -113,7 +113,7 @@ export default function HubexHomeInteractive() {
             <div className="pt-2 flex flex-wrap items-center gap-3.5">
               <Link
                 href="/services"
-                className="bg-gradient-to-r from-[#008FFF] to-[#0FA4E8] hover:from-[#0284C7] hover:to-[#008FFF] !text-white text-xs sm:text-[13px] font-bold uppercase tracking-wider rounded-full h-[46px] px-7 inline-flex items-center justify-center gap-2 shadow-[0_10px_28px_rgba(0,143,255,0.42)] transition-all whitespace-nowrap"
+                className="bg-gradient-to-r from-[#008FFF] to-[#0FA4E8] hover:from-[#0284C7] hover:to-[#008FFF] !text-white text-xs sm:text-[13px] font-bold uppercase tracking-wider rounded-xl h-[46px] px-7 inline-flex items-center justify-center gap-2 shadow-[0_10px_28px_rgba(0,143,255,0.42)] transition-all whitespace-nowrap"
               >
                 <span>EXPLORE OUR SOLUTIONS</span>
                 <span>→</span>
@@ -121,7 +121,7 @@ export default function HubexHomeInteractive() {
 
               <Link
                 href="/contact"
-                className="bg-white/10 hover:bg-white !text-white hover:!text-slate-900 text-xs sm:text-[13px] uppercase tracking-wider border border-white/50 hover:border-white backdrop-blur-md rounded-full font-bold transition-all h-[46px] px-7 inline-flex items-center justify-center gap-2 shadow-sm whitespace-nowrap"
+                className="bg-white/10 hover:bg-white !text-white hover:!text-slate-900 text-xs sm:text-[13px] uppercase tracking-wider border border-white/50 hover:border-white backdrop-blur-md rounded-xl font-bold transition-all h-[46px] px-7 inline-flex items-center justify-center gap-2 shadow-sm whitespace-nowrap"
               >
                 <span>TALK TO OUR EXPERTS</span>
                 <span>→</span>
@@ -137,7 +137,7 @@ export default function HubexHomeInteractive() {
       <section className="py-[40px] md:py-[65px] border-t border-b border-[#141414] relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 lg:px-[50px]">
           <div className="flex flex-col items-center text-center mb-8 md:mb-12">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#008FFF]/10 border border-[#008FFF]/30 mb-3">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-[#008FFF]/10 border border-[#008FFF]/30 mb-3">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#008FFF] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#008FFF]" />
@@ -195,7 +195,7 @@ export default function HubexHomeInteractive() {
               ].map((city, idx) => (
                 <div
                   key={idx}
-                  className="inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-[#000000] border border-[#272727] hover:border-[#008FFF] shadow-sm hover:shadow-md transition-all text-sm sm:text-[15px] font-bold text-slate-800 shrink-0 group"
+                  className="inline-flex items-center gap-3 px-6 py-3.5 rounded-xl bg-[#000000] border border-[#272727] hover:border-[#008FFF] shadow-sm hover:shadow-md transition-all text-sm sm:text-[15px] font-bold text-slate-800 shrink-0 group"
                 >
                   <span className="relative flex h-2.5 w-2.5">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand_cyan opacity-60" />
@@ -250,7 +250,7 @@ export default function HubexHomeInteractive() {
                   <span className="text-3xl sm:text-4xl font-black tracking-normal text-transparent bg-clip-text bg-gradient-to-r from-[#0F172A] via-[#0284C7] to-[#008FFF]">
                     <AnimatedCounter value={item.value} duration={1700} />
                   </span>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#008FFF]/10 text-[#0284C7]">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-lg bg-[#008FFF]/10 text-[#0284C7]">
                     {item.unit}
                   </span>
                 </div>
@@ -286,7 +286,7 @@ export default function HubexHomeInteractive() {
         <div className="max-w-7xl mx-auto px-[20px] lg:px-[50px] relative z-10">
           {/* Eye-Catching Centered Header */}
           <div className="flex flex-col items-center text-center mb-6 lg:mb-8">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-[#008FFF]/35 shadow-sm mb-2.5 backdrop-blur-sm">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-white/95 border border-[#008FFF]/35 shadow-sm mb-2.5 backdrop-blur-sm">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#008FFF] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#008FFF]" />
@@ -302,7 +302,7 @@ export default function HubexHomeInteractive() {
                 Enterprise Services
               </span>
             </h2>
-            <p className="text-slate-800 font-semibold text-sm sm:text-base max-w-xl mt-2 bg-white/70 backdrop-blur-sm px-4 py-1.5 rounded-full shadow-sm">
+            <p className="text-slate-800 font-semibold text-sm sm:text-base max-w-xl mt-2 bg-white/70 backdrop-blur-sm px-4 py-1.5 rounded-lg shadow-sm">
               Carrier-grade optical connectivity, cloud, and cybersecurity engineered for zero-downtime enterprise operations.
             </p>
           </div>
@@ -380,7 +380,7 @@ export default function HubexHomeInteractive() {
                     alt="EARTHLINK Broadband"
                     className="w-28 h-auto object-contain mb-1.5"
                   />
-                  <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#0284C7] bg-[#008FFF]/10 px-2.5 py-0.5 rounded-full">
+                  <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#0284C7] bg-[#008FFF]/10 px-2.5 py-0.5 rounded-lg">
                     Services Hub
                   </span>
                 </div>
@@ -476,7 +476,7 @@ export default function HubexHomeInteractive() {
                     className={`absolute ${tooltipPos} w-[310px] opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 z-[90] pointer-events-none`}
                   >
                     <div className="relative bg-white border-2 border-[#008FFF] p-4 rounded-2xl shadow-[0_24px_60px_rgba(15,23,42,0.22)]">
-                      <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-wider text-[#008FFF] bg-[#008FFF]/10 px-2 py-0.5 rounded-full mb-1.5">
+                      <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-wider text-[#008FFF] bg-[#008FFF]/10 px-2 py-0.5 rounded-lg mb-1.5">
                         {srv.category}
                       </span>
                       <p className="text-slate-900 font-extrabold text-sm mb-1 leading-snug">
@@ -523,7 +523,7 @@ export default function HubexHomeInteractive() {
       <section className="py-[45px] lg:py-[65px] relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-[20px] lg:px-[50px]">
           <div className="flex flex-col items-center text-center mb-10">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#008FFF]/10 border border-[#008FFF]/30 mb-3">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-[#008FFF]/10 border border-[#008FFF]/30 mb-3">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#008FFF] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#008FFF]" />
@@ -600,7 +600,7 @@ export default function HubexHomeInteractive() {
       <section className="py-[40px] lg:py-[65px] relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-[20px] lg:px-[50px]">
           <div className="flex flex-col items-center text-center mb-10">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#008FFF]/10 border border-[#008FFF]/30 mb-3">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-[#008FFF]/10 border border-[#008FFF]/30 mb-3">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
@@ -741,7 +741,7 @@ export default function HubexHomeInteractive() {
 
         <div className="relative z-10 max-w-6xl mx-auto px-[20px] lg:px-[50px]">
           <div className="flex flex-col items-center text-center mb-12 lg:mb-14">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#008FFF]/10 border border-[#008FFF]/30 mb-3">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-lg bg-[#008FFF]/10 border border-[#008FFF]/30 mb-3">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#008FFF] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#008FFF]" />
@@ -850,7 +850,7 @@ export default function HubexHomeInteractive() {
                         {/* Mobile Inline Expanded Answer */}
                         {isSelected && (
                           <div className="lg:hidden mt-2 rounded-2xl bg-white border border-sky-200 p-4 shadow-sm">
-                            <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-wider text-[#0284C7] bg-[#008FFF]/10 px-2.5 py-1 rounded-full mb-2">
+                            <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-wider text-[#0284C7] bg-[#008FFF]/10 px-2.5 py-1 rounded-lg mb-2">
                               {faq.highlight}
                             </span>
                             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -879,7 +879,7 @@ export default function HubexHomeInteractive() {
                       <div className="relative z-10 flex items-center justify-between gap-4 mb-4">
                         <span
                           style={{ color: "#E0F2FE" }}
-                          className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 border border-white/25 backdrop-blur-sm text-[11px] font-mono font-bold uppercase tracking-[0.16em]"
+                          className="inline-flex items-center gap-2 px-3.5 py-1 rounded-lg bg-white/15 border border-white/25 backdrop-blur-sm text-[11px] font-mono font-bold uppercase tracking-[0.16em]"
                         >
                           <span className="w-1.5 h-1.5 rounded-full bg-cyan-300" />
                           {activeFaq.tag}

@@ -29,7 +29,7 @@ export default function ServiceCard({
           <div className="w-12 h-12 rounded-xl bg-brand-cyan/10 border border-brand-cyan/20 flex items-center justify-center text-brand-cyan group-hover:bg-brand-cyan group-hover:text-white transition-all duration-300">
             <ServiceIcon name={service.iconName} className="w-6 h-6" />
           </div>
-          <span className="text-xs font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-slate-100 text-slate-600 group-hover:bg-brand-cyan/10 group-hover:text-brand-cyanDark transition-colors">
+          <span className="text-xs font-mono uppercase tracking-wider px-3 py-1 rounded-lg bg-slate-100 text-slate-600 group-hover:bg-brand-cyan/10 group-hover:text-brand-cyanDark transition-colors">
             {service.category}
           </span>
         </div>

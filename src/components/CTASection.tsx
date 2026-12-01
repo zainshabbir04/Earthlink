@@ -42,7 +42,7 @@ export default function CTASection({
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Column: Bold Editorial Heading, Subtitle & Dual CTA Buttons */}
             <div className="lg:col-span-7 text-left space-y-5">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/25 backdrop-blur-md">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-white/15 border border-white/25 backdrop-blur-md">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-300 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-300" />

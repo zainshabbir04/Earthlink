@@ -27,7 +27,7 @@ export default function PortfolioSection() {
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl space-y-3">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-cyan/10 text-brand-cyanDark text-xs font-mono font-semibold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-brand-cyan/10 text-brand-cyanDark text-xs font-mono font-semibold uppercase tracking-wider">
               <Layers className="w-3.5 h-3.5" />
               Infrastructure Portfolio & Field Deployments
             </span>
@@ -88,7 +88,7 @@ export default function PortfolioSection() {
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/40 to-transparent" />
 
                 <div className="absolute top-4 left-4">
-                  <span className="px-3 py-1 rounded-full bg-brand-cyan text-white text-xs font-mono font-semibold shadow-md">
+                  <span className="px-3 py-1 rounded-lg bg-brand-cyan text-white text-xs font-mono font-semibold shadow-md">
                     {project.category}
                   </span>
                 </div>
