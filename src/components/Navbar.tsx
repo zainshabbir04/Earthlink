@@ -31,10 +31,17 @@ export default function Navbar() {
     pathname === "/contact";
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
+    const onScroll = () => {
+      const heroThreshold = window.innerWidth >= 1024 ? 540 : 440;
+      setScrolled(window.scrollY > heroThreshold);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -49,23 +56,21 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Sticky/Fixed Top Header — Unchanged Transparent Over Hero Banner, Deep-Navy Optical Floating Card Dock When Scrolled */}
+      {/* Top Header — Naturally Anchored Transparent Over Hero Banner, Smooth Borderless Floating Card Dock Once Scrolled Past Banner */}
       <header
-        className={`fixed top-0 inset-x-0 z-50 w-full transition-all duration-300 ${
-          isTransparent ? "pt-0 px-0" : "pt-3 px-4 sm:px-6"
+        className={`top-0 inset-x-0 z-50 w-full transition-all duration-300 ${
+          isTransparent
+            ? "absolute pt-0 px-0"
+            : "fixed pt-3 px-4 sm:px-6"
         }`}
       >
         <div
           className={`relative mx-auto flex items-center justify-between transition-all duration-300 ${
             isTransparent
               ? "max-w-7xl px-5 lg:px-10 h-[86px] bg-transparent"
-              : "max-w-6xl px-5 lg:px-7 h-[70px] rounded-2xl bg-hubex-banner backdrop-blur-xl border border-cyan-300/35 shadow-[0_18px_45px_rgba(3,18,38,0.36)]"
+              : "max-w-6xl px-5 lg:px-7 h-[70px] rounded-2xl bg-hubex-banner backdrop-blur-xl shadow-[0_16px_42px_rgba(3,18,38,0.32)]"
           }`}
         >
-          {/* Subtle Top Optical Accent Hairline on Scrolled Floating Card */}
-          {!isTransparent && (
-            <div className="pointer-events-none absolute top-0 inset-x-10 h-[2px] bg-gradient-to-r from-transparent via-[#38BDF8] to-transparent" />
-          )}
 
           {/* Left: Official EARTHLINK Logo (Crisp White/Cyan Logo Over Both Dark Hero & Deep-Navy Scrolled Dock) */}
           <Link
