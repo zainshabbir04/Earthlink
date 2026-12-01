@@ -17,7 +17,6 @@ const LEADERS = [
       { value: "99.99% SLA", label: "Core Uptime Guarantee" },
     ],
     bio1: `As Chief Executive Officer and visionary founder of ${BRAND_INFO.companyName}, Mudassar Riaz has spearheaded the company's transformation into one of the region's most trusted carrier-grade optical ISPs.`,
-    bio2: "With an extensive background in optical telecommunications engineering, transmission systems, and telecom regulatory governance, Mudassar champions a culture of uncompromising SLA delivery — overseeing more than 1,200+ kilometers of subterranean armored conduits across regional business corridors along M-0, M-1, and the GT Road.",
     quote: `“Our foundational promise at ${BRAND_INFO.companyName} has never wavered: to build a transmission network so resilient and fast that modern enterprises never have to compromise on bandwidth. Every kilometer of network infrastructure we lay is engineered for future generations.”`,
     attribution: "— Mudassar Riaz, CEO",
     domains: [
@@ -39,7 +38,6 @@ const LEADERS = [
       { value: "Tier-1 Assets", label: "Cisco & Juniper Routing" },
     ],
     bio1: `As Chief Financial Officer and co-founder, Mubashir Riaz oversees financial strategy, capital investments in next-generation optical infrastructure, asset stewardship, and commercial risk management at ${BRAND_INFO.companyName}`,
-    bio2: `Mubashir has been instrumental in structuring strategic capital allocations that enabled ${BRAND_INFO.shortName} to acquire Tier-1 routing assets from Cisco and Juniper, deploy cutting-edge subscriber distribution, and maintain a robust, debt-efficient balance sheet with transparent enterprise pricing.`,
     quote: `“Sustainable telecommunications infrastructure demands disciplined capital allocation and long-term vision. At ${BRAND_INFO.shortName}, our financial strategy is directly aligned with engineering excellence — ensuring continuous reinvestment into network resilience and local customer support.”`,
     attribution: "— Mubashir Riaz, CFO",
     domains: [
@@ -178,10 +176,9 @@ export default function LeadershipShowcase() {
                   </div>
                 </div>
 
-                {/* Bio Paragraphs */}
-                <div className="space-y-3 text-sm text-slate-700 leading-relaxed font-medium border-t border-slate-100 pt-5">
+                {/* Bio Paragraph */}
+                <div className="text-sm text-slate-700 leading-relaxed font-medium border-t border-slate-100 pt-5">
                   <p>{leader.bio1}</p>
-                  <p className="text-slate-600 font-normal">{leader.bio2}</p>
                 </div>
 
                 {/* Minimalist Quote Block */}
