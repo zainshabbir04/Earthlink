@@ -13,12 +13,14 @@ import {
   Phone,
   Layers,
   Gauge,
+  Briefcase,
 } from "lucide-react";
 import { BRAND_INFO, SERVICES_DATA } from "@/data/siteData";
 
-type FormTab = "business" | "general";
+type FormTab = "business" | "sales" | "general";
 
 const OFFICIAL_EMAIL = "info@earthlinkbroadband.com.pk";
+const SALES_EMAIL = "sales@earthlinkbroadband.com.pk";
 
 const BANDWIDTH_TIERS = [
   {
@@ -76,12 +78,15 @@ export default function ContactInteractive() {
     setPreparedMailto(null);
   };
 
+  const targetEmail = activeTab === "sales" ? SALES_EMAIL : OFFICIAL_EMAIL;
+  const isEnterpriseMode = activeTab === "business" || activeTab === "sales";
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const nextErrors: Record<string, string> = {};
 
     if (!fullName.trim()) nextErrors.fullName = "Please enter your full name";
-    if (activeTab === "business" && !companyName.trim())
+    if (isEnterpriseMode && !companyName.trim())
       nextErrors.companyName = "Please enter your company name";
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
       nextErrors.email = "Please enter a valid email address";
@@ -95,7 +100,9 @@ export default function ContactInteractive() {
     }
 
     const modeLabel =
-      activeTab === "business"
+      activeTab === "sales"
+        ? "Sales Inquiry"
+        : activeTab === "business"
         ? "Enterprise Connectivity Inquiry"
         : "General Inquiry";
 
@@ -109,14 +116,14 @@ export default function ContactInteractive() {
       `Organization: ${companyName || "N/A"}`,
       `Email: ${email}`,
       `Phone: ${phone}`,
-      activeTab === "business" ? `Solution: ${selectedService}` : "",
-      activeTab === "business" ? `Target Capacity: ${bandwidthTier}` : "",
+      isEnterpriseMode ? `Solution: ${selectedService}` : "",
+      isEnterpriseMode ? `Target Capacity: ${bandwidthTier}` : "",
       `Details: ${message}`,
     ]
       .filter(Boolean)
       .join("\n");
 
-    const mailtoUrl = `mailto:${OFFICIAL_EMAIL}?subject=${subject}&body=${encodeURIComponent(
+    const mailtoUrl = `mailto:${targetEmail}?subject=${subject}&body=${encodeURIComponent(
       bodyLines
     )}`;
 
@@ -155,9 +162,9 @@ export default function ContactInteractive() {
             </div>
           </div>
 
-          {/* Unique 2-Column Tactile Mode Switcher */}
+          {/* Unique 3-Column Tactile Mode Switcher (Business, Sales, General) */}
           <div
-            className="grid grid-cols-1 sm:grid-cols-2 gap-3"
+            className="grid grid-cols-1 sm:grid-cols-3 gap-2.5"
             role="tablist"
             aria-label="Inquiry Type"
           >
@@ -166,7 +173,7 @@ export default function ContactInteractive() {
               role="tab"
               aria-selected={activeTab === "business"}
               onClick={() => handleTabChange("business")}
-              className={`group relative flex items-center gap-3.5 p-3.5 rounded-2xl border text-left transition-all duration-300 ${
+              className={`group relative flex items-center gap-3 p-3 rounded-2xl border text-left transition-all duration-300 ${
                 activeTab === "business"
                   ? "bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#0284C7] border-transparent shadow-[0_12px_28px_rgba(0,143,255,0.3)]"
                   : "bg-[#F8FBFF] hover:bg-white border-sky-100 hover:border-[#008FFF]/50"
@@ -174,7 +181,7 @@ export default function ContactInteractive() {
             >
               <span
                 style={activeTab === "business" ? { color: "#FFFFFF" } : undefined}
-                className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                   activeTab === "business"
                     ? "bg-white/20 border border-white/25"
                     : "bg-[#008FFF]/10 text-[#008FFF]"
@@ -185,7 +192,7 @@ export default function ContactInteractive() {
               <div className="min-w-0">
                 <span
                   style={activeTab === "business" ? { color: "#FFFFFF" } : undefined}
-                  className={`block text-xs sm:text-[13px] font-extrabold ${
+                  className={`block text-xs font-extrabold leading-tight ${
                     activeTab === "business" ? "" : "text-slate-900"
                   }`}
                 >
@@ -193,11 +200,52 @@ export default function ContactInteractive() {
                 </span>
                 <span
                   style={activeTab === "business" ? { color: "#E0F2FE" } : undefined}
-                  className={`block text-[11px] font-medium truncate ${
+                  className={`block text-[10px] font-medium truncate mt-0.5 ${
                     activeTab === "business" ? "" : "text-slate-500"
                   }`}
                 >
-                  DIA, MPLS &amp; Enterprise Fiber
+                  DIA, MPLS &amp; Fiber
+                </span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "sales"}
+              onClick={() => handleTabChange("sales")}
+              className={`group relative flex items-center gap-3 p-3 rounded-2xl border text-left transition-all duration-300 ${
+                activeTab === "sales"
+                  ? "bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#0284C7] border-transparent shadow-[0_12px_28px_rgba(0,143,255,0.3)]"
+                  : "bg-[#F8FBFF] hover:bg-white border-sky-100 hover:border-[#008FFF]/50"
+              }`}
+            >
+              <span
+                style={activeTab === "sales" ? { color: "#FFFFFF" } : undefined}
+                className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                  activeTab === "sales"
+                    ? "bg-white/20 border border-white/25"
+                    : "bg-[#008FFF]/10 text-[#008FFF]"
+                }`}
+              >
+                <Briefcase className="w-4 h-4" />
+              </span>
+              <div className="min-w-0">
+                <span
+                  style={activeTab === "sales" ? { color: "#FFFFFF" } : undefined}
+                  className={`block text-xs font-extrabold leading-tight ${
+                    activeTab === "sales" ? "" : "text-slate-900"
+                  }`}
+                >
+                  Sales Inquiry
+                </span>
+                <span
+                  style={activeTab === "sales" ? { color: "#E0F2FE" } : undefined}
+                  className={`block text-[10px] font-medium truncate mt-0.5 ${
+                    activeTab === "sales" ? "" : "text-slate-500"
+                  }`}
+                >
+                  Quotes &amp; Packages
                 </span>
               </div>
             </button>
@@ -207,7 +255,7 @@ export default function ContactInteractive() {
               role="tab"
               aria-selected={activeTab === "general"}
               onClick={() => handleTabChange("general")}
-              className={`group relative flex items-center gap-3.5 p-3.5 rounded-2xl border text-left transition-all duration-300 ${
+              className={`group relative flex items-center gap-3 p-3 rounded-2xl border text-left transition-all duration-300 ${
                 activeTab === "general"
                   ? "bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#0284C7] border-transparent shadow-[0_12px_28px_rgba(0,143,255,0.3)]"
                   : "bg-[#F8FBFF] hover:bg-white border-sky-100 hover:border-[#008FFF]/50"
@@ -215,7 +263,7 @@ export default function ContactInteractive() {
             >
               <span
                 style={activeTab === "general" ? { color: "#FFFFFF" } : undefined}
-                className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
                   activeTab === "general"
                     ? "bg-white/20 border border-white/25"
                     : "bg-[#008FFF]/10 text-[#008FFF]"
@@ -226,7 +274,7 @@ export default function ContactInteractive() {
               <div className="min-w-0">
                 <span
                   style={activeTab === "general" ? { color: "#FFFFFF" } : undefined}
-                  className={`block text-xs sm:text-[13px] font-extrabold ${
+                  className={`block text-xs font-extrabold leading-tight ${
                     activeTab === "general" ? "" : "text-slate-900"
                   }`}
                 >
@@ -234,11 +282,11 @@ export default function ContactInteractive() {
                 </span>
                 <span
                   style={activeTab === "general" ? { color: "#E0F2FE" } : undefined}
-                  className={`block text-[11px] font-medium truncate ${
+                  className={`block text-[10px] font-medium truncate mt-0.5 ${
                     activeTab === "general" ? "" : "text-slate-500"
                   }`}
                 >
-                  Support, Billing &amp; Questions
+                  Support &amp; Billing
                 </span>
               </div>
             </button>
@@ -273,7 +321,7 @@ export default function ContactInteractive() {
             {/* Company Name */}
             <div className="space-y-1.5">
               <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600">
-                {activeTab === "business"
+                {isEnterpriseMode
                   ? "Company / Organization *"
                   : "Company (Optional)"}
               </label>
@@ -339,7 +387,7 @@ export default function ContactInteractive() {
             </div>
           </div>
 
-          {activeTab === "business" && (
+          {isEnterpriseMode && (
             <div className="space-y-4">
               {/* Solution Dropdown */}
               <div className="space-y-1.5">
@@ -446,7 +494,7 @@ export default function ContactInteractive() {
                   className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#0B1F3A] hover:bg-[#008FFF] text-xs sm:text-sm font-bold transition-colors"
                 >
                   <Mail className="w-4 h-4" />
-                  <span>Open Email to {OFFICIAL_EMAIL}</span>
+                  <span>Open Email to {targetEmail}</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
               )}
@@ -454,7 +502,11 @@ export default function ContactInteractive() {
 
             <div className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500">
               <ShieldCheck className="w-4 h-4 text-[#008FFF] shrink-0" />
-              <span>Direct EARTHLINK Enterprise Desk</span>
+              <span>
+                {activeTab === "sales"
+                  ? `Direct Sales Desk · ${SALES_EMAIL}`
+                  : "Direct EARTHLINK Enterprise Desk"}
+              </span>
             </div>
           </div>
         </form>
