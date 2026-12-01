@@ -23,7 +23,7 @@ export default function ContactPage() {
   return (
     <div className="bg-black-gradient text-white overflow-hidden">
       {/* Full-Width Contact Us Hero Image Banner (Hero Badge + Main Heading Only — Subheading Removed) */}
-      <section className="relative w-full overflow-hidden min-h-[440px] sm:min-h-[480px] lg:min-h-[540px] flex items-center">
+      <section className="relative w-full overflow-hidden min-h-[560px] sm:min-h-[600px] lg:min-h-[660px] flex items-center">
         {/* Background Contact Us Banner Image */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

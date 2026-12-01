@@ -15,7 +15,7 @@ export default function CareersPage() {
   return (
     <div className="bg-black-gradient text-white overflow-hidden">
       {/* Full-Width Careers Hero Image Banner (Hero Badge + Main Heading Only) */}
-      <section className="relative w-full overflow-hidden min-h-[440px] sm:min-h-[480px] lg:min-h-[540px] flex items-center">
+      <section className="relative w-full overflow-hidden min-h-[560px] sm:min-h-[600px] lg:min-h-[660px] flex items-center">
         {/* Background Careers Banner Image */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

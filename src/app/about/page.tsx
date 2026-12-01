@@ -41,7 +41,7 @@ export default function AboutPage() {
   return (
     <div className="bg-black-gradient text-white overflow-hidden">
       {/* Full-Width About Us Hero Image Banner */}
-      <section className="relative w-full overflow-hidden min-h-[460px] sm:min-h-[500px] lg:min-h-[550px] flex items-center">
+      <section className="relative w-full overflow-hidden min-h-[560px] sm:min-h-[600px] lg:min-h-[660px] flex items-center">
         {/* Background Hero Image (Subtle Blur + Slight Scale to Prevent Edge Bleed) */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
