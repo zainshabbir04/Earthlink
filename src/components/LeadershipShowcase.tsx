@@ -17,7 +17,8 @@ const LEADERS = [
       { value: "99.99% SLA", label: "Core Uptime Guarantee" },
     ],
     bio1: `As Chief Executive Officer and visionary founder of ${BRAND_INFO.companyName}, Mudassar Riaz has spearheaded the company's transformation into one of the region's most trusted carrier-grade optical ISPs.`,
-    quote: `“Our foundational promise at ${BRAND_INFO.companyName} has never wavered: to build a transmission network so resilient and fast that modern enterprises never have to compromise on bandwidth. Every kilometer of network infrastructure we lay is engineered for future generations.”`,
+    quote:
+      "“At EARTHLINK Broadband, our commitment is to deliver reliable, high-performance connectivity that empowers businesses to grow without limits. Every network we build is designed for reliability, scalability, and the future.”",
     attribution: "— Mudassar Riaz, CEO",
     domains: [
       "Optical Network Architecture",
@@ -38,7 +39,8 @@ const LEADERS = [
       { value: "Tier-1 Assets", label: "Cisco & Juniper Routing" },
     ],
     bio1: `As Chief Financial Officer and co-founder, Mubashir Riaz oversees financial strategy, capital investments in next-generation optical infrastructure, asset stewardship, and commercial risk management at ${BRAND_INFO.companyName}`,
-    quote: `“Sustainable telecommunications infrastructure demands disciplined capital allocation and long-term vision. At ${BRAND_INFO.shortName}, our financial strategy is directly aligned with engineering excellence — ensuring continuous reinvestment into network resilience and local customer support.”`,
+    quote:
+      "“At EARTHLINK Broadband, we believe sustainable growth comes from disciplined financial management and long-term investment. Our focus remains on strengthening network infrastructure, ensuring operational efficiency, and delivering lasting value to our customers.”",
     attribution: "— Mubashir Riaz, CFO",
     domains: [
       "Capital Infrastructure Investment",
@@ -81,9 +83,9 @@ export default function LeadershipShowcase() {
             inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#008FFF]/10 border border-[#008FFF]/30 shadow-xs">
             <Users className="w-3.5 h-3.5 text-[#008FFF]" />
-            <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.18em] text-slate-700">
+            <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.18em] text-[#0284C7]">
               Executive Leadership Team
             </span>
           </div>
@@ -116,14 +118,14 @@ export default function LeadershipShowcase() {
                     : "opacity-0 translate-y-10"
                 }`}
               >
-                {/* Animated Top Accent Line Expanding on Hover */}
-                <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[3px] w-0 group-hover:w-full bg-gradient-to-r from-transparent via-[#008FFF] to-transparent transition-all duration-500" />
+                {/* Subtle Top Sky-Blue Optical Accent Line */}
+                <div className="pointer-events-none absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#008FFF]/70 via-[#0FA4E8]/80 to-[#06B6D4]/70 opacity-75 group-hover:opacity-100 transition-opacity duration-300" />
 
                 {/* Top Row: Portrait + Role + Name + Metrics */}
                 <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
                   {/* Framed Portrait with Subtle Hover Scale */}
                   <div className="relative w-40 sm:w-44 shrink-0">
-                    <div className="relative rounded-2xl overflow-hidden bg-slate-50 p-1.5 border border-slate-200 group-hover:border-[#008FFF]/40 shadow-sm transition-colors duration-300">
+                    <div className="relative rounded-2xl overflow-hidden bg-[#F4F9FF] p-1.5 border border-sky-200/80 group-hover:border-[#008FFF]/50 shadow-sm transition-colors duration-300">
                       <div className="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-white">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
@@ -133,7 +135,7 @@ export default function LeadershipShowcase() {
                         />
                       </div>
                     </div>
-                    <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 bg-white px-3 py-1 rounded-full border border-slate-200 shadow-sm flex items-center gap-1.5 whitespace-nowrap text-[10px] font-bold text-slate-700">
+                    <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 bg-white px-3 py-1 rounded-full border border-sky-200/80 shadow-sm flex items-center gap-1.5 whitespace-nowrap text-[10px] font-bold text-[#0284C7]">
                       <span className="relative flex h-2 w-2">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#008FFF] opacity-75" />
                         <span className="relative inline-flex rounded-full h-2 w-2 bg-[#008FFF]" />
@@ -144,7 +146,7 @@ export default function LeadershipShowcase() {
 
                   {/* Role Badge, Name, Title & Metrics */}
                   <div className="flex-1 text-center sm:text-left space-y-2.5 pt-1">
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200/90 text-slate-700">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F0F9FF] border border-sky-200/80 text-[#0284C7]">
                       <RoleIcon className="w-3.5 h-3.5 text-[#008FFF]" />
                       <span className="text-[10.5px] font-bold uppercase tracking-[0.14em]">
                         {leader.badge}
@@ -162,12 +164,12 @@ export default function LeadershipShowcase() {
                       {leader.metrics.map((m) => (
                         <div
                           key={m.label}
-                          className="px-3.5 py-2.5 rounded-xl bg-slate-50 group-hover:bg-white border border-slate-200/80 transition-colors duration-300"
+                          className="px-3.5 py-2.5 rounded-xl bg-[#F4F9FF] group-hover:bg-[#EAF5FF]/70 border border-sky-100 transition-colors duration-300"
                         >
-                          <div className="text-xs sm:text-sm font-extrabold font-mono text-slate-900">
+                          <div className="text-xs sm:text-sm font-extrabold font-mono text-[#0284C7]">
                             {m.value}
                           </div>
-                          <div className="text-[10px] font-medium text-slate-500 mt-0.5">
+                          <div className="text-[10px] font-medium text-slate-600 mt-0.5">
                             {m.label}
                           </div>
                         </div>
@@ -177,31 +179,31 @@ export default function LeadershipShowcase() {
                 </div>
 
                 {/* Bio Paragraph */}
-                <div className="text-sm text-slate-700 leading-relaxed font-medium border-t border-slate-100 pt-5">
+                <div className="text-sm text-slate-700 leading-relaxed font-medium border-t border-sky-100 pt-5">
                   <p>{leader.bio1}</p>
                 </div>
 
-                {/* Minimalist Quote Block */}
-                <div className="relative rounded-2xl bg-slate-50/90 border border-slate-200/80 border-l-4 border-l-slate-900 group-hover:border-l-[#008FFF] p-5 space-y-2.5 transition-colors duration-300">
-                  <Quote className="w-5 h-5 text-slate-400 group-hover:text-[#008FFF] transition-colors" />
+                {/* Soft Sky-Tinted Quote Block */}
+                <div className="relative rounded-2xl bg-gradient-to-br from-[#F4F9FF] to-[#EAF5FF]/80 border border-sky-200/70 border-l-4 border-l-[#008FFF] p-5 space-y-2.5 transition-colors duration-300">
+                  <Quote className="w-5 h-5 text-[#008FFF]" />
                   <p className="text-xs sm:text-sm italic font-medium text-slate-800 leading-relaxed">
                     {leader.quote}
                   </p>
-                  <div className="text-xs font-extrabold text-slate-900">
+                  <div className="text-xs font-extrabold text-[#0284C7]">
                     {leader.attribution}
                   </div>
                 </div>
 
                 {/* Strategic Domain Focus Tags */}
                 <div className="space-y-2.5 pt-1">
-                  <span className="text-[11px] font-extrabold text-slate-500 uppercase tracking-[0.14em] block">
+                  <span className="text-[11px] font-extrabold text-[#0284C7] uppercase tracking-[0.14em] block">
                     Strategic Domain Focus
                   </span>
                   <div className="flex flex-wrap gap-2">
                     {leader.domains.map((tag) => (
                       <span
                         key={tag}
-                        className="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-50 text-slate-700 border border-slate-200 hover:border-slate-900 hover:bg-slate-900 hover:text-white transition-all duration-200"
+                        className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#F4F9FF] text-slate-700 border border-sky-200/70 hover:border-[#008FFF] hover:bg-[#008FFF] hover:text-white transition-all duration-200"
                       >
                         {tag}
                       </span>
