@@ -22,7 +22,7 @@ export default function OpticalGridShowcase() {
         {/* 1080p Holographic Pakistan Optical Network Video */}
         <div className="relative w-full aspect-[16/9] bg-[#050D1A] overflow-hidden">
           <video
-            src="/pakistan-optical-grid.mp4?v=2"
+            src="/pakistan-optical-grid.mp4?v=3"
             poster="/pakistan-optical-grid.jpg"
             autoPlay
             loop
