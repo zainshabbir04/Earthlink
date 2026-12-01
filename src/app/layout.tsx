@@ -3,7 +3,6 @@ import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import WifiCursor from "@/components/WifiCursor";
 import GlobalMotionEngine from "@/components/GlobalMotionEngine";
 import { BRAND_INFO } from "@/data/siteData";
 
@@ -62,7 +61,6 @@ export default function RootLayout({
     >
       <body className="bg-black-gradient font-sans antialiased text-white min-h-screen flex flex-col selection:bg-brand_cyan selection:text-black overflow-x-hidden">
         <GlobalMotionEngine />
-        <WifiCursor />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
