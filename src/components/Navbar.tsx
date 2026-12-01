@@ -49,15 +49,24 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Sticky/Fixed Top Header — Transparent Over Dark Hero Banners at Top, Frosted White When Scrolled */}
+      {/* Sticky/Fixed Top Header — Unchanged Transparent Over Hero Banner, Floating Card-Shaped Glass Dock When Scrolled */}
       <header
         className={`fixed top-0 inset-x-0 z-50 w-full transition-all duration-300 ${
-          isTransparent
-            ? "bg-transparent"
-            : "bg-white/95 backdrop-blur-md shadow-[0_4px_24px_rgba(11,31,58,0.1)] border-b border-sky-100/80"
+          isTransparent ? "pt-0 px-0" : "pt-3 px-4 sm:px-6"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-5 lg:px-10 flex items-center justify-between h-[86px]">
+        <div
+          className={`relative mx-auto flex items-center justify-between transition-all duration-300 ${
+            isTransparent
+              ? "max-w-7xl px-5 lg:px-10 h-[86px] bg-transparent"
+              : "max-w-6xl px-5 lg:px-7 h-[70px] rounded-2xl bg-white/92 backdrop-blur-xl border border-sky-200/85 shadow-[0_14px_40px_rgba(2,132,199,0.16)]"
+          }`}
+        >
+          {/* Subtle Top Optical Accent Hairline on Scrolled Floating Card */}
+          {!isTransparent && (
+            <div className="pointer-events-none absolute top-0 inset-x-10 h-[2px] bg-gradient-to-r from-transparent via-[#008FFF] to-transparent" />
+          )}
+
           {/* Left: Official EARTHLINK Logo (Auto-switches Light/Dark for Crisp Contrast) */}
           <Link
             href="/"
@@ -68,12 +77,20 @@ export default function Navbar() {
             <img
               src={isTransparent ? "/logo-dark.png" : "/logo-color.png"}
               alt="EARTHLINK Broadband (Pvt.) Ltd."
-              className="h-14 sm:h-16 lg:h-[74px] w-auto object-contain transition-all duration-300"
+              className={`w-auto object-contain transition-all duration-300 ${
+                isTransparent
+                  ? "h-14 sm:h-16 lg:h-[74px]"
+                  : "h-11 sm:h-12 lg:h-[54px]"
+              }`}
             />
           </Link>
 
           {/* Center: Clean Horizontal Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav
+            className={`hidden lg:flex items-center transition-all duration-300 ${
+              isTransparent ? "gap-8" : "gap-1.5"
+            }`}
+          >
             {NAV_LINKS.map((item) => {
               const isActive =
                 item.href === "/"
@@ -85,12 +102,18 @@ export default function Navbar() {
                   <div key={item.href} className="relative group">
                     <Link
                       href={item.href}
-                      className={`text-sm font-medium flex items-center gap-1 py-2 transition-colors ${
-                        isActive
-                          ? isTransparent
-                            ? "text-[#38BDF8] font-semibold"
-                            : "text-[#008FFF] font-semibold"
-                          : linkColorClass
+                      className={`text-sm flex items-center gap-1 transition-all duration-200 ${
+                        isTransparent
+                          ? `py-2 font-medium ${
+                              isActive
+                                ? "text-[#38BDF8] font-semibold"
+                                : linkColorClass
+                            }`
+                          : `px-3.5 py-2 rounded-lg font-semibold ${
+                              isActive
+                                ? "bg-[#F0F9FF] border border-sky-200/80 text-[#008FFF]"
+                                : "text-[#0B1F3A] hover:text-[#008FFF] hover:bg-[#F4F9FF]"
+                            }`
                       }`}
                     >
                       <span>{item.label}</span>
@@ -127,12 +150,18 @@ export default function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`text-sm font-medium transition-colors ${
-                    isActive
-                      ? isTransparent
-                        ? "text-[#38BDF8] font-semibold"
-                        : "text-[#008FFF] font-semibold"
-                      : linkColorClass
+                  className={`text-sm transition-all duration-200 ${
+                    isTransparent
+                      ? `font-medium ${
+                          isActive
+                            ? "text-[#38BDF8] font-semibold"
+                            : linkColorClass
+                        }`
+                      : `px-3.5 py-2 rounded-lg font-semibold ${
+                          isActive
+                            ? "bg-[#F0F9FF] border border-sky-200/80 text-[#008FFF]"
+                            : "text-[#0B1F3A] hover:text-[#008FFF] hover:bg-[#F4F9FF]"
+                        }`
                   }`}
                 >
                   {item.label}
@@ -145,7 +174,11 @@ export default function Navbar() {
           <div className="hidden lg:block">
             <Link
               href="/contact"
-              className="inline-flex items-center px-5 py-2.5 rounded-lg bg-[#008FFF] hover:bg-[#0284C7] text-white text-sm font-semibold shadow-[0_6px_18px_rgba(0,143,255,0.3)] hover:shadow-[0_10px_24px_rgba(0,143,255,0.4)] transition-all"
+              className={`inline-flex items-center text-white text-sm font-semibold transition-all ${
+                isTransparent
+                  ? "px-5 py-2.5 rounded-lg bg-[#008FFF] hover:bg-[#0284C7] shadow-[0_6px_18px_rgba(0,143,255,0.3)] hover:shadow-[0_10px_24px_rgba(0,143,255,0.4)]"
+                  : "px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#008FFF] to-[#0284C7] hover:from-[#0284C7] hover:to-[#0A192F] shadow-[0_8px_20px_rgba(0,143,255,0.32)]"
+              }`}
             >
               Get in Touch
             </Link>
