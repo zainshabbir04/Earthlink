@@ -458,10 +458,10 @@ export default function HubexHomeInteractive() {
                   style={{ left, top }}
                   className="absolute -translate-x-1/2 -translate-y-1/2 group cursor-pointer z-20 hover:z-50"
                 >
-                  {/* Service Heading Pill (High-Contrast Brand Blue Background for Crisp Visibility) */}
+                  {/* Service Heading Card Badge (Matching Rounded Card Shape) */}
                   <span
                     style={{ color: "#FFFFFF" }}
-                    className={`absolute ${labelPos} whitespace-nowrap font-bold text-sm xl:text-[15px] bg-gradient-to-r from-[#008FFF] to-[#0284C7] group-hover:from-[#0284C7] group-hover:to-[#0A192F] px-4 py-1.5 rounded-full border border-sky-300/60 shadow-[0_8px_22px_rgba(0,143,255,0.38)] group-hover:shadow-[0_12px_28px_rgba(2,132,199,0.5)] transition-all duration-300`}
+                    className={`absolute ${labelPos} whitespace-nowrap font-bold text-sm xl:text-[15px] bg-gradient-to-r from-[#008FFF] to-[#0284C7] group-hover:from-[#0284C7] group-hover:to-[#0A192F] px-4 py-2 rounded-xl border border-sky-300/60 shadow-[0_8px_22px_rgba(0,143,255,0.38)] group-hover:shadow-[0_12px_28px_rgba(2,132,199,0.5)] transition-all duration-300`}
                   >
                     {srv.shortTitle}
                   </span>
