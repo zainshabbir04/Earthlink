@@ -49,7 +49,7 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Sticky/Fixed Top Header — Unchanged Transparent Over Hero Banner, Floating Card-Shaped Glass Dock When Scrolled */}
+      {/* Sticky/Fixed Top Header — Unchanged Transparent Over Hero Banner, Deep-Navy Optical Floating Card Dock When Scrolled */}
       <header
         className={`fixed top-0 inset-x-0 z-50 w-full transition-all duration-300 ${
           isTransparent ? "pt-0 px-0" : "pt-3 px-4 sm:px-6"
@@ -59,15 +59,15 @@ export default function Navbar() {
           className={`relative mx-auto flex items-center justify-between transition-all duration-300 ${
             isTransparent
               ? "max-w-7xl px-5 lg:px-10 h-[86px] bg-transparent"
-              : "max-w-6xl px-5 lg:px-7 h-[70px] rounded-2xl bg-white/92 backdrop-blur-xl border border-sky-200/85 shadow-[0_14px_40px_rgba(2,132,199,0.16)]"
+              : "max-w-6xl px-5 lg:px-7 h-[70px] rounded-2xl bg-hubex-banner backdrop-blur-xl border border-cyan-300/35 shadow-[0_18px_45px_rgba(3,18,38,0.36)]"
           }`}
         >
           {/* Subtle Top Optical Accent Hairline on Scrolled Floating Card */}
           {!isTransparent && (
-            <div className="pointer-events-none absolute top-0 inset-x-10 h-[2px] bg-gradient-to-r from-transparent via-[#008FFF] to-transparent" />
+            <div className="pointer-events-none absolute top-0 inset-x-10 h-[2px] bg-gradient-to-r from-transparent via-[#38BDF8] to-transparent" />
           )}
 
-          {/* Left: Official EARTHLINK Logo (Auto-switches Light/Dark for Crisp Contrast) */}
+          {/* Left: Official EARTHLINK Logo (Crisp White/Cyan Logo Over Both Dark Hero & Deep-Navy Scrolled Dock) */}
           <Link
             href="/"
             className="inline-flex items-center hover:opacity-95 transition-opacity shrink-0"
@@ -75,7 +75,7 @@ export default function Navbar() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={isTransparent ? "/logo-dark.png" : "/logo-color.png"}
+              src="/logo-dark.png"
               alt="EARTHLINK Broadband (Pvt.) Ltd."
               className={`w-auto object-contain transition-all duration-300 ${
                 isTransparent
@@ -107,12 +107,12 @@ export default function Navbar() {
                           ? `py-2 font-medium ${
                               isActive
                                 ? "text-[#38BDF8] font-semibold"
-                                : linkColorClass
+                                : "text-white/90 hover:text-white"
                             }`
                           : `px-3.5 py-2 rounded-lg font-semibold ${
                               isActive
-                                ? "bg-[#F0F9FF] border border-sky-200/80 text-[#008FFF]"
-                                : "text-[#0B1F3A] hover:text-[#008FFF] hover:bg-[#F4F9FF]"
+                                ? "bg-white/15 border border-cyan-300/45 text-[#38BDF8]"
+                                : "text-white/90 hover:text-white hover:bg-white/10"
                             }`
                       }`}
                     >
@@ -155,12 +155,12 @@ export default function Navbar() {
                       ? `font-medium ${
                           isActive
                             ? "text-[#38BDF8] font-semibold"
-                            : linkColorClass
+                            : "text-white/90 hover:text-white"
                         }`
                       : `px-3.5 py-2 rounded-lg font-semibold ${
                           isActive
-                            ? "bg-[#F0F9FF] border border-sky-200/80 text-[#008FFF]"
-                            : "text-[#0B1F3A] hover:text-[#008FFF] hover:bg-[#F4F9FF]"
+                            ? "bg-white/15 border border-cyan-300/45 text-[#38BDF8]"
+                            : "text-white/90 hover:text-white hover:bg-white/10"
                         }`
                   }`}
                 >
@@ -174,10 +174,11 @@ export default function Navbar() {
           <div className="hidden lg:block">
             <Link
               href="/contact"
-              className={`inline-flex items-center text-white text-sm font-semibold transition-all ${
+              style={{ color: "#FFFFFF" }}
+              className={`inline-flex items-center text-sm font-semibold transition-all ${
                 isTransparent
                   ? "px-5 py-2.5 rounded-lg bg-[#008FFF] hover:bg-[#0284C7] shadow-[0_6px_18px_rgba(0,143,255,0.3)] hover:shadow-[0_10px_24px_rgba(0,143,255,0.4)]"
-                  : "px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#008FFF] to-[#0284C7] hover:from-[#0284C7] hover:to-[#0A192F] shadow-[0_8px_20px_rgba(0,143,255,0.32)]"
+                  : "px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#06B6D4] hover:from-[#38BDF8] hover:to-[#008FFF] border border-cyan-300/40 shadow-[0_8px_22px_rgba(0,143,255,0.42)]"
               }`}
             >
               Get in Touch
@@ -188,9 +189,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className={`lg:hidden p-2 rounded-lg transition-colors ${
-              isTransparent ? "text-white" : "text-[#0B1F3A]"
-            }`}
+            className="lg:hidden p-2 rounded-lg text-white transition-colors hover:bg-white/10"
             aria-label="Open menu"
           >
             <Menu className="w-6 h-6" />
