@@ -14,6 +14,7 @@ import {
   Layers,
   Gauge,
   Briefcase,
+  MapPin,
 } from "lucide-react";
 import { BRAND_INFO, SERVICES_DATA } from "@/data/siteData";
 
@@ -45,6 +46,189 @@ const BANDWIDTH_TIERS = [
   },
 ] as const;
 
+const PAKISTAN_CITIES_BY_REGION = [
+  {
+    region: "Major Metropolitan Hubs",
+    cities: [
+      "Lahore",
+      "Karachi",
+      "Islamabad",
+      "Rawalpindi",
+      "Faisalabad",
+      "Multan",
+      "Peshawar",
+      "Quetta",
+      "Gujranwala",
+      "Sialkot",
+      "Hyderabad",
+      "Gwadar",
+    ],
+  },
+  {
+    region: "Punjab",
+    cities: [
+      "Arifwala",
+      "Attock",
+      "Bahawalnagar",
+      "Bahawalpur",
+      "Bhakkar",
+      "Bhalwal",
+      "Burewala",
+      "Chakwal",
+      "Chiniot",
+      "Chishtian",
+      "Daska",
+      "Dera Ghazi Khan",
+      "Gojra",
+      "Gujar Khan",
+      "Gujrat",
+      "Hafizabad",
+      "Haroonabad",
+      "Hasilpur",
+      "Jaranwala",
+      "Jhang",
+      "Jhelum",
+      "Kala Shah Kaku",
+      "Kamalia",
+      "Kamoke",
+      "Kasur",
+      "Khanewal",
+      "Khanpur",
+      "Kharian",
+      "Khushab",
+      "Kot Addu",
+      "Lalamusa",
+      "Layyah",
+      "Lodhran",
+      "Mandi Bahauddin",
+      "Mian Channu",
+      "Mianwali",
+      "Muridke",
+      "Murree",
+      "Muzaffargarh",
+      "Nankana Sahib",
+      "Narowal",
+      "Okara",
+      "Pakpattan",
+      "Pattoki",
+      "Rahim Yar Khan",
+      "Rajanpur",
+      "Sadiqabad",
+      "Sahiwal",
+      "Sargodha",
+      "Shakargarh",
+      "Sheikhupura",
+      "Sillanwali",
+      "Talagang",
+      "Taxila",
+      "Toba Tek Singh",
+      "Vehari",
+      "Wah Cantt",
+      "Wazirabad",
+    ],
+  },
+  {
+    region: "Sindh",
+    cities: [
+      "Badin",
+      "Dadu",
+      "Ghotki",
+      "Jacobabad",
+      "Jamshoro",
+      "Kamber Shahdadkot",
+      "Kandhkot",
+      "Khairpur",
+      "Kotri",
+      "Larkana",
+      "Matiari",
+      "Mirpur Khas",
+      "Moro",
+      "Nawabshah (Shaheed Benazirabad)",
+      "Naushahro Feroze",
+      "Sanghar",
+      "Shahdadpur",
+      "Shikarpur",
+      "Sujawal",
+      "Sukkur",
+      "Tando Adam",
+      "Tando Allahyar",
+      "Tando Muhammad Khan",
+      "Thatta",
+      "Umerkot",
+    ],
+  },
+  {
+    region: "Khyber Pakhtunkhwa",
+    cities: [
+      "Abbottabad",
+      "Bannu",
+      "Batkhela",
+      "Charsadda",
+      "Chitral",
+      "Dera Ismail Khan",
+      "Hangu",
+      "Haripur",
+      "Karak",
+      "Kohat",
+      "Lakki Marwat",
+      "Lower Dir (Timergara)",
+      "Malakand",
+      "Mansehra",
+      "Mardan",
+      "Mingora (Swat)",
+      "Nowshera",
+      "Swabi",
+      "Tank",
+      "Upper Dir",
+    ],
+  },
+  {
+    region: "Balochistan",
+    cities: [
+      "Chaman",
+      "Dera Allah Yar",
+      "Dera Murad Jamali",
+      "Hub",
+      "Kalat",
+      "Kharan",
+      "Khuzdar",
+      "Loralai",
+      "Mastung",
+      "Nushki",
+      "Panjgur",
+      "Pasni",
+      "Pishin",
+      "Sibi",
+      "Turbat",
+      "Usta Muhammad",
+      "Zhob",
+      "Ziarat",
+    ],
+  },
+  {
+    region: "Azad Jammu & Kashmir",
+    cities: [
+      "Bagh",
+      "Bhimber",
+      "Kotli",
+      "Mirpur",
+      "Muzaffarabad",
+      "Rawalakot",
+    ],
+  },
+  {
+    region: "Gilgit-Baltistan",
+    cities: [
+      "Astore",
+      "Chilas",
+      "Ghizer (Gahkuch)",
+      "Gilgit",
+      "Hunza (Karimabad)",
+      "Skardu",
+    ],
+  },
+] as const;
+
 export default function ContactInteractive() {
   const searchParams = useSearchParams();
   const [activeTab, setActiveTab] = useState<FormTab>("business");
@@ -53,6 +237,7 @@ export default function ContactInteractive() {
   const [companyName, setCompanyName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [selectedCity, setSelectedCity] = useState("");
   const [selectedService, setSelectedService] = useState(
     SERVICES_DATA[1].title
   );
@@ -91,6 +276,7 @@ export default function ContactInteractive() {
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
       nextErrors.email = "Please enter a valid email address";
     if (!phone.trim()) nextErrors.phone = "Please enter your phone number";
+    if (!selectedCity) nextErrors.selectedCity = "Please select your city";
     if (!message.trim()) nextErrors.message = "Please share brief details";
 
     setErrors(nextErrors);
@@ -107,7 +293,7 @@ export default function ContactInteractive() {
         : "General Inquiry";
 
     const subject = encodeURIComponent(
-      `[${BRAND_INFO.companyName} - ${modeLabel}] ${companyName || fullName}`
+      `[${BRAND_INFO.companyName} - ${modeLabel}] ${companyName || fullName} (${selectedCity})`
     );
 
     const bodyLines = [
@@ -116,6 +302,7 @@ export default function ContactInteractive() {
       `Organization: ${companyName || "N/A"}`,
       `Email: ${email}`,
       `Phone: ${phone}`,
+      `City: ${selectedCity}`,
       isEnterpriseMode ? `Solution: ${selectedService}` : "",
       isEnterpriseMode ? `Target Capacity: ${bandwidthTier}` : "",
       `Details: ${message}`,
@@ -385,6 +572,38 @@ export default function ContactInteractive() {
                 </p>
               )}
             </div>
+          </div>
+
+          {/* City Dropdown (All Pakistan Cities — Visible Across Business, Sales & General Inquiries) */}
+          <div className="space-y-1.5">
+            <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600">
+              City (Pakistan) *
+            </label>
+            <div className="relative">
+              <MapPin className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#008FFF]" />
+              <select
+                aria-label="Select City in Pakistan"
+                value={selectedCity}
+                onChange={(e) => setSelectedCity(e.target.value)}
+                className={inputBase}
+              >
+                <option value="">Select your city across Pakistan...</option>
+                {PAKISTAN_CITIES_BY_REGION.map((group) => (
+                  <optgroup key={group.region} label={group.region}>
+                    {group.cities.map((city) => (
+                      <option key={`${group.region}-${city}`} value={city}>
+                        {city}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+            </div>
+            {errors.selectedCity && (
+              <p className="text-[11px] text-rose-500 font-medium">
+                {errors.selectedCity}
+              </p>
+            )}
           </div>
 
           {isEnterpriseMode && (
