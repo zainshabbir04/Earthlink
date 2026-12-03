@@ -74,17 +74,17 @@ export default function CTASection({
                 {subtitle}
               </p>
 
-              <div className="pt-2 flex flex-wrap items-center gap-3.5">
+              <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                 <Link
                   href={primaryHref}
-                  className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#00B4D8] !text-[#0A192F] hover:!text-white text-sm sm:text-[15px] font-extrabold px-7 h-[48px] rounded-xl shadow-[0_12px_28px_rgba(0,0,0,0.22)] hover:-translate-y-0.5 transition-all duration-300"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-[#00B4D8] !text-[#0A192F] hover:!text-white text-sm sm:text-[15px] font-extrabold px-6 sm:px-7 h-[48px] rounded-xl shadow-[0_12px_28px_rgba(0,0,0,0.22)] hover:-translate-y-0.5 transition-all duration-300"
                 >
                   <span>{primaryLabel}</span>
                   <span>→</span>
                 </Link>
                 <Link
                   href={secondaryHref}
-                  className="inline-flex items-center justify-center bg-white/10 hover:bg-white/20 border border-white/40 hover:border-white !text-white text-sm sm:text-[15px] font-bold px-7 h-[48px] rounded-xl backdrop-blur-md transition-all duration-300"
+                  className="w-full sm:w-auto inline-flex items-center justify-center bg-white/10 hover:bg-white/20 border border-white/40 hover:border-white !text-white text-sm sm:text-[15px] font-bold px-6 sm:px-7 h-[48px] rounded-xl backdrop-blur-md transition-all duration-300"
                 >
                   {secondaryLabel}
                 </Link>
@@ -111,7 +111,7 @@ export default function CTASection({
                 </div>
 
                 {/* Sleek 3-Step Optical Deployment Flow */}
-                <div className="grid grid-cols-3 gap-2.5">
+                <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
                   {[
                     {
                       icon: Compass,
@@ -136,20 +136,20 @@ export default function CTASection({
                     return (
                       <div
                         key={item.step}
-                        className="flex flex-col items-center text-center p-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition-all duration-300"
+                        className="flex flex-col items-center text-center p-2.5 sm:p-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 transition-all duration-300"
                       >
                         <div className="w-8 h-8 rounded-lg bg-[#00B4D8]/30 border border-cyan-300/40 text-cyan-200 flex items-center justify-center mb-2">
                           <StepIcon className="w-4 h-4" />
                         </div>
                         <span
                           style={{ color: "#FFFFFF" }}
-                          className="text-xs font-extrabold leading-tight"
+                          className="text-[11px] sm:text-xs font-extrabold leading-tight"
                         >
                           {item.label}
                         </span>
                         <span
                           style={{ color: "#BAE6FD" }}
-                          className="text-[10px] font-medium mt-0.5"
+                          className="text-[9.5px] sm:text-[10px] font-medium mt-0.5 leading-tight"
                         >
                           {item.sub}
                         </span>
@@ -164,7 +164,7 @@ export default function CTASection({
                     /\s+/g,
                     ""
                   )}`}
-                  className="flex items-center justify-between px-4 py-3 rounded-xl bg-[#031226]/55 hover:bg-[#031226]/75 border border-cyan-300/30 transition-colors group"
+                  className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 rounded-xl bg-[#031226]/55 hover:bg-[#031226]/75 border border-cyan-300/30 transition-colors group"
                 >
                   <div className="flex items-center gap-2.5">
                     <span className="w-8 h-8 rounded-lg bg-[#008FFF] text-white flex items-center justify-center shadow-sm">

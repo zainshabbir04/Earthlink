@@ -85,9 +85,9 @@ export const BRAND_INFO = {
     phoneConfirmationFlag:
       "Flagged: Confirm official corporate helpline for EARTHLINK Broadband (Pvt.) Ltd.",
     generalEmail: "info@earthlinkbroadband.com.pk",
-    sourceGeneralEmail: "info@zcomnetworks.com.pk",
+    sourceGeneralEmail: "info@earthlinkbroadband.com.pk",
     careersEmail: "hr@earthlinkbroadband.com.pk",
-    sourceCareersEmail: "hr@zcomnetworks.com.pk",
+    sourceCareersEmail: "hr@earthlinkbroadband.com.pk",
     emailConfirmationFlag:
       "Flagged: Confirm official domain email routing for EARTHLINK Broadband.",
     operatingHours: "24/7/365 NOC & Field Dispatch",

@@ -57,7 +57,7 @@ export default function HubexHomeInteractive() {
   const hubServices = SERVICES_DATA;
 
   return (
-    <div className="bg-black-gradient text-white">
+    <div className="bg-black-gradient text-white overflow-x-clip">
       {/* =====================================================================
           SECTION 2: HERO IMAGE BANNER (Full-Bleed Pakistan Optical Fiber Globe Banner + Exact Text & Buttons Overlay)
          ===================================================================== */}
@@ -110,10 +110,10 @@ export default function HubexHomeInteractive() {
             </p>
 
             {/* Dual CTA Buttons */}
-            <div className="pt-2 flex flex-wrap items-center gap-3.5">
+            <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <Link
                 href="/services"
-                className="bg-gradient-to-r from-[#008FFF] to-[#0FA4E8] hover:from-[#0284C7] hover:to-[#008FFF] !text-white text-xs sm:text-[13px] font-bold uppercase tracking-wider rounded-xl h-[46px] px-7 inline-flex items-center justify-center gap-2 shadow-[0_10px_28px_rgba(0,143,255,0.42)] transition-all whitespace-nowrap"
+                className="w-full sm:w-auto bg-gradient-to-r from-[#008FFF] to-[#0FA4E8] hover:from-[#0284C7] hover:to-[#008FFF] !text-white text-xs sm:text-[13px] font-bold uppercase tracking-wider rounded-xl h-[46px] px-5 sm:px-7 inline-flex items-center justify-center gap-2 shadow-[0_10px_28px_rgba(0,143,255,0.42)] transition-all whitespace-nowrap"
               >
                 <span>EXPLORE OUR SOLUTIONS</span>
                 <span>→</span>
@@ -121,7 +121,7 @@ export default function HubexHomeInteractive() {
 
               <Link
                 href="/contact"
-                className="bg-white/10 hover:bg-white !text-white hover:!text-slate-900 text-xs sm:text-[13px] uppercase tracking-wider border border-white/50 hover:border-white backdrop-blur-md rounded-xl font-bold transition-all h-[46px] px-7 inline-flex items-center justify-center gap-2 shadow-sm whitespace-nowrap"
+                className="w-full sm:w-auto bg-white/10 hover:bg-white !text-white hover:!text-slate-900 text-xs sm:text-[13px] uppercase tracking-wider border border-white/50 hover:border-white backdrop-blur-md rounded-xl font-bold transition-all h-[46px] px-5 sm:px-7 inline-flex items-center justify-center gap-2 shadow-sm whitespace-nowrap"
               >
                 <span>TALK TO OUR EXPERTS</span>
                 <span>→</span>

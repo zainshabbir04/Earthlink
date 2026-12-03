@@ -19,6 +19,7 @@ const NAV_LINKS = [
 export default function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [quoteDrawerOpen, setQuoteDrawerOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -218,12 +219,12 @@ export default function Navbar() {
           onClick={() => setMobileOpen(false)}
         />
         <div
-          className={`absolute top-0 right-0 h-full w-full max-w-sm bg-[#0B1F3A] p-7 shadow-2xl transition-transform duration-300 flex flex-col justify-between ${
+          className={`absolute top-0 right-0 h-full w-full max-w-sm bg-[#0B1F3A] p-6 sm:p-7 shadow-2xl transition-transform duration-300 flex flex-col justify-between overflow-y-auto ${
             mobileOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
           <div>
-            <div className="flex items-center justify-between mb-10 pb-4 border-b border-white/10">
+            <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/logo-dark.png"
@@ -240,12 +241,63 @@ export default function Navbar() {
               </button>
             </div>
 
-            <nav className="flex flex-col space-y-2">
+            <nav className="flex flex-col space-y-1.5">
               {NAV_LINKS.map((item) => {
                 const isActive =
                   item.href === "/"
                     ? pathname === "/"
                     : pathname.startsWith(item.href);
+
+                if (item.hasDropdown) {
+                  return (
+                    <div key={item.href} className="space-y-1">
+                      <div className="flex items-center justify-between gap-1">
+                        <Link
+                          href={item.href}
+                          onClick={() => setMobileOpen(false)}
+                          className={`flex-1 px-4 py-3 rounded-lg text-base font-semibold transition-colors ${
+                            isActive
+                              ? "bg-[#008FFF]/20 text-[#38BDF8]"
+                              : "text-white/90 hover:bg-white/10 hover:text-white"
+                          }`}
+                        >
+                          {item.label}
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setMobileServicesOpen((prev) => !prev)
+                          }
+                          aria-label="Toggle services submenu"
+                          aria-expanded={mobileServicesOpen}
+                          className="p-3 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+                        >
+                          <ChevronDown
+                            className={`w-4 h-4 transition-transform duration-200 ${
+                              mobileServicesOpen ? "rotate-180 text-[#38BDF8]" : ""
+                            }`}
+                          />
+                        </button>
+                      </div>
+
+                      {mobileServicesOpen && (
+                        <div className="pl-3 pr-1 py-1 space-y-1 border-l border-cyan-300/25 ml-4">
+                          {SERVICES_DATA.map((srv) => (
+                            <Link
+                              key={srv.id}
+                              href={`/services#${srv.id}`}
+                              onClick={() => setMobileOpen(false)}
+                              className="block px-3 py-2 rounded-lg text-xs font-medium text-sky-100/85 hover:text-[#38BDF8] hover:bg-white/10 transition-colors"
+                            >
+                              {srv.title}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+
                 return (
                   <Link
                     key={item.href}
@@ -264,11 +316,11 @@ export default function Navbar() {
             </nav>
           </div>
 
-          <div className="pt-6 border-t border-white/10">
+          <div className="pt-6 mt-6 border-t border-white/10">
             <Link
               href="/contact"
               onClick={() => setMobileOpen(false)}
-              className="w-full inline-flex items-center justify-center px-5 py-3 rounded-lg bg-[#008FFF] hover:bg-[#0284C7] text-white text-sm font-semibold shadow-lg transition-all"
+              className="w-full inline-flex items-center justify-center px-5 py-3 rounded-xl bg-gradient-to-r from-[#008FFF] to-[#0284C7] hover:from-[#0284C7] hover:to-[#008FFF] text-white text-sm font-semibold shadow-lg transition-all"
             >
               Get in Touch
             </Link>
@@ -276,8 +328,8 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Right-Side "Get a free quote" Rotated Quick-Action Drawer */}
-      <div className="fixed top-[45%] right-0 z-40 flex items-center">
+      {/* Right-Side "Get a free quote" Rotated Quick-Action Drawer (Desktop/Tablet Only so Mobile Content Stays Unobstructed) */}
+      <div className="hidden md:flex fixed top-[45%] right-0 z-40 items-center">
         <button
           type="button"
           onClick={() => setQuoteDrawerOpen(!quoteDrawerOpen)}
@@ -304,7 +356,7 @@ export default function Navbar() {
 
             <div className="flex flex-col items-center justify-center my-6 gap-6">
               <Link
-                href="/contact#site-survey"
+                href="/contact#inquiry-form"
                 onClick={() => setQuoteDrawerOpen(false)}
                 className="flex flex-col items-center group"
               >
@@ -312,7 +364,7 @@ export default function Navbar() {
                   <Calendar className="w-6 h-6" />
                 </div>
                 <span className="my-2 text-sm font-semibold text-slate-800 group-hover:text-[#008FFF]">
-                  Request Site Survey
+                  Business &amp; Sales Inquiry
                 </span>
               </Link>
 

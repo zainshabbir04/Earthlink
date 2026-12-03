@@ -13,12 +13,15 @@
     scroll-behavior: smooth;
     color: #0F172A;
     background-color: #F8FAFC;
+    max-width: 100%;
+    overflow-x: clip;
   }
 
   body {
     background-color: #F8FAFC;
     color: #0F172A;
-    overflow-x: hidden;
+    max-width: 100%;
+    overflow-x: clip;
   }
 
   @media (prefers-reduced-motion: reduce) {

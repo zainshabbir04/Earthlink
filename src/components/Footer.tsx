@@ -33,7 +33,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-gradient-to-b from-[#F4F9FF] via-[#EAF4FF] to-[#E2F0FF] pt-10 pb-8 px-4 sm:px-6 lg:px-10 overflow-hidden">
+    <footer className="relative bg-gradient-to-b from-[#F4F9FF] via-[#EAF4FF] to-[#E2F0FF] pt-10 pb-8 px-3 sm:px-6 lg:px-10 overflow-hidden">
       {/* Subtle Light-Theme Ambient Sky Glows */}
       <div
         aria-hidden="true"
@@ -86,7 +86,7 @@ export default function Footer() {
 
             <a
               href={`mailto:${OFFICIAL_EMAIL}`}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F4F9FF] hover:bg-[#008FFF] border border-sky-200/80 hover:border-[#008FFF] text-[#0284C7] hover:text-white text-xs font-mono font-bold transition-all shadow-xs"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F4F9FF] hover:bg-[#008FFF] border border-sky-200/80 hover:border-[#008FFF] text-[#0284C7] hover:text-white text-xs font-mono font-bold transition-all shadow-xs max-w-full break-all"
             >
               <Mail className="w-3.5 h-3.5 shrink-0" />
               <span>{OFFICIAL_EMAIL}</span>
