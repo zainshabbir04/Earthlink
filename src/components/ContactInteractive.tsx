@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   Send,
@@ -15,6 +15,10 @@ import {
   Gauge,
   Briefcase,
   MapPin,
+  Search,
+  ChevronDown,
+  Check,
+  X,
 } from "lucide-react";
 import { BRAND_INFO, SERVICES_DATA } from "@/data/siteData";
 
@@ -46,188 +50,156 @@ const BANDWIDTH_TIERS = [
   },
 ] as const;
 
-const PAKISTAN_CITIES_BY_REGION = [
-  {
-    region: "Major Metropolitan Hubs",
-    cities: [
-      "Lahore",
-      "Karachi",
-      "Islamabad",
-      "Rawalpindi",
-      "Faisalabad",
-      "Multan",
-      "Peshawar",
-      "Quetta",
-      "Gujranwala",
-      "Sialkot",
-      "Hyderabad",
-      "Gwadar",
-    ],
-  },
-  {
-    region: "Punjab",
-    cities: [
-      "Arifwala",
-      "Attock",
-      "Bahawalnagar",
-      "Bahawalpur",
-      "Bhakkar",
-      "Bhalwal",
-      "Burewala",
-      "Chakwal",
-      "Chiniot",
-      "Chishtian",
-      "Daska",
-      "Dera Ghazi Khan",
-      "Gojra",
-      "Gujar Khan",
-      "Gujrat",
-      "Hafizabad",
-      "Haroonabad",
-      "Hasilpur",
-      "Jaranwala",
-      "Jhang",
-      "Jhelum",
-      "Kala Shah Kaku",
-      "Kamalia",
-      "Kamoke",
-      "Kasur",
-      "Khanewal",
-      "Khanpur",
-      "Kharian",
-      "Khushab",
-      "Kot Addu",
-      "Lalamusa",
-      "Layyah",
-      "Lodhran",
-      "Mandi Bahauddin",
-      "Mian Channu",
-      "Mianwali",
-      "Muridke",
-      "Murree",
-      "Muzaffargarh",
-      "Nankana Sahib",
-      "Narowal",
-      "Okara",
-      "Pakpattan",
-      "Pattoki",
-      "Rahim Yar Khan",
-      "Rajanpur",
-      "Sadiqabad",
-      "Sahiwal",
-      "Sargodha",
-      "Shakargarh",
-      "Sheikhupura",
-      "Sillanwali",
-      "Talagang",
-      "Taxila",
-      "Toba Tek Singh",
-      "Vehari",
-      "Wah Cantt",
-      "Wazirabad",
-    ],
-  },
-  {
-    region: "Sindh",
-    cities: [
-      "Badin",
-      "Dadu",
-      "Ghotki",
-      "Jacobabad",
-      "Jamshoro",
-      "Kamber Shahdadkot",
-      "Kandhkot",
-      "Khairpur",
-      "Kotri",
-      "Larkana",
-      "Matiari",
-      "Mirpur Khas",
-      "Moro",
-      "Nawabshah (Shaheed Benazirabad)",
-      "Naushahro Feroze",
-      "Sanghar",
-      "Shahdadpur",
-      "Shikarpur",
-      "Sujawal",
-      "Sukkur",
-      "Tando Adam",
-      "Tando Allahyar",
-      "Tando Muhammad Khan",
-      "Thatta",
-      "Umerkot",
-    ],
-  },
-  {
-    region: "Khyber Pakhtunkhwa",
-    cities: [
-      "Abbottabad",
-      "Bannu",
-      "Batkhela",
-      "Charsadda",
-      "Chitral",
-      "Dera Ismail Khan",
-      "Hangu",
-      "Haripur",
-      "Karak",
-      "Kohat",
-      "Lakki Marwat",
-      "Lower Dir (Timergara)",
-      "Malakand",
-      "Mansehra",
-      "Mardan",
-      "Mingora (Swat)",
-      "Nowshera",
-      "Swabi",
-      "Tank",
-      "Upper Dir",
-    ],
-  },
-  {
-    region: "Balochistan",
-    cities: [
-      "Chaman",
-      "Dera Allah Yar",
-      "Dera Murad Jamali",
-      "Hub",
-      "Kalat",
-      "Kharan",
-      "Khuzdar",
-      "Loralai",
-      "Mastung",
-      "Nushki",
-      "Panjgur",
-      "Pasni",
-      "Pishin",
-      "Sibi",
-      "Turbat",
-      "Usta Muhammad",
-      "Zhob",
-      "Ziarat",
-    ],
-  },
-  {
-    region: "Azad Jammu & Kashmir",
-    cities: [
-      "Bagh",
-      "Bhimber",
-      "Kotli",
-      "Mirpur",
-      "Muzaffarabad",
-      "Rawalakot",
-    ],
-  },
-  {
-    region: "Gilgit-Baltistan",
-    cities: [
-      "Astore",
-      "Chilas",
-      "Ghizer (Gahkuch)",
-      "Gilgit",
-      "Hunza (Karimabad)",
-      "Skardu",
-    ],
-  },
-] as const;
+const PAKISTAN_CITIES: string[] = [
+  "Abbottabad",
+  "Ahmadpur East",
+  "Arifwala",
+  "Astore",
+  "Attock",
+  "Badin",
+  "Bagh",
+  "Bahawalnagar",
+  "Bahawalpur",
+  "Bannu",
+  "Batkhela",
+  "Bhakkar",
+  "Bhalwal",
+  "Bhimber",
+  "Burewala",
+  "Chakwal",
+  "Chaman",
+  "Charsadda",
+  "Chilas",
+  "Chiniot",
+  "Chishtian",
+  "Chitral",
+  "Dadu",
+  "Daska",
+  "Dera Allah Yar",
+  "Dera Ghazi Khan",
+  "Dera Ismail Khan",
+  "Dera Murad Jamali",
+  "Faisalabad",
+  "Gahkuch",
+  "Ghotki",
+  "Gilgit",
+  "Gojra",
+  "Gujar Khan",
+  "Gujranwala",
+  "Gujrat",
+  "Gwadar",
+  "Hafizabad",
+  "Hangu",
+  "Haripur",
+  "Haroonabad",
+  "Hasilpur",
+  "Hub",
+  "Hunza",
+  "Hyderabad",
+  "Islamabad",
+  "Jacobabad",
+  "Jalalpur Jattan",
+  "Jamshoro",
+  "Jaranwala",
+  "Jhang",
+  "Jhelum",
+  "Kala Shah Kaku",
+  "Kalat",
+  "Kamalia",
+  "Kamber Shahdadkot",
+  "Kamoke",
+  "Kandhkot",
+  "Karachi",
+  "Karak",
+  "Kasur",
+  "Khairpur",
+  "Khanewal",
+  "Khanpur",
+  "Kharan",
+  "Kharian",
+  "Khushab",
+  "Khuzdar",
+  "Kohat",
+  "Kot Addu",
+  "Kotli",
+  "Kotri",
+  "Lahore",
+  "Lakki Marwat",
+  "Lalamusa",
+  "Larkana",
+  "Layyah",
+  "Lodhran",
+  "Loralai",
+  "Lower Dir",
+  "Malakand",
+  "Mandi Bahauddin",
+  "Mansehra",
+  "Mardan",
+  "Mastung",
+  "Matiari",
+  "Mian Channu",
+  "Mianwali",
+  "Mingora",
+  "Mirpur",
+  "Mirpur Khas",
+  "Moro",
+  "Multan",
+  "Muridke",
+  "Murree",
+  "Muzaffarabad",
+  "Muzaffargarh",
+  "Nankana Sahib",
+  "Narowal",
+  "Naushahro Feroze",
+  "Nawabshah",
+  "Nowshera",
+  "Nushki",
+  "Okara",
+  "Pakpattan",
+  "Panjgur",
+  "Pasni",
+  "Pattoki",
+  "Peshawar",
+  "Pishin",
+  "Quetta",
+  "Rahim Yar Khan",
+  "Rajanpur",
+  "Rawalakot",
+  "Rawalpindi",
+  "Sadiqabad",
+  "Sahiwal",
+  "Sanghar",
+  "Sargodha",
+  "Shahdadpur",
+  "Shakargarh",
+  "Sheikhupura",
+  "Shikarpur",
+  "Sialkot",
+  "Sibi",
+  "Sillanwali",
+  "Skardu",
+  "Sujawal",
+  "Sukkur",
+  "Swabi",
+  "Swat",
+  "Talagang",
+  "Tando Adam",
+  "Tando Allahyar",
+  "Tando Muhammad Khan",
+  "Tank",
+  "Taxila",
+  "Thatta",
+  "Toba Tek Singh",
+  "Turbat",
+  "Umerkot",
+  "Upper Dir",
+  "Usta Muhammad",
+  "Vehari",
+  "Wah Cantt",
+  "Wazirabad",
+  "Zhob",
+  "Ziarat",
+].sort((a, b) => a.localeCompare(b));
 
 export default function ContactInteractive() {
   const searchParams = useSearchParams();
@@ -238,6 +210,9 @@ export default function ContactInteractive() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [selectedCity, setSelectedCity] = useState("");
+  const [citySearch, setCitySearch] = useState("");
+  const [cityDropdownOpen, setCityDropdownOpen] = useState(false);
+  const cityDropdownRef = useRef<HTMLDivElement>(null);
   const [selectedService, setSelectedService] = useState(
     SERVICES_DATA[1].title
   );
@@ -248,6 +223,30 @@ export default function ContactInteractive() {
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [preparedMailto, setPreparedMailto] = useState<string | null>(null);
+
+  const filteredCities = PAKISTAN_CITIES.filter((city) =>
+    city.toLowerCase().includes(citySearch.trim().toLowerCase())
+  );
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        cityDropdownRef.current &&
+        !cityDropdownRef.current.contains(e.target as Node)
+      ) {
+        setCityDropdownOpen(false);
+      }
+    };
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setCityDropdownOpen(false);
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
 
   useEffect(() => {
     const svc = searchParams.get("service");
@@ -574,30 +573,114 @@ export default function ContactInteractive() {
             </div>
           </div>
 
-          {/* City Dropdown (All Pakistan Cities — Visible Across Business, Sales & General Inquiries) */}
-          <div className="space-y-1.5">
+          {/* Searchable A-Z City Dropdown (All Pakistan Cities — Visible Across Business, Sales & General Inquiries) */}
+          <div className="space-y-1.5" ref={cityDropdownRef}>
             <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600">
               City (Pakistan) *
             </label>
             <div className="relative">
-              <MapPin className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#008FFF]" />
-              <select
-                aria-label="Select City in Pakistan"
-                value={selectedCity}
-                onChange={(e) => setSelectedCity(e.target.value)}
-                className={inputBase}
+              <button
+                type="button"
+                aria-expanded={cityDropdownOpen}
+                aria-haspopup="listbox"
+                onClick={() => setCityDropdownOpen((prev) => !prev)}
+                className="w-full pl-11 pr-10 py-3 rounded-xl border border-slate-200/90 bg-[#F8FBFF] hover:bg-white text-left text-xs sm:text-sm font-medium focus:outline-none focus:bg-white focus:border-[#008FFF] focus:ring-4 focus:ring-[#008FFF]/12 transition-all flex items-center justify-between"
               >
-                <option value="">Select your city across Pakistan...</option>
-                {PAKISTAN_CITIES_BY_REGION.map((group) => (
-                  <optgroup key={group.region} label={group.region}>
-                    {group.cities.map((city) => (
-                      <option key={`${group.region}-${city}`} value={city}>
-                        {city}
-                      </option>
-                    ))}
-                  </optgroup>
-                ))}
-              </select>
+                <MapPin className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#008FFF]" />
+                <span
+                  className={
+                    selectedCity ? "text-slate-900 font-semibold" : "text-slate-400"
+                  }
+                >
+                  {selectedCity || "Search or select your city in Pakistan..."}
+                </span>
+                <ChevronDown
+                  className={`pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 transition-transform duration-200 ${
+                    cityDropdownOpen ? "rotate-180 text-[#008FFF]" : ""
+                  }`}
+                />
+              </button>
+
+              {cityDropdownOpen && (
+                <div className="absolute left-0 right-0 top-full mt-2 z-50 rounded-xl bg-white border border-sky-200 shadow-[0_18px_45px_rgba(15,23,42,0.14)] overflow-hidden">
+                  {/* Search Input Box */}
+                  <div className="p-2.5 border-b border-slate-100 bg-[#F8FBFF]">
+                    <div className="relative">
+                      <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#008FFF]" />
+                      <input
+                        type="text"
+                        autoFocus
+                        value={citySearch}
+                        onChange={(e) => setCitySearch(e.target.value)}
+                        placeholder="Type city name to search (e.g. Lahore, Karachi)..."
+                        className="w-full pl-9 pr-8 py-2 rounded-lg border border-sky-200 bg-white text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 font-medium focus:outline-none focus:border-[#008FFF]"
+                      />
+                      {citySearch && (
+                        <button
+                          type="button"
+                          aria-label="Clear search"
+                          onClick={() => setCitySearch("")}
+                          className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Clean A-Z Line-Wise Scrollable City List */}
+                  <ul
+                    role="listbox"
+                    className="max-h-60 overflow-y-auto divide-y divide-slate-50 py-1"
+                  >
+                    {filteredCities.length > 0 ? (
+                      filteredCities.map((city) => {
+                        const isSelected = selectedCity === city;
+                        return (
+                          <li key={city}>
+                            <button
+                              type="button"
+                              role="option"
+                              aria-selected={isSelected}
+                              onClick={() => {
+                                setSelectedCity(city);
+                                setCitySearch("");
+                                setCityDropdownOpen(false);
+                                setErrors((prev) => {
+                                  const next = { ...prev };
+                                  delete next.selectedCity;
+                                  return next;
+                                });
+                              }}
+                              className={`w-full px-4 py-2.5 text-left text-xs sm:text-sm flex items-center justify-between transition-colors ${
+                                isSelected
+                                  ? "bg-[#F0F9FF] text-[#008FFF] font-bold"
+                                  : "text-slate-700 hover:bg-[#F8FBFF] hover:text-[#008FFF] font-medium"
+                              }`}
+                            >
+                              <span className="flex items-center gap-2.5">
+                                <MapPin
+                                  className={`w-3.5 h-3.5 shrink-0 ${
+                                    isSelected ? "text-[#008FFF]" : "text-slate-300"
+                                  }`}
+                                />
+                                <span>{city}</span>
+                              </span>
+                              {isSelected && (
+                                <Check className="w-4 h-4 text-[#008FFF] shrink-0" />
+                              )}
+                            </button>
+                          </li>
+                        );
+                      })
+                    ) : (
+                      <li className="px-4 py-4 text-center text-xs text-slate-400 font-medium">
+                        No matching city found for &ldquo;{citySearch}&rdquo;
+                      </li>
+                    )}
+                  </ul>
+                </div>
+              )}
             </div>
             {errors.selectedCity && (
               <p className="text-[11px] text-rose-500 font-medium">
