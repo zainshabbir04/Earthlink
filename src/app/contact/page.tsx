@@ -5,6 +5,7 @@ import {
   PhoneCall,
   Mail,
   Clock,
+  Calendar,
   ArrowUpRight,
   Navigation,
 } from "lucide-react";
@@ -258,6 +259,36 @@ export default function ContactPage() {
                           className="text-xs leading-relaxed mt-0.5 opacity-90"
                         >
                           {BRAND_INFO.contactDetails.operatingHours}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Office Working Days & Hours */}
+                    <div className="group flex items-start gap-4 p-4 rounded-2xl bg-white/[0.08] hover:bg-white/[0.13] border border-white/15 hover:border-cyan-300/45 backdrop-blur-md transition-all">
+                      <span
+                        style={{ color: "#FFFFFF" }}
+                        className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#008FFF] to-[#06B6D4] shadow-[0_8px_18px_rgba(0,143,255,0.35)] flex items-center justify-center shrink-0"
+                      >
+                        <Calendar className="w-5 h-5" />
+                      </span>
+                      <div className="min-w-0">
+                        <span
+                          style={{ color: "#38BDF8" }}
+                          className="block text-[10px] font-mono font-bold uppercase tracking-[0.16em]"
+                        >
+                          Corporate Office
+                        </span>
+                        <span
+                          style={{ color: "#FFFFFF" }}
+                          className="block text-sm font-extrabold mt-0.5"
+                        >
+                          Office Hours
+                        </span>
+                        <p
+                          style={{ color: "#E0F2FE" }}
+                          className="text-xs leading-relaxed mt-0.5 opacity-90"
+                        >
+                          Monday – Saturday &bull; 9:00 AM – 6:00 PM
                         </p>
                       </div>
                     </div>
