@@ -300,7 +300,7 @@ export default function HubexHomeInteractive() {
 
           {/* Desktop Animated Radial Hub-and-Spoke Diagram (All 9 Services: 1 Top + 4 Left + 4 Right) */}
           <div className="hidden lg:block relative pt-2 pb-2">
-            <div className="relative max-w-5xl mx-auto h-[540px] flex items-center justify-center">
+            <div className="relative max-w-6xl mx-auto h-[540px] flex items-center justify-center">
               {/* Animated SVG Optical Fiber Connector Lines + Traveling Signal Light Dots */}
               <svg
                 viewBox="0 0 1000 540"
@@ -324,14 +324,14 @@ export default function HubexHomeInteractive() {
 
                 {[
                   "M500 270 L500 82",
-                  "M500 270 L390 118 L285 118",
-                  "M500 270 L345 218 L240 218",
-                  "M500 270 L345 322 L240 322",
-                  "M500 270 L390 422 L285 422",
-                  "M500 270 L610 118 L715 118",
-                  "M500 270 L655 218 L760 218",
-                  "M500 270 L655 322 L760 322",
-                  "M500 270 L610 422 L715 422",
+                  "M500 270 L405 118 L320 118",
+                  "M500 270 L365 218 L290 218",
+                  "M500 270 L365 322 L290 322",
+                  "M500 270 L405 422 L320 422",
+                  "M500 270 L595 118 L680 118",
+                  "M500 270 L635 218 L710 218",
+                  "M500 270 L635 322 L710 322",
+                  "M500 270 L595 422 L680 422",
                 ].map((pathD, i) => (
                   <g key={i}>
                     {/* Base Track */}
@@ -388,58 +388,58 @@ export default function HubexHomeInteractive() {
                 },
                 {
                   srv: hubServices[1],
-                  left: "28.5%",
+                  left: "32%",
                   top: "21.85%",
-                  labelPos: "right-full mr-3.5 top-1/2 -translate-y-1/2",
+                  labelPos: "right-full mr-3 top-1/2 -translate-y-1/2",
                   tooltipPos: "bottom-full mb-3 left-1/2 -translate-x-1/2",
                 },
                 {
                   srv: hubServices[2],
-                  left: "24%",
+                  left: "29%",
                   top: "40.37%",
-                  labelPos: "right-full mr-3.5 top-1/2 -translate-y-1/2",
+                  labelPos: "right-full mr-3 top-1/2 -translate-y-1/2",
                   tooltipPos: "bottom-full mb-3 left-1/2 -translate-x-1/2",
                 },
                 {
                   srv: hubServices[3],
-                  left: "24%",
+                  left: "29%",
                   top: "59.63%",
-                  labelPos: "right-full mr-3.5 top-1/2 -translate-y-1/2",
+                  labelPos: "right-full mr-3 top-1/2 -translate-y-1/2",
                   tooltipPos: "bottom-full mb-3 left-1/2 -translate-x-1/2",
                 },
                 {
                   srv: hubServices[4],
-                  left: "28.5%",
+                  left: "32%",
                   top: "78.15%",
-                  labelPos: "right-full mr-3.5 top-1/2 -translate-y-1/2",
+                  labelPos: "right-full mr-3 top-1/2 -translate-y-1/2",
                   tooltipPos: "bottom-full mb-3 left-1/2 -translate-x-1/2",
                 },
                 {
                   srv: hubServices[5],
-                  left: "71.5%",
+                  left: "68%",
                   top: "21.85%",
-                  labelPos: "left-full ml-3.5 top-1/2 -translate-y-1/2",
+                  labelPos: "left-full ml-3 top-1/2 -translate-y-1/2",
                   tooltipPos: "bottom-full mb-3 left-1/2 -translate-x-1/2",
                 },
                 {
                   srv: hubServices[6],
-                  left: "76%",
+                  left: "71%",
                   top: "40.37%",
-                  labelPos: "left-full ml-3.5 top-1/2 -translate-y-1/2",
+                  labelPos: "left-full ml-3 top-1/2 -translate-y-1/2",
                   tooltipPos: "bottom-full mb-3 left-1/2 -translate-x-1/2",
                 },
                 {
                   srv: hubServices[7],
-                  left: "76%",
+                  left: "71%",
                   top: "59.63%",
-                  labelPos: "left-full ml-3.5 top-1/2 -translate-y-1/2",
+                  labelPos: "left-full ml-3 top-1/2 -translate-y-1/2",
                   tooltipPos: "bottom-full mb-3 left-1/2 -translate-x-1/2",
                 },
                 {
                   srv: hubServices[8],
-                  left: "71.5%",
+                  left: "68%",
                   top: "78.15%",
-                  labelPos: "left-full ml-3.5 top-1/2 -translate-y-1/2",
+                  labelPos: "left-full ml-3 top-1/2 -translate-y-1/2",
                   tooltipPos: "bottom-full mb-3 left-1/2 -translate-x-1/2",
                 },
               ].map(({ srv, left, top, labelPos, tooltipPos }) => (
@@ -449,12 +449,12 @@ export default function HubexHomeInteractive() {
                   style={{ left, top }}
                   className="absolute -translate-x-1/2 -translate-y-1/2 group cursor-pointer z-20 hover:z-50"
                 >
-                  {/* Service Heading Card Badge (Matching Rounded Card Shape) */}
+                  {/* Service Heading Card Badge (Exact Services Page Heading) */}
                   <span
                     style={{ color: "#FFFFFF" }}
-                    className={`absolute ${labelPos} whitespace-nowrap font-bold text-sm xl:text-[15px] bg-gradient-to-r from-[#008FFF] to-[#0284C7] group-hover:from-[#0284C7] group-hover:to-[#0A192F] px-4 py-2 rounded-xl border border-sky-300/60 shadow-[0_8px_22px_rgba(0,143,255,0.38)] group-hover:shadow-[0_12px_28px_rgba(2,132,199,0.5)] transition-all duration-300`}
+                    className={`absolute ${labelPos} whitespace-nowrap font-bold text-xs lg:text-[13px] xl:text-[14px] bg-gradient-to-r from-[#008FFF] to-[#0284C7] group-hover:from-[#0284C7] group-hover:to-[#0A192F] px-3.5 py-2 rounded-xl border border-sky-300/60 shadow-[0_8px_22px_rgba(0,143,255,0.38)] group-hover:shadow-[0_12px_28px_rgba(2,132,199,0.5)] transition-all duration-300`}
                   >
-                    {srv.shortTitle}
+                    {srv.title}
                   </span>
 
                   {/* Centered Icon Node (Exact SVG Endpoint Anchor) */}
