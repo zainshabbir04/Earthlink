@@ -159,6 +159,7 @@ export default function HubexHomeInteractive() {
             {(() => {
               const CITY_LANDMARKS = [
                 { name: "Lahore", image: "/cities/lahore.jpg?v=2" },
+                { name: "Islamabad", image: "/cities/islamabad.jpg" },
                 { name: "Sheikhupura", image: "/cities/sheikhupura.jpg" },
                 { name: "Kala Shah Kaku", image: "/cities/kala-shah-kaku.jpg" },
                 { name: "Gujrat", image: "/cities/gujrat.jpg" },
