@@ -366,8 +366,8 @@ export default function ContactPage() {
                         <span className="block text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-[#0284C7]">
                           Head Office Location
                         </span>
-                        <h3 className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
-                          {BRAND_INFO.shortName}
+                        <h3 className="text-[15px] sm:text-base font-extrabold text-slate-900 leading-snug">
+                          {BRAND_INFO.companyName}
                         </h3>
                       </div>
                     </div>
@@ -437,7 +437,7 @@ export default function ContactPage() {
                       style={{ color: "#FFFFFF" }}
                       className="text-[10px] font-mono font-bold uppercase tracking-[0.16em]"
                     >
-                      EARTHLINK BROADBAND · Gulberg-III
+                      EARTHLINK BROADBAND (PVT.) LTD. · Gulberg-III
                     </span>
                   </div>
 
