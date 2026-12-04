@@ -84,7 +84,7 @@ export default function GlobalMotionEngine() {
         ":scope > div > div:first-child, :scope > div > h2"
       );
       headers.forEach((h) => {
-        if (!h.classList.contains("sr-ready") && !h.closest(".animate-marquee")) {
+        if (!h.classList.contains("sr-visible") && !h.closest(".animate-marquee")) {
           revealTargets.push(h);
         }
       });
@@ -105,7 +105,7 @@ export default function GlobalMotionEngine() {
             child.className.includes("translate-y-10")
           )
             return;
-          if (child.classList.contains("sr-ready")) return;
+          if (child.classList.contains("sr-visible")) return;
           child.style.setProperty("--sr-delay", `${(idx % 6) * 80}ms`);
           revealTargets.push(child);
         });
@@ -121,7 +121,7 @@ export default function GlobalMotionEngine() {
           el;
         if (
           container &&
-          !container.classList.contains("sr-ready") &&
+          !container.classList.contains("sr-visible") &&
           !revealTargets.includes(container)
         ) {
           revealTargets.push(container);
@@ -129,11 +129,13 @@ export default function GlobalMotionEngine() {
       });
     });
 
+    // Persistent Footer in root layout must always remain visible across route transitions
     const footerCard = document.querySelector<HTMLElement>(
       "footer > div.relative.z-10"
     );
-    if (footerCard && !footerCard.classList.contains("sr-ready")) {
-      revealTargets.push(footerCard);
+    if (footerCard) {
+      footerCard.classList.remove("sr-ready");
+      footerCard.classList.add("sr-visible");
     }
 
     const observer = new IntersectionObserver(
@@ -145,31 +147,40 @@ export default function GlobalMotionEngine() {
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px 40px 0px" }
     );
+
+    const revealInView = () => {
+      revealTargets.forEach((el) => {
+        if (el.classList.contains("sr-visible")) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 60 && rect.bottom > -60) {
+          el.classList.add("sr-visible");
+          observer.unobserve(el);
+        }
+      });
+    };
 
     revealTargets.forEach((el) => {
       el.classList.add("sr-ready");
       const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.96) {
+      if (rect.top < window.innerHeight * 0.98) {
         requestAnimationFrame(() => el.classList.add("sr-visible"));
       } else {
         observer.observe(el);
       }
     });
 
+    window.addEventListener("scroll", revealInView, { passive: true });
+    window.addEventListener("resize", revealInView, { passive: true });
+
     // Safety fallback so nothing can ever remain hidden
-    const safetyTimer = window.setTimeout(() => {
-      revealTargets.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight) {
-          el.classList.add("sr-visible");
-        }
-      });
-    }, 900);
+    const safetyTimer = window.setTimeout(revealInView, 600);
 
     return () => {
       observer.disconnect();
+      window.removeEventListener("scroll", revealInView);
+      window.removeEventListener("resize", revealInView);
       window.clearTimeout(safetyTimer);
     };
   }, [pathname]);
