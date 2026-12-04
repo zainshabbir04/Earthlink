@@ -172,6 +172,20 @@
   animation: serviceFiberFlow 3.5s linear infinite;
 }
 
+/* Seamless Endless Continuous City Marquee Loop */
+@keyframes cityMarqueeLoop {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.city-marquee-track {
+  animation: cityMarqueeLoop 42s linear infinite !important;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

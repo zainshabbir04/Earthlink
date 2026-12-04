@@ -149,53 +149,63 @@ export default function HubexHomeInteractive() {
           </div>
 
           <div className="overflow-hidden relative py-1">
-            <div className="flex gap-4 sm:gap-5 animate-marquee whitespace-nowrap py-1">
-              {(() => {
-                const CITY_LANDMARKS = [
-                  { name: "Lahore", image: "/cities/lahore.jpg?v=2" },
-                  { name: "Sheikhupura", image: "/cities/sheikhupura.jpg" },
-                  { name: "Kala Shah Kaku", image: "/cities/kala-shah-kaku.jpg" },
-                  { name: "Gujrat", image: "/cities/gujrat.jpg" },
-                  { name: "Kasur", image: "/cities/kasur.jpg" },
-                  { name: "Narowal", image: "/cities/narowal.jpg" },
-                  { name: "Faisalabad", image: "/cities/faisalabad.jpg" },
-                  { name: "Rawalpindi", image: "/cities/rawalpindi.jpg" },
-                  { name: "Multan", image: "/cities/multan.jpg" },
-                  { name: "Gujranwala", image: "/cities/gujranwala.jpg" },
-                  { name: "Sialkot", image: "/cities/sialkot.jpg" },
-                  { name: "Bahawalpur", image: "/cities/bahawalpur.jpg" },
-                  { name: "Sargodha", image: "/cities/sargodha.jpg" },
-                  { name: "Sahiwal", image: "/cities/sahiwal.jpg" },
-                  { name: "Jhelum", image: "/cities/jhelum.jpg" },
-                ];
-                return [...CITY_LANDMARKS, ...CITY_LANDMARKS].map((city, idx) => (
-                  <div
-                    key={`${city.name}-${idx}`}
-                    className="relative overflow-hidden min-w-[200px] sm:min-w-[220px] h-[78px] sm:h-[86px] px-6 rounded-xl border border-sky-200/80 hover:border-[#008FFF] shadow-[0_10px_26px_rgba(2,132,199,0.14)] hover:shadow-[0_16px_36px_rgba(0,143,255,0.28)] hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center justify-center shrink-0 group bg-[#041024]"
-                  >
-                    {/* Lightly Blurred Historical Landmark Photo (Clearly Visible) */}
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={city.image}
-                      alt={city.name}
-                      loading="lazy"
-                      className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center blur-[0.8px] scale-[1.04] group-hover:scale-[1.1] group-hover:blur-0 transition-all duration-500"
-                    />
-
-                    {/* Balanced Subtle Scrim so Both Landmark & City Name Stand Out Clearly */}
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#041024]/65 via-[#041024]/38 to-[#041024]/30 group-hover:from-[#041024]/50 group-hover:via-[#041024]/25 group-hover:to-[#041024]/18 transition-all duration-300" />
-
-                    {/* City Name Only (Crisp Bold White Centered) */}
-                    <span
-                      style={{ color: "#FFFFFF" }}
-                      className="relative z-10 text-base sm:text-[17px] font-extrabold tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
+            {(() => {
+              const CITY_LANDMARKS = [
+                { name: "Lahore", image: "/cities/lahore.jpg?v=2" },
+                { name: "Sheikhupura", image: "/cities/sheikhupura.jpg" },
+                { name: "Kala Shah Kaku", image: "/cities/kala-shah-kaku.jpg" },
+                { name: "Gujrat", image: "/cities/gujrat.jpg" },
+                { name: "Kasur", image: "/cities/kasur.jpg" },
+                { name: "Narowal", image: "/cities/narowal.jpg" },
+                { name: "Faisalabad", image: "/cities/faisalabad.jpg" },
+                { name: "Rawalpindi", image: "/cities/rawalpindi.jpg" },
+                { name: "Multan", image: "/cities/multan.jpg" },
+                { name: "Gujranwala", image: "/cities/gujranwala.jpg" },
+                { name: "Sialkot", image: "/cities/sialkot.jpg" },
+                { name: "Bahawalpur", image: "/cities/bahawalpur.jpg" },
+                { name: "Sargodha", image: "/cities/sargodha.jpg" },
+                { name: "Sahiwal", image: "/cities/sahiwal.jpg" },
+                { name: "Jhelum", image: "/cities/jhelum.jpg" },
+              ];
+              return (
+                <div className="flex w-max will-change-transform py-1 animate-marquee city-marquee-track">
+                  {[0, 1].map((loopCopy) => (
+                    <div
+                      key={loopCopy}
+                      aria-hidden={loopCopy === 1 ? "true" : undefined}
+                      className="flex shrink-0 gap-4 sm:gap-5 pr-4 sm:pr-5"
                     >
-                      {city.name}
-                    </span>
-                  </div>
-                ));
-              })()}
-            </div>
+                      {CITY_LANDMARKS.map((city) => (
+                        <div
+                          key={`${loopCopy}-${city.name}`}
+                          className="relative overflow-hidden min-w-[200px] sm:min-w-[220px] h-[78px] sm:h-[86px] px-6 rounded-xl border border-sky-200/80 hover:border-[#008FFF] shadow-[0_10px_26px_rgba(2,132,199,0.14)] hover:shadow-[0_16px_36px_rgba(0,143,255,0.28)] hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center justify-center shrink-0 group bg-[#041024]"
+                        >
+                          {/* Lightly Blurred Historical Landmark Photo (Clearly Visible) */}
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={city.image}
+                            alt={city.name}
+                            loading="eager"
+                            className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center blur-[0.8px] scale-[1.04] group-hover:scale-[1.1] group-hover:blur-0 transition-all duration-500"
+                          />
+
+                          {/* Balanced Subtle Scrim so Both Landmark & City Name Stand Out Clearly */}
+                          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#041024]/65 via-[#041024]/38 to-[#041024]/30 group-hover:from-[#041024]/50 group-hover:via-[#041024]/25 group-hover:to-[#041024]/18 transition-all duration-300" />
+
+                          {/* City Name Only (Crisp Bold White Centered) */}
+                          <span
+                            style={{ color: "#FFFFFF" }}
+                            className="relative z-10 text-base sm:text-[17px] font-extrabold tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
+                          >
+                            {city.name}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              );
+            })()}
           </div>
         </div>
       </section>
