@@ -68,7 +68,7 @@ export default function Navbar() {
         <div
           className={`relative mx-auto flex items-center justify-between transition-all duration-300 ${
             isTransparent
-              ? "max-w-7xl px-5 lg:px-10 h-[86px] bg-transparent"
+              ? "max-w-7xl px-[20px] lg:px-[50px] h-[86px] bg-transparent"
               : "max-w-6xl px-5 lg:px-7 h-[70px] rounded-2xl bg-gradient-to-r from-[#F4F9FF]/95 via-[#EAF5FF]/95 to-[#E0F2FE]/95 backdrop-blur-xl shadow-[0_14px_38px_rgba(2,132,199,0.15)]"
           }`}
         >
