@@ -98,7 +98,7 @@ export default function HubexHomeInteractive() {
               <span style={{ color: "#FFFFFF" }} className="font-bold">
                 EARTHLINK BROADBAND (PVT.) LTD.
               </span>{" "}
-              delivers reliable internet connectivity, advanced networking, and comprehensive IT infrastructure solutions designed to keep businesses connected, productive, and secure.
+              delivers reliable internet connectivity, advanced networking, and comprehensive IT infrastructure solutions designed to keep businesses connected, productive, and secure with uninterrupted 24/7 reliability.
             </p>
 
             {/* Dual CTA Buttons */}
