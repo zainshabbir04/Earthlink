@@ -84,7 +84,7 @@ export default function Navbar() {
               alt="EARTHLINK BROADBAND (PVT.) LTD."
               className={`w-auto object-contain transition-all duration-300 ${
                 isTransparent
-                  ? "h-[64px] sm:h-[74px] lg:h-[88px] translate-y-2 sm:translate-y-2.5 lg:translate-y-3"
+                  ? "h-[64px] sm:h-[74px] lg:h-[88px] translate-y-3 sm:translate-y-4 lg:translate-y-[20px]"
                   : "h-11 sm:h-12 lg:h-[54px]"
               }`}
             />
