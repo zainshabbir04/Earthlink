@@ -95,7 +95,7 @@ export default function HubexHomeInteractive() {
 
             {/* Description Paragraph */}
             <p className="text-sm sm:text-[14.5px] lg:text-[15px] !text-sky-100/90 font-medium leading-relaxed max-w-[460px] drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
-              EARTHLINK delivers reliable internet connectivity, advanced networking and comprehensive IT infrastructure solutions designed to keep businesses connected, productive and secure.
+              EARTHLINK BROADBAND (PVT.) LTD. delivers reliable internet connectivity, advanced networking and comprehensive IT infrastructure solutions designed to keep businesses connected, productive and secure.
             </p>
 
             {/* Dual CTA Buttons */}
