@@ -151,7 +151,11 @@ export default function HubexHomeInteractive() {
             </p>
           </div>
 
-          <div className="overflow-hidden relative py-1">
+          <div className="relative overflow-hidden py-2">
+            {/* Soft Left & Right Edge Fade Masks (Matching Bottom Sliders) */}
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-24 bg-gradient-to-r from-[#F4F9FF] to-transparent z-20" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-24 bg-gradient-to-l from-[#F4F9FF] to-transparent z-20" />
+
             {(() => {
               const CITY_LANDMARKS = [
                 { name: "Lahore", image: "/cities/lahore.jpg?v=2" },
