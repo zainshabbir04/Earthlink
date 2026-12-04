@@ -14,7 +14,7 @@ export default function OpticalGridShowcase() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/logo-dark.png"
-            alt="EARTHLINK Broadband (Pvt.) Ltd."
+            alt="EARTHLINK BROADBAND (PVT.) LTD."
             className="h-12 sm:h-16 lg:h-[74px] w-auto object-contain drop-shadow-[0_4px_16px_rgba(0,143,255,0.45)]"
           />
         </div>
@@ -29,7 +29,7 @@ export default function OpticalGridShowcase() {
             muted
             playsInline
             preload="auto"
-            aria-label="EARTHLINK Broadband Nationwide Optical Fiber Transmission Grid Across Pakistan Cities"
+            aria-label="EARTHLINK BROADBAND Nationwide Optical Fiber Transmission Grid Across Pakistan Cities"
             className="w-full h-full object-cover block"
           />
         </div>

@@ -18,7 +18,7 @@ const LEADERS = [
     ],
     bio1: `As Chief Executive Officer and visionary founder of ${BRAND_INFO.companyName}, Mudassar Riaz has spearheaded the company's transformation into one of the region's most trusted carrier-grade optical ISPs.`,
     quote:
-      "“At EARTHLINK Broadband, our commitment is to deliver reliable, high-performance connectivity that empowers businesses to grow without limits. Every network we build is designed for reliability, scalability, and the future.”",
+      "“At EARTHLINK BROADBAND, our commitment is to deliver reliable, high-performance connectivity that empowers businesses to grow without limits. Every network we build is designed for reliability, scalability, and the future.”",
     attribution: "— Mudassar Riaz, CEO",
     domains: [
       "Optical Network Architecture",
@@ -40,7 +40,7 @@ const LEADERS = [
     ],
     bio1: `As Chief Financial Officer and co-founder, Mubashir Riaz oversees financial strategy, capital investments in next-generation optical infrastructure, asset stewardship, and commercial risk management at ${BRAND_INFO.companyName}`,
     quote:
-      "“At EARTHLINK Broadband, we believe sustainable growth comes from disciplined financial management and long-term investment. Our focus remains on strengthening network infrastructure, ensuring operational efficiency, and delivering lasting value to our customers.”",
+      "“At EARTHLINK BROADBAND, we believe sustainable growth comes from disciplined financial management and long-term investment. Our focus remains on strengthening network infrastructure, ensuring operational efficiency, and delivering lasting value to our customers.”",
     attribution: "— Mubashir Riaz, CFO",
     domains: [
       "Capital Infrastructure Investment",

@@ -15,7 +15,7 @@ import LeadershipShowcase from "@/components/LeadershipShowcase";
 export const metadata: Metadata = {
   title: "About Us — Corporate Profile & Optical Infrastructure",
   description:
-    "Learn about EARTHLINK Broadband (Pvt.) Ltd., our 1,200+ km subterranean armored metro fiber network, 100G optical core ring, and 24/7/365 NOC operations.",
+    "Learn about EARTHLINK BROADBAND (PVT.) LTD., our 1,200+ km subterranean armored metro fiber network, 100G optical core ring, and 24/7/365 NOC operations.",
 };
 
 const CORE_VALUES = [
@@ -46,7 +46,7 @@ export default function AboutPage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/about-hero-banner.jpg"
-          alt="EARTHLINK Broadband Optical Fiber & Telecom Infrastructure"
+          alt="EARTHLINK BROADBAND Optical Fiber & Telecom Infrastructure"
           className="absolute inset-0 w-full h-full object-cover object-center blur-[2px] scale-[1.03]"
         />
 

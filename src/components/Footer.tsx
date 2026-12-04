@@ -28,7 +28,7 @@ export default function Footer() {
     window.location.href = `mailto:${OFFICIAL_EMAIL}?subject=${encodeURIComponent(
       `[${BRAND_INFO.companyName}] Enterprise Connectivity Subscription`
     )}&body=${encodeURIComponent(
-      `Please subscribe ${emailInput} to EARTHLINK Broadband enterprise network updates and SLA advisories.`
+      `Please subscribe ${emailInput} to EARTHLINK BROADBAND enterprise network updates and SLA advisories.`
     )}`;
   };
 
@@ -57,7 +57,7 @@ export default function Footer() {
               <img
                 src="/logo-color.png"
                 className="h-14 sm:h-16 lg:h-[72px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-                alt="EARTHLINK Broadband (Pvt.) Ltd. Logo"
+                alt="EARTHLINK BROADBAND (PVT.) LTD. Logo"
               />
             </Link>
 
@@ -98,7 +98,7 @@ export default function Footer() {
                 href="https://www.facebook.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="EARTHLINK Broadband on Facebook"
+                aria-label="EARTHLINK BROADBAND on Facebook"
                 className="w-9 h-9 rounded-full bg-[#F0F7FF] border border-sky-200 hover:bg-[#1877F2] hover:border-[#1877F2] text-[#1877F2] hover:text-white flex items-center justify-center hover:-translate-y-0.5 transition-all"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -109,7 +109,7 @@ export default function Footer() {
                 href="https://www.linkedin.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="EARTHLINK Broadband on LinkedIn"
+                aria-label="EARTHLINK BROADBAND on LinkedIn"
                 className="w-9 h-9 rounded-full bg-[#F0F7FF] border border-sky-200 hover:bg-[#0A66C2] hover:border-[#0A66C2] text-[#0A66C2] hover:text-white flex items-center justify-center hover:-translate-y-0.5 transition-all"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -120,7 +120,7 @@ export default function Footer() {
                 href="https://www.instagram.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="EARTHLINK Broadband on Instagram"
+                aria-label="EARTHLINK BROADBAND on Instagram"
                 className="w-9 h-9 rounded-full bg-[#F0F7FF] border border-sky-200 hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] hover:border-transparent text-[#DD2A7B] hover:text-white flex items-center justify-center hover:-translate-y-0.5 transition-all"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -131,7 +131,7 @@ export default function Footer() {
                 href="https://x.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="EARTHLINK Broadband on X"
+                aria-label="EARTHLINK BROADBAND on X"
                 className="w-9 h-9 rounded-full bg-[#F0F7FF] border border-sky-200 hover:bg-slate-900 hover:border-slate-900 text-slate-800 hover:text-white flex items-center justify-center hover:-translate-y-0.5 transition-all"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -147,7 +147,7 @@ export default function Footer() {
           {/* Col 1: About Bio & Head Office Card */}
           <div className="md:col-span-6 lg:col-span-3 space-y-4">
             <h3 className="text-xs font-mono font-extrabold uppercase tracking-[0.16em] text-slate-900 relative pb-2 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-8 after:h-0.5 after:bg-[#008FFF] after:rounded-full">
-              About Earthlink
+              About EARTHLINK
             </h3>
             <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed font-medium">
               <strong className="text-slate-900">

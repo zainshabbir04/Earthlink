@@ -8,7 +8,7 @@ import CareersHRCard from "@/components/CareersHRCard";
 export const metadata: Metadata = {
   title: "Careers — Join Our NOC, Optical Engineering & Enterprise Teams",
   description:
-    "Explore career opportunities at EARTHLINK Broadband (Pvt.) Ltd. Join our 24/7 Network Operations Center (NOC), optical fiber infrastructure teams, and B2B corporate sales division.",
+    "Explore career opportunities at EARTHLINK BROADBAND (PVT.) LTD. Join our 24/7 Network Operations Center (NOC), optical fiber infrastructure teams, and B2B corporate sales division.",
 };
 
 export default function CareersPage() {
@@ -20,7 +20,7 @@ export default function CareersPage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/careers-hero-banner.jpg"
-          alt="Careers at EARTHLINK Broadband — Optical Engineering & Future Growth"
+          alt="Careers at EARTHLINK BROADBAND — Optical Engineering & Future Growth"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
 

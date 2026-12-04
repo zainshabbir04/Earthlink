@@ -11,9 +11,9 @@ import OpticalGridShowcase from "@/components/OpticalGridShowcase";
 import CTASection from "@/components/CTASection";
 
 export const metadata: Metadata = {
-  title: "Why Choose Us — The EARTHLINK Broadband Optical Advantage",
+  title: "Why Choose Us — The EARTHLINK BROADBAND Optical Advantage",
   description:
-    "Discover why enterprises choose EARTHLINK Broadband: 100% subterranean optical fiber, 1:1 symmetrical speeds, <50ms ring failover, zero FUP, and 24/7 NOC support.",
+    "Discover why enterprises choose EARTHLINK BROADBAND: 100% subterranean optical fiber, 1:1 symmetrical speeds, <50ms ring failover, zero FUP, and 24/7 NOC support.",
 };
 
 export default function WhyChooseUsPage() {
@@ -25,7 +25,7 @@ export default function WhyChooseUsPage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/why-choose-us-hero-banner.jpg"
-          alt="EARTHLINK Broadband Carrier-Grade Optical Fiber & Security Infrastructure"
+          alt="EARTHLINK BROADBAND Carrier-Grade Optical Fiber & Security Infrastructure"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
 
@@ -308,7 +308,7 @@ export default function WhyChooseUsPage() {
                   </div>
                 </div>
 
-                {/* EARTHLINK Broadband Highlighted Advantage Cell */}
+                {/* EARTHLINK BROADBAND Highlighted Advantage Cell */}
                 <div className="lg:col-span-5 px-6 py-4 sm:py-5 flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-3 bg-gradient-to-r from-[#F0F9FF] via-[#E0F2FE]/65 to-[#F0F9FF] lg:border-l-2 lg:border-[#008FFF]">
                   <span className="lg:hidden text-[10px] font-mono font-bold uppercase tracking-wider text-[#0284C7]">
                     {BRAND_INFO.shortName} (Enterprise Fiber)

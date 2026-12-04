@@ -15,7 +15,7 @@ const HOME_FAQS = [
   {
     tag: "Optical Fiber",
     highlight: "1:1 Symmetrical • Zero FUP • Zero Throttling",
-    q: "What makes EARTHLINK Broadband different from conventional broadband?",
+    q: "What makes EARTHLINK BROADBAND different from conventional broadband?",
     a: "We deliver 100% subterranean armored optical fiber with strict 1:1 symmetrical upload and download speeds, zero Fair Usage Policy (FUP) caps, and zero peak-hour throttling.",
   },
   {
@@ -66,7 +66,7 @@ export default function HubexHomeInteractive() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/hero-banner.jpg"
-          alt="EARTHLINK Broadband Pakistan Optical Fiber Network"
+          alt="EARTHLINK BROADBAND Pakistan Optical Fiber Network"
           className="absolute inset-0 w-full h-full object-cover object-right md:object-center"
         />
 
@@ -95,7 +95,7 @@ export default function HubexHomeInteractive() {
 
             {/* Description Paragraph */}
             <p className="text-sm sm:text-[14.5px] lg:text-[15px] !text-sky-100/90 font-medium leading-relaxed max-w-[460px] drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
-              Earthlink delivers reliable internet connectivity, advanced networking and comprehensive IT infrastructure solutions designed to keep businesses connected, productive and secure.
+              EARTHLINK delivers reliable internet connectivity, advanced networking and comprehensive IT infrastructure solutions designed to keep businesses connected, productive and secure.
             </p>
 
             {/* Dual CTA Buttons */}
@@ -368,7 +368,7 @@ export default function HubexHomeInteractive() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/logo-color.png"
-                    alt="EARTHLINK Broadband"
+                    alt="EARTHLINK BROADBAND"
                     className="w-28 h-auto object-contain mb-1.5"
                   />
                   <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#0284C7] bg-[#008FFF]/10 px-2.5 py-0.5 rounded-lg">

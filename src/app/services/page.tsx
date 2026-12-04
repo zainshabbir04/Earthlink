@@ -7,7 +7,7 @@ import CTASection from "@/components/CTASection";
 export const metadata: Metadata = {
   title: "Enterprise Connectivity, Optical Fiber, Cloud & Cybersecurity Services",
   description:
-    "Explore EARTHLINK Broadband's enterprise services: Corporate Internet, 1:1 Dedicated Internet Access (DIA), MPLS Connectivity, VPN Solutions, Point-to-Point Optical Fiber, Cloud & Hosting, Managed IT, Cybersecurity, and Digital Solutions.",
+    "Explore EARTHLINK BROADBAND's enterprise services: Corporate Internet, 1:1 Dedicated Internet Access (DIA), MPLS Connectivity, VPN Solutions, Point-to-Point Optical Fiber, Cloud & Hosting, Managed IT, Cybersecurity, and Digital Solutions.",
 };
 
 export default function ServicesPage() {
@@ -19,7 +19,7 @@ export default function ServicesPage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/services-hero-banner.jpg"
-          alt="EARTHLINK Broadband Optical Fiber, Cloud & Cybersecurity Solutions"
+          alt="EARTHLINK BROADBAND Optical Fiber, Cloud & Cybersecurity Solutions"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
 

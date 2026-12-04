@@ -24,14 +24,14 @@ export const metadata: Metadata = {
     template: `%s | ${BRAND_INFO.companyName}`,
   },
   description:
-    "EARTHLINK Broadband (Pvt.) Ltd. delivers 1:1 symmetrical Dedicated Internet Access (DIA), Point-to-Point optical connectivity, MPLS VPNs, Cloud & Managed IT over a 1,200+ km subterranean armored metro fiber network.",
+    "EARTHLINK BROADBAND (PVT.) LTD. delivers 1:1 symmetrical Dedicated Internet Access (DIA), Point-to-Point optical connectivity, MPLS VPNs, Cloud & Managed IT over a 1,200+ km subterranean armored metro fiber network.",
   icons: {
     icon: [{ url: "/favicon.png?v=4", type: "image/png" }],
     shortcut: "/favicon.png?v=4",
     apple: "/favicon.png?v=4",
   },
   keywords: [
-    "EARTHLINK Broadband",
+    "EARTHLINK BROADBAND",
     "Enterprise Fiber Internet Pakistan",
     "Dedicated Internet Access DIA Lahore",
     "MPLS VPN Connectivity",

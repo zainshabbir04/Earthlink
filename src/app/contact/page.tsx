@@ -15,7 +15,7 @@ import ContactInteractive from "@/components/ContactInteractive";
 export const metadata: Metadata = {
   title: "Contact Us — Enterprise Inquiries, 24/7 NOC & Optical Site Survey",
   description:
-    "Contact EARTHLINK Broadband (Pvt.) Ltd. for Dedicated Internet Access (DIA), Point-to-Point optical links, MPLS VPNs, and on-site optical feasibility surveys.",
+    "Contact EARTHLINK BROADBAND (PVT.) LTD. for Dedicated Internet Access (DIA), Point-to-Point optical links, MPLS VPNs, and on-site optical feasibility surveys.",
 };
 
 const OFFICIAL_EMAIL = "info@earthlinkbroadband.com.pk";
@@ -29,7 +29,7 @@ export default function ContactPage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/contact-hero-banner.jpg"
-          alt="Contact EARTHLINK Broadband — 24/7 Enterprise Support & Connectivity Desk"
+          alt="Contact EARTHLINK BROADBAND — 24/7 Enterprise Support & Connectivity Desk"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
 
@@ -429,7 +429,7 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                {/* Right: Interactive Google Map Pinned Directly to EARTHLINK Broadband, Gulberg-III, Lahore */}
+                {/* Right: Interactive Google Map Pinned Directly to EARTHLINK BROADBAND, Gulberg-III, Lahore */}
                 <div className="relative lg:col-span-8 min-h-[340px] sm:min-h-[380px] lg:min-h-[430px] bg-slate-100">
                   <div className="pointer-events-none absolute top-4 right-4 z-10 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#031226]/85 border border-cyan-300/45 backdrop-blur-md shadow-md">
                     <span className="w-2 h-2 rounded-full bg-cyan-300 animate-pulse" />
@@ -437,12 +437,12 @@ export default function ContactPage() {
                       style={{ color: "#FFFFFF" }}
                       className="text-[10px] font-mono font-bold uppercase tracking-[0.16em]"
                     >
-                      EARTHLINK Broadband · Gulberg-III
+                      EARTHLINK BROADBAND · Gulberg-III
                     </span>
                   </div>
 
                   <iframe
-                    title="EARTHLINK Broadband (Pvt.) Ltd. — 7/4, E-3 Main Boulevard, Gulberg-III, Lahore"
+                    title="EARTHLINK BROADBAND (PVT.) LTD. — 7/4, E-3 Main Boulevard, Gulberg-III, Lahore"
                     src="https://maps.google.com/maps?q=Earthlink+Broadband+Pvt+Ltd,+Gulberg+III,+Lahore,+Pakistan&t=&z=16&ie=UTF8&iwloc=B&output=embed"
                     className="w-full h-full min-h-[340px] sm:min-h-[380px] lg:min-h-[430px] border-0 block"
                     loading="lazy"

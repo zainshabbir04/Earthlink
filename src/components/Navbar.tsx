@@ -76,12 +76,12 @@ export default function Navbar() {
           <Link
             href="/"
             className="inline-flex items-center hover:opacity-95 transition-opacity shrink-0"
-            aria-label="EARTHLINK Broadband (Pvt.) Ltd. Home"
+            aria-label="EARTHLINK BROADBAND (PVT.) LTD. Home"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={isTransparent ? "/logo-dark.png" : "/logo-color.png"}
-              alt="EARTHLINK Broadband (Pvt.) Ltd."
+              alt="EARTHLINK BROADBAND (PVT.) LTD."
               className={`w-auto object-contain transition-all duration-300 ${
                 isTransparent
                   ? "h-[64px] sm:h-[74px] lg:h-[88px] translate-y-2 sm:translate-y-2.5 lg:translate-y-3"
@@ -228,7 +228,7 @@ export default function Navbar() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/logo-dark.png"
-                alt="EARTHLINK Broadband"
+                alt="EARTHLINK BROADBAND"
                 className="h-12 w-auto object-contain"
               />
               <button
