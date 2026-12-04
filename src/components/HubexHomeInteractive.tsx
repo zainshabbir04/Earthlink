@@ -148,51 +148,66 @@ export default function HubexHomeInteractive() {
             </p>
           </div>
 
-          <div className="overflow-hidden relative">
+          <div className="overflow-hidden relative py-1">
             <div className="flex gap-4 sm:gap-5 animate-marquee whitespace-nowrap py-1">
-              {[
-                "Lahore",
-                "Sheikhupura",
-                "Kala Shah Kaku",
-                "Gujrat",
-                "Kasur",
-                "Narowal",
-                "Faisalabad",
-                "Rawalpindi",
-                "Multan",
-                "Gujranwala",
-                "Sialkot",
-                "Bahawalpur",
-                "Sargodha",
-                "Sahiwal",
-                "Jhelum",
-                "Lahore",
-                "Sheikhupura",
-                "Kala Shah Kaku",
-                "Gujrat",
-                "Kasur",
-                "Narowal",
-                "Faisalabad",
-                "Rawalpindi",
-                "Multan",
-                "Gujranwala",
-                "Sialkot",
-                "Bahawalpur",
-                "Sargodha",
-                "Sahiwal",
-                "Jhelum",
-              ].map((city, idx) => (
-                <div
-                  key={idx}
-                  className="inline-flex items-center gap-3 px-6 py-3.5 rounded-xl bg-[#000000] border border-[#272727] hover:border-[#008FFF] shadow-sm hover:shadow-md transition-all text-sm sm:text-[15px] font-bold text-slate-800 shrink-0 group"
-                >
-                  <span className="relative flex h-2.5 w-2.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand_cyan opacity-60" />
-                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#008FFF]" />
-                  </span>
-                  <span>{city}</span>
-                </div>
-              ))}
+              {(() => {
+                const CITY_LANDMARKS = [
+                  { name: "Lahore", landmark: "Badshahi Mosque", image: "/cities/lahore.jpg" },
+                  { name: "Sheikhupura", landmark: "Hiran Minar", image: "/cities/sheikhupura.jpg" },
+                  { name: "Kala Shah Kaku", landmark: "Mughal Kos Minar", image: "/cities/kala-shah-kaku.jpg" },
+                  { name: "Gujrat", landmark: "Historic Mughal Gate", image: "/cities/gujrat.jpg" },
+                  { name: "Kasur", landmark: "Baba Bulleh Shah", image: "/cities/kasur.jpg" },
+                  { name: "Narowal", landmark: "Kartarpur Sahib", image: "/cities/narowal.jpg" },
+                  { name: "Faisalabad", landmark: "Ghanta Ghar", image: "/cities/faisalabad.jpg" },
+                  { name: "Rawalpindi", landmark: "Rawat Fort", image: "/cities/rawalpindi.jpg" },
+                  { name: "Multan", landmark: "Shah Rukn-e-Alam", image: "/cities/multan.jpg" },
+                  { name: "Gujranwala", landmark: "Sheranwala Baradari", image: "/cities/gujranwala.jpg" },
+                  { name: "Sialkot", landmark: "Sialkot Clock Tower", image: "/cities/sialkot.jpg" },
+                  { name: "Bahawalpur", landmark: "Noor Mahal", image: "/cities/bahawalpur.jpg" },
+                  { name: "Sargodha", landmark: "Historic Heritage", image: "/cities/sargodha.jpg" },
+                  { name: "Sahiwal", landmark: "Harappa Ruins", image: "/cities/sahiwal.jpg" },
+                  { name: "Jhelum", landmark: "Rohtas Fort", image: "/cities/jhelum.jpg" },
+                ];
+                return [...CITY_LANDMARKS, ...CITY_LANDMARKS].map((city, idx) => (
+                  <div
+                    key={`${city.name}-${idx}`}
+                    className="relative overflow-hidden min-w-[210px] sm:min-w-[230px] h-[78px] sm:h-[84px] px-5 rounded-xl border border-sky-200/80 hover:border-[#008FFF] shadow-[0_10px_28px_rgba(2,132,199,0.14)] hover:shadow-[0_16px_36px_rgba(0,143,255,0.28)] hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center gap-3 shrink-0 group bg-[#041024]"
+                  >
+                    {/* Subtly Blurred Historical Place Background Photo */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={city.image}
+                      alt={`${city.name} — ${city.landmark}`}
+                      loading="lazy"
+                      className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center blur-[1.5px] scale-[1.06] group-hover:scale-[1.12] group-hover:blur-[0.5px] transition-all duration-500"
+                    />
+
+                    {/* Soft Dark-Navy Scrim for Crisp City Name Visibility */}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#041024]/80 via-[#041024]/58 to-[#041024]/40 group-hover:from-[#041024]/68 group-hover:to-[#041024]/28 transition-all duration-300" />
+
+                    {/* Foreground Live Pulse Dot + City Name & Landmark */}
+                    <span className="relative z-10 flex h-2.5 w-2.5 shrink-0">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-300 opacity-75" />
+                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-300 shadow-[0_0_8px_rgba(103,232,249,0.9)]" />
+                    </span>
+
+                    <div className="relative z-10 flex flex-col leading-tight">
+                      <span
+                        style={{ color: "#FFFFFF" }}
+                        className="text-sm sm:text-[15.5px] font-extrabold tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]"
+                      >
+                        {city.name}
+                      </span>
+                      <span
+                        style={{ color: "#BAE6FD" }}
+                        className="text-[10px] font-semibold uppercase tracking-[0.12em] mt-0.5 drop-shadow-[0_1px_4px_rgba(0,0,0,0.75)]"
+                      >
+                        {city.landmark}
+                      </span>
+                    </div>
+                  </div>
+                ));
+              })()}
             </div>
           </div>
         </div>
