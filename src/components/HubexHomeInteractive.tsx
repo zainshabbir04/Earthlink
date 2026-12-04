@@ -94,11 +94,15 @@ export default function HubexHomeInteractive() {
             </p>
 
             {/* Description Paragraph */}
-            <p className="text-sm sm:text-[14.5px] lg:text-[15px] !text-sky-100/90 font-medium leading-relaxed max-w-[505px] sm:text-justify tracking-normal drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
+            <p className="text-sm sm:text-[14.5px] lg:text-[15px] !text-sky-100/90 font-medium leading-relaxed max-w-[520px] text-left tracking-normal drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]">
               <span style={{ color: "#FFFFFF" }} className="font-bold">
                 EARTHLINK BROADBAND (PVT.) LTD.
               </span>{" "}
-              delivers reliable internet connectivity, advanced networking, and comprehensive IT infrastructure solutions designed to keep businesses connected, productive, and secure with uninterrupted 24/7 reliability.
+              delivers reliable internet
+              <br className="hidden sm:inline" />{" "}
+              connectivity, advanced networking, and complete IT infrastructure
+              <br className="hidden sm:inline" />{" "}
+              solutions designed to keep businesses connected, fast, and secure.
             </p>
 
             {/* Dual CTA Buttons */}
