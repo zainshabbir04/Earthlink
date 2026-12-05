@@ -76,7 +76,7 @@ export default function HubexHomeInteractive() {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#030B16]/40 to-transparent" />
 
         {/* Exact Hero Text & Buttons Overlay on Left */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-[20px] lg:px-[50px] pt-24 pb-12 lg:pt-28 lg:pb-16">
+        <div className="relative z-10 w-full max-w-[1920px] mx-auto px-[20px] lg:px-[50px] xl:px-[72px] 2xl:px-[88px] pt-24 pb-12 lg:pt-28 lg:pb-16">
           <div className="max-w-[520px] space-y-3.5">
             {/* Bold Hero Heading */}
             <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] xl:text-[3.1rem] leading-[1.06] font-black tracking-normal uppercase !text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.45)]">
