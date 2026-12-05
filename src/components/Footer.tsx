@@ -95,7 +95,7 @@ export default function Footer() {
             {/* Compact Social Icons */}
             <div className="flex items-center gap-2 pl-1">
               <a
-                href="https://www.facebook.com/"
+                href="https://www.linkedin.com/company/earthlink-broadband/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="EARTHLINK BROADBAND on Facebook"
@@ -106,7 +106,7 @@ export default function Footer() {
                 </svg>
               </a>
               <a
-                href="https://www.linkedin.com/"
+                href="https://www.linkedin.com/company/earthlink-broadband/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="EARTHLINK BROADBAND on LinkedIn"
@@ -117,7 +117,7 @@ export default function Footer() {
                 </svg>
               </a>
               <a
-                href="https://www.instagram.com/"
+                href="https://www.linkedin.com/company/earthlink-broadband/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="EARTHLINK BROADBAND on Instagram"
@@ -128,7 +128,7 @@ export default function Footer() {
                 </svg>
               </a>
               <a
-                href="https://x.com/"
+                href="https://www.linkedin.com/company/earthlink-broadband/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="EARTHLINK BROADBAND on X"
