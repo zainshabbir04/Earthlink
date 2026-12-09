@@ -202,13 +202,17 @@ export default function HubexHomeInteractive() {
                             className="pointer-events-none absolute inset-0 w-full h-full object-cover scale-100 group-hover:scale-[1.03] transition-transform duration-500"
                           />
 
-                          {/* Light Balanced Scrim so Both Full Landmark & City Name Stand Out Clearly */}
-                          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#041024]/58 via-[#041024]/28 to-[#041024]/18 group-hover:from-[#041024]/45 group-hover:via-[#041024]/18 group-hover:to-[#041024]/10 transition-all duration-300" />
+                          {/* Balanced Contrast Scrim so Both Landmark & City Name Stand Out Clearly */}
+                          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#041024]/75 via-[#041024]/50 to-[#041024]/35 group-hover:from-[#041024]/65 group-hover:via-[#041024]/40 group-hover:to-[#041024]/25 transition-all duration-300" />
 
-                          {/* City Name Only (Crisp Bold White Centered) */}
+                          {/* City Name Only (High-Contrast Bold White Centered) */}
                           <span
-                            style={{ color: "#FFFFFF" }}
-                            className="relative z-10 text-base sm:text-[17px] font-extrabold tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
+                            style={{
+                              color: "#FFFFFF",
+                              textShadow:
+                                "0 2px 10px rgba(0,0,0,0.95), 0 0 22px rgba(0,0,0,0.85)",
+                            }}
+                            className="relative z-10 text-base sm:text-[17px] font-black tracking-wide"
                           >
                             {city.name}
                           </span>
