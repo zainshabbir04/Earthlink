@@ -335,7 +335,7 @@ export default function ContactInteractive() {
         >
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="space-y-1.5">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#008FFF]/10 border border-[#008FFF]/25 text-[10px] font-mono font-extrabold uppercase tracking-[0.16em] text-[#0284C7]">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#008FFF]/10 border border-[#008FFF]/25 text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#0284C7]">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#008FFF]" />
                 Enterprise Inquiry Portal
               </span>
@@ -484,7 +484,7 @@ export default function ContactInteractive() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Full Name */}
             <div className="space-y-1.5">
-              <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
                 Full Name *
               </label>
               <div className="relative">
@@ -506,7 +506,7 @@ export default function ContactInteractive() {
 
             {/* Company Name */}
             <div className="space-y-1.5">
-              <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
                 {isEnterpriseMode
                   ? "Company / Organization *"
                   : "Company (Optional)"}
@@ -530,7 +530,7 @@ export default function ContactInteractive() {
 
             {/* Official Email */}
             <div className="space-y-1.5">
-              <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
                 Official Email *
               </label>
               <div className="relative">
@@ -552,7 +552,7 @@ export default function ContactInteractive() {
 
             {/* Phone Number */}
             <div className="space-y-1.5">
-              <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
                 Phone Number *
               </label>
               <div className="relative">
@@ -575,7 +575,7 @@ export default function ContactInteractive() {
 
           {/* Searchable A-Z City Dropdown (All Pakistan Cities — Visible Across Business, Sales & General Inquiries) */}
           <div className="space-y-1.5" ref={cityDropdownRef}>
-            <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
               City (Pakistan) *
             </label>
             <div className="relative">
@@ -693,7 +693,7 @@ export default function ContactInteractive() {
             <div className="space-y-4">
               {/* Solution Dropdown */}
               <div className="space-y-1.5">
-                <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
                   Required Enterprise Solution
                 </label>
                 <div className="relative">
@@ -715,7 +715,7 @@ export default function ContactInteractive() {
 
               {/* Interactive Optical Bandwidth Tier Selector Chips */}
               <div className="space-y-2">
-                <label className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600">
+                <label className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-600">
                   <Gauge className="w-3.5 h-3.5 text-[#008FFF]" />
                   <span>Target Optical Bandwidth</span>
                 </label>
@@ -759,7 +759,7 @@ export default function ContactInteractive() {
 
           {/* Project / Inquiry Details */}
           <div className="space-y-1.5">
-            <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-slate-600">
+            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600">
               Project Details &amp; Location *
             </label>
             <textarea

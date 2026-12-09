@@ -5,7 +5,6 @@ import {
   PhoneCall,
   Mail,
   Clock,
-  Calendar,
   ArrowUpRight,
   Navigation,
 } from "lucide-react";
@@ -111,7 +110,7 @@ export default function ContactPage() {
                       </span>
                       <span
                         style={{ color: "#E0F2FE" }}
-                        className="text-[10px] font-mono font-extrabold uppercase tracking-[0.16em]"
+                        className="text-[10px] font-extrabold uppercase tracking-[0.16em]"
                       >
                         24/7 Live Enterprise Desk
                       </span>
@@ -145,7 +144,7 @@ export default function ContactPage() {
                       <div className="min-w-0">
                         <span
                           style={{ color: "#38BDF8" }}
-                          className="block text-[10px] font-mono font-bold uppercase tracking-[0.16em]"
+                          className="block text-[10px] font-bold uppercase tracking-[0.16em]"
                         >
                           Head Office
                         </span>
@@ -181,7 +180,7 @@ export default function ContactPage() {
                       <div className="min-w-0">
                         <span
                           style={{ color: "#38BDF8" }}
-                          className="block text-[10px] font-mono font-bold uppercase tracking-[0.16em]"
+                          className="block text-[10px] font-bold uppercase tracking-[0.16em]"
                         >
                           Live Helpline
                         </span>
@@ -193,7 +192,7 @@ export default function ContactPage() {
                         </span>
                         <span
                           style={{ color: "#67E8F9" }}
-                          className="block text-sm font-mono font-extrabold mt-0.5"
+                          className="block text-sm font-extrabold mt-0.5"
                         >
                           {BRAND_INFO.contactDetails.helplinePhone}
                         </span>
@@ -214,7 +213,7 @@ export default function ContactPage() {
                       <div className="min-w-0">
                         <span
                           style={{ color: "#38BDF8" }}
-                          className="block text-[10px] font-mono font-bold uppercase tracking-[0.16em]"
+                          className="block text-[10px] font-bold uppercase tracking-[0.16em]"
                         >
                           Official Desk
                         </span>
@@ -226,7 +225,7 @@ export default function ContactPage() {
                         </span>
                         <span
                           style={{ color: "#67E8F9" }}
-                          className="block text-xs font-mono font-bold mt-0.5 break-all"
+                          className="block text-xs font-bold mt-0.5 break-all"
                         >
                           {OFFICIAL_EMAIL}
                         </span>
@@ -244,7 +243,7 @@ export default function ContactPage() {
                       <div className="min-w-0">
                         <span
                           style={{ color: "#38BDF8" }}
-                          className="block text-[10px] font-mono font-bold uppercase tracking-[0.16em]"
+                          className="block text-[10px] font-bold uppercase tracking-[0.16em]"
                         >
                           Always Online
                         </span>
@@ -262,36 +261,6 @@ export default function ContactPage() {
                         </p>
                       </div>
                     </div>
-
-                    {/* Office Working Days & Hours */}
-                    <div className="group flex items-start gap-4 p-4 rounded-2xl bg-white/[0.08] hover:bg-white/[0.13] border border-white/15 hover:border-cyan-300/45 backdrop-blur-md transition-all">
-                      <span
-                        style={{ color: "#FFFFFF" }}
-                        className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#008FFF] to-[#06B6D4] shadow-[0_8px_18px_rgba(0,143,255,0.35)] flex items-center justify-center shrink-0"
-                      >
-                        <Calendar className="w-5 h-5" />
-                      </span>
-                      <div className="min-w-0">
-                        <span
-                          style={{ color: "#38BDF8" }}
-                          className="block text-[10px] font-mono font-bold uppercase tracking-[0.16em]"
-                        >
-                          Corporate Office
-                        </span>
-                        <span
-                          style={{ color: "#FFFFFF" }}
-                          className="block text-sm font-extrabold mt-0.5"
-                        >
-                          Office Hours
-                        </span>
-                        <p
-                          style={{ color: "#E0F2FE" }}
-                          className="text-xs leading-relaxed mt-0.5 opacity-90"
-                        >
-                          Monday – Saturday &bull; 9:00 AM – 6:00 PM
-                        </p>
-                      </div>
-                    </div>
                   </div>
                 </div>
 
@@ -299,13 +268,13 @@ export default function ContactPage() {
                 <div className="relative z-10 pt-5 border-t border-white/15 flex items-center justify-between gap-3">
                   <span
                     style={{ color: "#BAE6FD" }}
-                    className="text-[11px] font-mono font-bold uppercase tracking-wider"
+                    className="text-[11px] font-bold uppercase tracking-wider"
                   >
                     &lt;15m NOC Response
                   </span>
                   <span
                     style={{ color: "#FFFFFF" }}
-                    className="px-3 py-1 rounded-lg bg-white/15 border border-cyan-300/40 text-[11px] font-mono font-extrabold"
+                    className="px-3 py-1 rounded-lg bg-white/15 border border-cyan-300/40 text-[11px] font-extrabold"
                   >
                     99.99% SLA
                   </span>
@@ -363,7 +332,7 @@ export default function ContactPage() {
                         <MapPin className="w-5 h-5" />
                       </span>
                       <div>
-                        <span className="block text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-[#0284C7]">
+                        <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#0284C7]">
                           Head Office Location
                         </span>
                         <h3 className="text-[15px] sm:text-base font-extrabold text-slate-900 leading-snug">
@@ -378,7 +347,7 @@ export default function ContactPage() {
 
                     <div className="space-y-2.5 text-xs">
                       <div className="flex items-center justify-between py-2 border-b border-slate-100">
-                        <span className="font-mono uppercase tracking-wider text-slate-400 font-bold text-[10px]">
+                        <span className="uppercase tracking-wider text-slate-400 font-bold text-[10px]">
                           Business Hub
                         </span>
                         <span className="font-bold text-slate-800">
@@ -386,15 +355,15 @@ export default function ContactPage() {
                         </span>
                       </div>
                       <div className="flex items-center justify-between py-2 border-b border-slate-100">
-                        <span className="font-mono uppercase tracking-wider text-slate-400 font-bold text-[10px]">
+                        <span className="uppercase tracking-wider text-slate-400 font-bold text-[10px]">
                           Postal Code
                         </span>
-                        <span className="font-mono font-bold text-[#0284C7]">
+                        <span className="font-bold text-[#0284C7]">
                           54660 · Lahore
                         </span>
                       </div>
                       <div className="flex items-center justify-between py-2">
-                        <span className="font-mono uppercase tracking-wider text-slate-400 font-bold text-[10px]">
+                        <span className="uppercase tracking-wider text-slate-400 font-bold text-[10px]">
                           Operations
                         </span>
                         <span className="font-bold text-slate-800">
@@ -435,7 +404,7 @@ export default function ContactPage() {
                     <span className="w-2 h-2 rounded-full bg-cyan-300 animate-pulse" />
                     <span
                       style={{ color: "#FFFFFF" }}
-                      className="text-[10px] font-mono font-bold uppercase tracking-[0.16em]"
+                      className="text-[10px] font-bold uppercase tracking-[0.16em]"
                     >
                       EARTHLINK BROADBAND (PVT.) LTD. · Gulberg-III
                     </span>
