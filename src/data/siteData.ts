@@ -647,15 +647,17 @@ export const CAREER_OPENINGS: JobOpening[] = [
     department: "Network Operations",
     location: "Gulberg-III, Lahore (24/7 Shifts)",
     type: "Full-Time",
-    experience: "1–3 Years ISP NOC / Routing",
+    experience: "4–5 Years Relevant ISP Experience",
     summary:
       "Monitor and maintain our 100G optical core ring, enterprise DIA circuits, MPLS tunnels, and automated OTDR telemetry.",
     responsibilities: [
+      "Minimum 4 to 5 years of relevant ISP experience in NOC operations and core routing.",
       "Proactively monitor metro optical rings and core routers via SNMP & OTDR.",
       "Configure and troubleshoot BGP, OSPF, MPLS, VLANs, and IPsec VPNs.",
       "Respond to SLA tickets within <15 minutes and coordinate field dispatches.",
     ],
     qualifications: [
+      "Minimum 4 to 5 years of relevant ISP experience in NOC & enterprise routing.",
       "BS in Computer Science, Telecom Engineering, or Electrical Engineering.",
       "CCNA / CCNP or JNCIA certification with hands-on ISP routing proficiency.",
       "Strong grasp of TCP/IP, Dual-Stack IPv4/IPv6, and optical power budgets.",
