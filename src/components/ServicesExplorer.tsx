@@ -21,15 +21,23 @@ const SERVICE_IMAGES: Record<string, string> = {
 function AnimatedServiceRow({
   service,
   index,
+  isHighlighted,
 }: {
   service: ServiceItem;
   index: number;
+  isHighlighted: boolean;
 }) {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(isHighlighted);
   const rowRef = useRef<HTMLElement>(null);
   const isReversed = index % 2 === 1;
   const imgSrc =
     SERVICE_IMAGES[service.id] ?? "/services/corporate-internet.jpg";
+
+  useEffect(() => {
+    if (isHighlighted) {
+      setVisible(true);
+    }
+  }, [isHighlighted]);
 
   useEffect(() => {
     const el = rowRef.current;
@@ -41,7 +49,7 @@ function AnimatedServiceRow({
           obs.disconnect();
         }
       },
-      { threshold: 0.14 }
+      { threshold: 0.08 }
     );
     obs.observe(el);
     return () => obs.disconnect();
@@ -51,7 +59,11 @@ function AnimatedServiceRow({
     <article
       ref={rowRef}
       id={service.id}
-      className={`scroll-mt-28 group relative rounded-[30px] bg-white border border-sky-100 hover:border-[#008FFF]/45 shadow-[0_14px_42px_rgba(15,23,42,0.06)] hover:shadow-[0_24px_65px_rgba(0,143,255,0.16)] p-6 sm:p-8 lg:p-10 overflow-hidden transition-all duration-700 ${
+      className={`scroll-mt-32 lg:scroll-mt-36 group relative rounded-[30px] bg-white border p-6 sm:p-8 lg:p-10 overflow-hidden transition-all duration-700 ${
+        isHighlighted
+          ? "border-[#008FFF] ring-2 ring-[#008FFF]/35 shadow-[0_24px_70px_rgba(0,143,255,0.22)]"
+          : "border-sky-100 hover:border-[#008FFF]/45 shadow-[0_14px_42px_rgba(15,23,42,0.06)] hover:shadow-[0_24px_65px_rgba(0,143,255,0.16)]"
+      } ${
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
       }`}
     >
@@ -182,6 +194,79 @@ const SERVICE_CATEGORIES = [
 export default function ServicesExplorer() {
   const [selectedCategory, setSelectedCategory] =
     useState<string>("All Solutions");
+  const [highlightedId, setHighlightedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    let highlightTimer: number | undefined;
+
+    const focusServiceByHash = (rawHash?: string) => {
+      const id = (rawHash ?? window.location.hash).replace(/^#/, "").trim();
+      if (!id) return;
+      const exists = SERVICES_DATA.some((s) => s.id === id);
+      if (!exists) return;
+
+      // Always ensure all services are visible on the single Services page
+      setSelectedCategory("All Solutions");
+      setHighlightedId(id);
+
+      const scrollNow = () => {
+        const target = document.getElementById(id);
+        if (!target) return;
+        const rect = target.getBoundingClientRect();
+        const navbarOffset = 128;
+        const availableHeight = window.innerHeight - navbarOffset;
+        // Center card with balanced top & bottom breathing room when it fits; otherwise leave generous top space below navbar
+        const idealTop =
+          rect.height < availableHeight - 40
+            ? window.scrollY +
+              rect.top -
+              navbarOffset -
+              (availableHeight - rect.height) / 2
+            : window.scrollY + rect.top - navbarOffset;
+
+        window.scrollTo({
+          top: Math.max(0, idealTop),
+          behavior: "smooth",
+        });
+      };
+
+      requestAnimationFrame(() => {
+        window.setTimeout(scrollNow, 120);
+      });
+
+      window.clearTimeout(highlightTimer);
+      highlightTimer = window.setTimeout(() => {
+        setHighlightedId((prev) => (prev === id ? null : prev));
+      }, 3600);
+    };
+
+    // Handle initial load from Navbar, Footer, or Homepage Services Hub
+    if (window.location.hash) {
+      focusServiceByHash(window.location.hash);
+    }
+
+    const onHashChange = () => focusServiceByHash(window.location.hash);
+    const onDocumentClick = (e: MouseEvent) => {
+      const anchor = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>(
+        'a[href*="/services#"]'
+      );
+      if (!anchor) return;
+      const hashIndex = anchor.href.indexOf("#");
+      if (hashIndex === -1) return;
+      const hash = anchor.href.slice(hashIndex);
+      if (window.location.pathname === "/services") {
+        window.setTimeout(() => focusServiceByHash(hash), 40);
+      }
+    };
+
+    window.addEventListener("hashchange", onHashChange);
+    document.addEventListener("click", onDocumentClick);
+    return () => {
+      window.removeEventListener("hashchange", onHashChange);
+      document.removeEventListener("click", onDocumentClick);
+      window.clearTimeout(highlightTimer);
+    };
+  }, []);
 
   const filteredServices: ServiceItem[] =
     selectedCategory === "All Solutions"
@@ -242,12 +327,13 @@ export default function ServicesExplorer() {
         </div>
 
         {/* Alternating Vertical Zig-Zag Service Rows (Image Left / Text Right -> Text Left / Image Right) */}
-        <div className="space-y-10 lg:space-y-12">
+        <div className="space-y-12 lg:space-y-16">
           {filteredServices.map((service, idx) => (
             <AnimatedServiceRow
               key={service.id}
               service={service}
               index={idx}
+              isHighlighted={highlightedId === service.id}
             />
           ))}
         </div>
