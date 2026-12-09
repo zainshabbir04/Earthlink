@@ -172,7 +172,7 @@ export default function HubexHomeInteractive() {
                 { name: "Faisalabad", image: "/cities/faisalabad.jpg?v=2", pos: "center 46%" },
                 { name: "Rawalpindi", image: "/cities/rawalpindi.jpg?v=2", pos: "center 48%" },
                 { name: "Multan", image: "/cities/multan.jpg", pos: "center 46%" },
-                { name: "Gujranwala", image: "/cities/gujranwala.jpg?v=2", pos: "center 44%" },
+                { name: "Gujranwala", image: "/cities/gujranwala.jpg?v=3", pos: "center 54%" },
                 { name: "Sialkot", image: "/cities/sialkot.jpg?v=2", pos: "center 46%" },
                 { name: "Bahawalpur", image: "/cities/bahawalpur.jpg", pos: "center 42%" },
                 { name: "Sargodha", image: "/cities/sargodha.jpg", pos: "center 58%" },
