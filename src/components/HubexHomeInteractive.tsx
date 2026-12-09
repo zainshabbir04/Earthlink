@@ -190,19 +190,19 @@ export default function HubexHomeInteractive() {
                       {CITY_LANDMARKS.map((city) => (
                         <div
                           key={`${loopCopy}-${city.name}`}
-                          className="relative overflow-hidden min-w-[200px] sm:min-w-[220px] h-[78px] sm:h-[86px] px-6 rounded-xl border border-sky-200/80 hover:border-[#008FFF] shadow-[0_10px_26px_rgba(2,132,199,0.14)] hover:shadow-[0_16px_36px_rgba(0,143,255,0.28)] hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center justify-center shrink-0 group bg-[#041024]"
+                          className="relative overflow-hidden w-[205px] sm:w-[224px] h-[116px] sm:h-[126px] px-5 rounded-xl border border-sky-200/80 hover:border-[#008FFF] shadow-[0_10px_26px_rgba(2,132,199,0.14)] hover:shadow-[0_16px_36px_rgba(0,143,255,0.28)] hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center justify-center shrink-0 group bg-[#041024]"
                         >
-                          {/* Lightly Blurred Historical Landmark Photo (Clearly Visible) */}
+                          {/* Full Historical Landmark Photo (Proper 16:9 Framing, No Over-Zoom) */}
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={city.image}
                             alt={city.name}
                             loading="eager"
-                            className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center blur-[0.8px] scale-[1.04] group-hover:scale-[1.1] group-hover:blur-0 transition-all duration-500"
+                            className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center blur-[0.3px] scale-100 group-hover:scale-[1.03] group-hover:blur-0 transition-all duration-500"
                           />
 
-                          {/* Balanced Subtle Scrim so Both Landmark & City Name Stand Out Clearly */}
-                          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#041024]/65 via-[#041024]/38 to-[#041024]/30 group-hover:from-[#041024]/50 group-hover:via-[#041024]/25 group-hover:to-[#041024]/18 transition-all duration-300" />
+                          {/* Light Balanced Scrim so Both Full Landmark & City Name Stand Out Clearly */}
+                          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#041024]/60 via-[#041024]/28 to-[#041024]/18 group-hover:from-[#041024]/45 group-hover:via-[#041024]/18 group-hover:to-[#041024]/10 transition-all duration-300" />
 
                           {/* City Name Only (Crisp Bold White Centered) */}
                           <span
