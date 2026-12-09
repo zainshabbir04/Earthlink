@@ -162,22 +162,22 @@ export default function HubexHomeInteractive() {
 
             {(() => {
               const CITY_LANDMARKS = [
-                { name: "Lahore", image: "/cities/lahore.jpg?v=3" },
-                { name: "Islamabad", image: "/cities/islamabad.jpg?v=2" },
-                { name: "Sheikhupura", image: "/cities/sheikhupura.jpg" },
-                { name: "Kala Shah Kaku", image: "/cities/kala-shah-kaku.jpg?v=2" },
-                { name: "Gujrat", image: "/cities/gujrat.jpg" },
-                { name: "Kasur", image: "/cities/kasur.jpg" },
-                { name: "Narowal", image: "/cities/narowal.jpg" },
-                { name: "Faisalabad", image: "/cities/faisalabad.jpg?v=2" },
-                { name: "Rawalpindi", image: "/cities/rawalpindi.jpg" },
-                { name: "Multan", image: "/cities/multan.jpg" },
-                { name: "Gujranwala", image: "/cities/gujranwala.jpg" },
-                { name: "Sialkot", image: "/cities/sialkot.jpg?v=2" },
-                { name: "Bahawalpur", image: "/cities/bahawalpur.jpg" },
-                { name: "Sargodha", image: "/cities/sargodha.jpg" },
-                { name: "Sahiwal", image: "/cities/sahiwal.jpg?v=2" },
-                { name: "Jhelum", image: "/cities/jhelum.jpg" },
+                { name: "Lahore", image: "/cities/lahore.jpg?v=3", pos: "center 45%" },
+                { name: "Islamabad", image: "/cities/islamabad.jpg?v=2", pos: "center 46%" },
+                { name: "Sheikhupura", image: "/cities/sheikhupura.jpg", pos: "center 38%" },
+                { name: "Kala Shah Kaku", image: "/cities/kala-shah-kaku.jpg?v=2", pos: "center 48%" },
+                { name: "Gujrat", image: "/cities/gujrat.jpg", pos: "center 45%" },
+                { name: "Kasur", image: "/cities/kasur.jpg", pos: "center 62%" },
+                { name: "Narowal", image: "/cities/narowal.jpg", pos: "center 44%" },
+                { name: "Faisalabad", image: "/cities/faisalabad.jpg?v=2", pos: "center 46%" },
+                { name: "Rawalpindi", image: "/cities/rawalpindi.jpg", pos: "center 42%" },
+                { name: "Multan", image: "/cities/multan.jpg", pos: "center 46%" },
+                { name: "Gujranwala", image: "/cities/gujranwala.jpg", pos: "center 45%" },
+                { name: "Sialkot", image: "/cities/sialkot.jpg?v=2", pos: "center 46%" },
+                { name: "Bahawalpur", image: "/cities/bahawalpur.jpg", pos: "center 42%" },
+                { name: "Sargodha", image: "/cities/sargodha.jpg", pos: "center 58%" },
+                { name: "Sahiwal", image: "/cities/sahiwal.jpg?v=2", pos: "center 52%" },
+                { name: "Jhelum", image: "/cities/jhelum.jpg", pos: "center 58%" },
               ];
               return (
                 <div className="flex w-max will-change-transform py-1 animate-marquee city-marquee-track">
@@ -198,7 +198,8 @@ export default function HubexHomeInteractive() {
                             src={city.image}
                             alt={city.name}
                             loading="eager"
-                            className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center scale-100 group-hover:scale-[1.03] transition-transform duration-500"
+                            style={{ objectPosition: city.pos }}
+                            className="pointer-events-none absolute inset-0 w-full h-full object-cover scale-100 group-hover:scale-[1.03] transition-transform duration-500"
                           />
 
                           {/* Light Balanced Scrim so Both Full Landmark & City Name Stand Out Clearly */}
