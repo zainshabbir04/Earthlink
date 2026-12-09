@@ -162,22 +162,22 @@ export default function HubexHomeInteractive() {
 
             {(() => {
               const CITY_LANDMARKS = [
-                { name: "Lahore", image: "/cities/lahore.jpg?v=2" },
-                { name: "Islamabad", image: "/cities/islamabad.jpg" },
-                { name: "Sheikhupura", image: "/cities/sheikhupura.jpg" },
-                { name: "Kala Shah Kaku", image: "/cities/kala-shah-kaku.jpg" },
-                { name: "Gujrat", image: "/cities/gujrat.jpg" },
-                { name: "Kasur", image: "/cities/kasur.jpg" },
-                { name: "Narowal", image: "/cities/narowal.jpg" },
-                { name: "Faisalabad", image: "/cities/faisalabad.jpg" },
-                { name: "Rawalpindi", image: "/cities/rawalpindi.jpg" },
-                { name: "Multan", image: "/cities/multan.jpg" },
-                { name: "Gujranwala", image: "/cities/gujranwala.jpg" },
-                { name: "Sialkot", image: "/cities/sialkot.jpg" },
-                { name: "Bahawalpur", image: "/cities/bahawalpur.jpg" },
-                { name: "Sargodha", image: "/cities/sargodha.jpg" },
-                { name: "Sahiwal", image: "/cities/sahiwal.jpg" },
-                { name: "Jhelum", image: "/cities/jhelum.jpg" },
+                { name: "Lahore", image: "/cities/lahore.jpg?v=2", pos: "object-[center_35%]" },
+                { name: "Islamabad", image: "/cities/islamabad.jpg", pos: "object-[center_38%]" },
+                { name: "Sheikhupura", image: "/cities/sheikhupura.jpg", pos: "object-center" },
+                { name: "Kala Shah Kaku", image: "/cities/kala-shah-kaku.jpg", pos: "object-[center_35%]" },
+                { name: "Gujrat", image: "/cities/gujrat.jpg", pos: "object-center" },
+                { name: "Kasur", image: "/cities/kasur.jpg", pos: "object-[center_40%]" },
+                { name: "Narowal", image: "/cities/narowal.jpg", pos: "object-[center_45%]" },
+                { name: "Faisalabad", image: "/cities/faisalabad.jpg", pos: "object-[center_35%]" },
+                { name: "Rawalpindi", image: "/cities/rawalpindi.jpg", pos: "object-center" },
+                { name: "Multan", image: "/cities/multan.jpg", pos: "object-[center_40%]" },
+                { name: "Gujranwala", image: "/cities/gujranwala.jpg", pos: "object-center" },
+                { name: "Sialkot", image: "/cities/sialkot.jpg", pos: "object-[center_35%]" },
+                { name: "Bahawalpur", image: "/cities/bahawalpur.jpg", pos: "object-[center_42%]" },
+                { name: "Sargodha", image: "/cities/sargodha.jpg", pos: "object-center" },
+                { name: "Sahiwal", image: "/cities/sahiwal.jpg", pos: "object-center" },
+                { name: "Jhelum", image: "/cities/jhelum.jpg", pos: "object-[center_45%]" },
               ];
               return (
                 <div className="flex w-max will-change-transform py-1 animate-marquee city-marquee-track">
@@ -192,29 +192,13 @@ export default function HubexHomeInteractive() {
                           key={`${loopCopy}-${city.name}`}
                           className="relative overflow-hidden min-w-[200px] sm:min-w-[220px] h-[78px] sm:h-[86px] px-6 rounded-xl border border-sky-200/80 hover:border-[#008FFF] shadow-[0_10px_26px_rgba(2,132,199,0.14)] hover:shadow-[0_16px_36px_rgba(0,143,255,0.28)] hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center justify-center shrink-0 group bg-[#041024]"
                         >
-                          {/* Matching Soft Blurred Ambient Fill for Wide Edges */}
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={city.image}
-                            alt=""
-                            aria-hidden="true"
-                            loading="eager"
-                            className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center blur-md scale-110 opacity-85"
-                          />
-
-                          {/* Full Un-Zoomed Landmark Photo (Entire Monument Visible, Feathered Sides) */}
+                          {/* Full-Bleed Crisp Historical Landmark Photo (Zero Side Blur, Zero Over-Zoom) */}
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={city.image}
                             alt={city.name}
                             loading="eager"
-                            style={{
-                              WebkitMaskImage:
-                                "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)",
-                              maskImage:
-                                "linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%)",
-                            }}
-                            className="pointer-events-none absolute inset-0 w-full h-full object-contain object-center scale-100 group-hover:scale-[1.03] transition-transform duration-500"
+                            className={`pointer-events-none absolute inset-0 w-full h-full object-cover ${city.pos} scale-100 group-hover:scale-[1.03] transition-transform duration-500`}
                           />
 
                           {/* Light Balanced Scrim so Both Full Landmark & City Name Stand Out Clearly */}
