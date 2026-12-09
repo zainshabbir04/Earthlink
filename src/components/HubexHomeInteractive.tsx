@@ -177,7 +177,7 @@ export default function HubexHomeInteractive() {
                 { name: "Bahawalpur", image: "/cities/bahawalpur.jpg", pos: "center 42%" },
                 { name: "Sargodha", image: "/cities/sargodha.jpg", pos: "center 58%" },
                 { name: "Sahiwal", image: "/cities/sahiwal.jpg?v=2", pos: "center 52%" },
-                { name: "Jhelum", image: "/cities/jhelum.jpg", pos: "center 58%" },
+                { name: "Jhelum", image: "/cities/jhelum.jpg?v=2", pos: "center 46%" },
               ];
               return (
                 <div className="flex w-max will-change-transform py-1 animate-marquee city-marquee-track">
