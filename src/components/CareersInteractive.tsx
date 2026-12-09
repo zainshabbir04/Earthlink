@@ -37,7 +37,8 @@ export default function CareersInteractive() {
             <span className="relative inline-flex rounded-full h-2 w-2 bg-[#008FFF]" />
           </span>
           <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.18em] text-[#0284C7]">
-            Open Positions · {CAREER_OPENINGS.length} Active Roles
+            Open Positions · {CAREER_OPENINGS.length} Active{" "}
+            {CAREER_OPENINGS.length === 1 ? "Role" : "Roles"}
           </span>
         </div>
 

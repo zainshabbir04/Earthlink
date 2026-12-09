@@ -642,26 +642,6 @@ export const CAREERS_CULTURE = {
 
 export const CAREER_OPENINGS: JobOpening[] = [
   {
-    id: "corporate-sales-executive",
-    title: "Corporate Sales Executive (B2B ISP)",
-    department: "Business Development",
-    location: "Gulberg-III, Lahore",
-    type: "Full-Time",
-    experience: "1–3 Years B2B Telecom Sales",
-    summary:
-      "Drive enterprise acquisition for 1:1 DIA, Point-to-Point optical links, MPLS VPNs, and Managed IT across commercial corridors.",
-    responsibilities: [
-      "Prospect and close B2B enterprise accounts for DIA, P2P, and MPLS fiber.",
-      "Consult with CIOs and IT Heads to prepare tailored SLA proposals.",
-      "Manage account growth and bandwidth upgrades across assigned zones.",
-    ],
-    qualifications: [
-      "Bachelor's degree in CS, IT, Business Administration, or related field.",
-      "Proven B2B corporate sales track record with an ISP or telecom operator.",
-      "Solid grasp of DIA, MPLS, static IPs, and enterprise SLA models.",
-    ],
-  },
-  {
     id: "noc-network-engineer",
     title: "Network Operations Center (NOC) Engineer",
     department: "Network Operations",
@@ -679,26 +659,6 @@ export const CAREER_OPENINGS: JobOpening[] = [
       "BS in Computer Science, Telecom Engineering, or Electrical Engineering.",
       "CCNA / CCNP or JNCIA certification with hands-on ISP routing proficiency.",
       "Strong grasp of TCP/IP, Dual-Stack IPv4/IPv6, and optical power budgets.",
-    ],
-  },
-  {
-    id: "optical-fiber-field-technician",
-    title: "OSP Optical Fiber Engineer / Technician",
-    department: "Outside Plant (OSP)",
-    location: "Lahore Metro Corridors",
-    type: "Full-Time",
-    experience: "2+ Years Fiber Splicing & OTDR",
-    summary:
-      "Execute subterranean armored fiber deployments, precision fusion splicing, OTDR link certification, and last-mile terminations.",
-    responsibilities: [
-      "Perform precision fusion splicing, ODF termination, and optical patching.",
-      "Operate OTDR and power meters to certify links and locate conduit faults.",
-      "Conduct on-site feasibility surveys for corporate DIA and P2P installations.",
-    ],
-    qualifications: [
-      "DAE / B.Tech or Bachelor's in Telecom / Electrical technology.",
-      "Hands-on expertise with armored fiber cables, fusion splicers, and OTDRs.",
-      "Readiness for rapid field dispatch across metropolitan corridors.",
     ],
   },
 ];
