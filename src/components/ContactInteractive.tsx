@@ -223,6 +223,8 @@ export default function ContactInteractive() {
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [preparedMailto, setPreparedMailto] = useState<string | null>(null);
+  const [sendState, setSendState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
+  const [honeypot, setHoneypot] = useState("");
 
   const filteredCities = PAKISTAN_CITIES.filter((city) =>
     city.toLowerCase().includes(citySearch.trim().toLowerCase())
@@ -260,13 +262,15 @@ export default function ContactInteractive() {
     setActiveTab(tab);
     setErrors({});
     setPreparedMailto(null);
+    setSendState("idle");
   };
 
   const targetEmail = activeTab === "sales" ? SALES_EMAIL : OFFICIAL_EMAIL;
   const isEnterpriseMode = activeTab === "business" || activeTab === "sales";
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sendState === "sending") return;
     const nextErrors: Record<string, string> = {};
 
     if (!fullName.trim()) nextErrors.fullName = "Please enter your full name";
@@ -313,9 +317,39 @@ export default function ContactInteractive() {
       bodyLines
     )}`;
 
-    setPreparedMailto(mailtoUrl);
-    if (typeof window !== "undefined") {
-      window.location.href = mailtoUrl;
+    // Send through the website's own handler (/api/contact -> company mail server).
+    // If that fails, offer the old mailto button as a fallback instead of losing the enquiry.
+    setPreparedMailto(null);
+    setSendState("sending");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          tab: activeTab,
+          fullName,
+          companyName,
+          email,
+          phone,
+          city: selectedCity,
+          service: isEnterpriseMode ? selectedService : "",
+          bandwidth: isEnterpriseMode ? bandwidthTier : "",
+          message,
+          website: honeypot,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      setSendState("sent");
+      setFullName("");
+      setCompanyName("");
+      setEmail("");
+      setPhone("");
+      setSelectedCity("");
+      setMessage("");
+    } catch {
+      setSendState("failed");
+      setPreparedMailto(mailtoUrl);
     }
   };
 
@@ -481,6 +515,20 @@ export default function ContactInteractive() {
 
         {/* Labeled Icon-Prefixed Form */}
         <form onSubmit={handleSubmit} noValidate className="space-y-5">
+          {/* Honeypot: hidden from people and screen readers; bots that fill it are dropped server-side */}
+          <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+            <label>
+              Website
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
+            </label>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Full Name */}
             <div className="space-y-1.5">
@@ -781,11 +829,12 @@ export default function ContactInteractive() {
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="submit"
+                disabled={sendState === "sending"}
                 style={{ color: "#FFFFFF" }}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#06B6D4] hover:from-[#0284C7] hover:to-[#0A192F] font-extrabold text-xs sm:text-sm tracking-wide shadow-[0_12px_28px_rgba(0,143,255,0.35)] hover:shadow-[0_16px_34px_rgba(0,143,255,0.45)] hover:-translate-y-0.5 transition-all"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#008FFF] via-[#0FA4E8] to-[#06B6D4] hover:from-[#0284C7] hover:to-[#0A192F] font-extrabold text-xs sm:text-sm tracking-wide shadow-[0_12px_28px_rgba(0,143,255,0.35)] hover:shadow-[0_16px_34px_rgba(0,143,255,0.45)] hover:-translate-y-0.5 transition-all disabled:opacity-60 disabled:cursor-wait disabled:hover:translate-y-0"
               >
                 <Send className="w-4 h-4" />
-                <span>Submit Request</span>
+                <span>{sendState === "sending" ? "Sending…" : "Submit Request"}</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
 
@@ -801,6 +850,18 @@ export default function ContactInteractive() {
                 </a>
               )}
             </div>
+
+            {sendState === "sent" && (
+              <p role="status" className="w-full flex items-center gap-2 text-xs sm:text-sm font-semibold text-emerald-600">
+                <Check className="w-4 h-4 shrink-0" />
+                <span>Thank you. Your request has been sent and our team will contact you shortly.</span>
+              </p>
+            )}
+            {sendState === "failed" && (
+              <p role="alert" className="w-full text-xs sm:text-sm font-semibold text-rose-500">
+                We could not send your request just now. Please use the email button above, or call us.
+              </p>
+            )}
 
             <div className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500">
               <ShieldCheck className="w-4 h-4 text-[#008FFF] shrink-0" />

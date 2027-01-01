@@ -1,0 +1,29 @@
+[Unit]
+Description=earthlinkbroadband.com.pk contact-form handler (127.0.0.1:8087)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 -I /opt/elb-contact/contact_api.py
+# SMTP_USER, SMTP_PASS, FROM_ADDR, SMTP_CONNECT - root:root 0600, never in git
+EnvironmentFile=/etc/elb-contact.env
+DynamicUser=yes
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+MemoryMax=64M
+
+[Install]
+WantedBy=multi-user.target
